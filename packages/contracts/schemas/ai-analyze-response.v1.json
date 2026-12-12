@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tracea.local/schemas/ai-analyze-response.v1.json",
+  "title": "AnalyzeResponse",
+  "description": "Answer of POST /v1/analyze (AI-02). Every sentence and recommendation carries the ids of the events or matches it rests on; the grounding block lists what the service dropped because it was not supported by the request.",
+  "$defs": {
+    "Cited": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": ["text"],
+      "title": "Cited",
+      "type": "object"
+    },
+    "Dropped": {
+      "properties": {
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": ["item", "why"],
+      "title": "Dropped",
+      "type": "object"
+    },
+    "Grounding": {
+      "properties": {
+        "grounded": {
+          "title": "Grounded",
+          "type": "boolean"
+        },
+        "checked": {
+          "title": "Checked",
+          "type": "integer"
+        },
+        "dropped": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Dropped"
+          },
+          "title": "Dropped",
+          "type": "array"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": ["grounded", "checked"],
+      "title": "Grounding",
+      "type": "object"
+    },
+    "Recommendation": {
+      "properties": {
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_label": {
+          "default": "",
+          "title": "Target Label",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "urgency": {
+          "default": "soon",
+          "enum": ["now", "soon", "consider"],
+          "title": "Urgency",
+          "type": "string"
+        }
+      },
+      "required": ["action_type", "target_id", "reason"],
+      "title": "Recommendation",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "prompt_version": {
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "latency_ms": {
+      "title": "Latency Ms",
+      "type": "integer"
+    },
+    "inputs_hash": {
+      "title": "Inputs Hash",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/Cited"
+    },
+    "narrative": {
+      "items": {
+        "$ref": "#/$defs/Cited"
+      },
+      "title": "Narrative",
+      "type": "array"
+    },
+    "recommendations": {
+      "items": {
+        "$ref": "#/$defs/Recommendation"
+      },
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "grounding": {
+      "$ref": "#/$defs/Grounding"
+    }
+  },
+  "required": [
+    "provider",
+    "model",
+    "prompt_version",
+    "latency_ms",
+    "inputs_hash",
+    "summary",
+    "narrative",
+    "recommendations",
+    "grounding"
+  ],
+  "type": "object"
+}

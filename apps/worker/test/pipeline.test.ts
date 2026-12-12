@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { createClients, sha256, verifyAuditChain, withTenant } from '@tracea/db';
+import { validate } from '@tracea/contracts';
 import { idFor } from '@tracea/domain';
 import { seedTenant } from '@tracea/scripts/seed';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -191,6 +192,11 @@ run('worker pipeline on APT29 day 1', () => {
     const before = await withTenant(app, tenantId, (tx) => tx.responseAction.count({ where: { incidentId: main.id } }));
     const r = await analyzeIncident({ ...d, env: { AI_ACTIONS: 'auto' } }, tenantId, main.id, fake);
     expect(seen!.events.length).toBeGreaterThan(0);
+    // AI-09: the request the worker really builds must match the contract the AI service publishes.
+    const contract = validate('ai-analyze-request.v1', seen);
+    expect(contract.ok, JSON.stringify(contract)).toBe(true);
+    if (process.env.UPDATE_AI_FIXTURE)
+      writeFileSync(process.env.UPDATE_AI_FIXTURE, JSON.stringify(seen, null, 2) + '\n', 'utf8');
     expect(seen!.events.length).toBeLessThanOrEqual(150);
     // The incident's own playbook already covers host isolation, so only the new ones are created; the made-up
     // target is ignored.

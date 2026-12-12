@@ -1,0 +1,712 @@
+{
+  "incident_key": "SDWIN-230718151900",
+  "split": "test",
+  "category": "credential_access",
+  "expected": {
+    "techniques": [
+      "T1003.003"
+    ],
+    "tactic": "credential-access",
+    "actions": [
+      "reset_password",
+      "revoke_sessions",
+      "disable_account"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "78fcf274-0b79-4a58-b63b-a2823c1ad8d7",
+        "incident": {
+          "id": "71538dd8-b0d3-581e-9cf7-fb28f8c54f0c",
+          "number": 1,
+          "title": "NTDS on DC01",
+          "severity": "critical",
+          "status": "new",
+          "risk_score": 29,
+          "techniques": [
+            "T1003.003"
+          ],
+          "tactics": [
+            "credential-access"
+          ],
+          "first_seen": "2023-07-19T16:03:37.257Z",
+          "last_seen": "2023-07-19T16:03:37.257Z"
+        },
+        "entities": [
+          {
+            "ref": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+            "type": "asset",
+            "name": "DC01",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": null,
+              "resolved": false
+            }
+          },
+          {
+            "ref": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "type": "identity",
+            "name": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "role": "involved",
+            "facts": {
+              "privileged": false,
+              "kind": "user"
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "c8becd3a-7dc7-5844-9d57-71b677c35152",
+            "time": "2023-07-19T16:03:37.257Z",
+            "host": "DC01",
+            "action": "process_start",
+            "summary": "process_start · by PANDALAB\\Administrator · ntdsutil  \"ac i ntds\" \"ifm\" \"create full C:\\Windows\\Temp\\ntds_T1003\" q q",
+            "techniques": [
+              "T1003.003"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "ff64665f-97ea-4f5e-8cd7-bf79d6f57e8e",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "NTDS on DC01 by PANDALAB\\Administrator",
+                "event_id": "c8becd3a-7dc7-5844-9d57-71b677c35152"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 20,
+            "reason": "incident severity is critical"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.90"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 21512 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "kill_process",
+            "target_id": "DC01:{fe86be69-0959-64b8-0b03-000000001000}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "reset_password",
+            "target_id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "collect_triage",
+            "target_id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+            "status": "succeeded"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+                "label": "DC01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "c8becd3a-7dc7-5844-9d57-71b677c35152"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "DC01:{fe86be69-0959-64b8-0b03-000000001000}",
+                "label": "ntdsutil.exe (pid 2772) on DC01",
+                "facts": {
+                  "host": "DC01",
+                  "pid": 2772,
+                  "image": "C:\\Windows\\System32\\ntdsutil.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "c8becd3a-7dc7-5844-9d57-71b677c35152"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+                "label": "DC01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "c8becd3a-7dc7-5844-9d57-71b677c35152"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "disable_account",
+            "target_type": "identity",
+            "description": "Disable the account in the directory",
+            "candidates": [
+              {
+                "id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "label": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "reset_password",
+            "target_type": "identity",
+            "description": "Force a password reset at next logon and invalidate the current one",
+            "candidates": [
+              {
+                "id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "label": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_type": "identity",
+            "description": "Revoke the account’s sessions and Kerberos tickets",
+            "candidates": [
+              {
+                "id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "label": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "78fcf274-0b79-4a58-b63b-a2823c1ad8d7",
+        "incident": {
+          "id": "f37a43d9-d3b2-52ed-889a-c6143d053bdc",
+          "number": 2,
+          "title": "Clear Windows Event Logs on DC01",
+          "severity": "critical",
+          "status": "new",
+          "risk_score": 31,
+          "techniques": [
+            "T1003.001",
+            "T1003.003",
+            "T1021.002",
+            "T1053.005",
+            "T1070.001"
+          ],
+          "tactics": [
+            "credential-access",
+            "defense-evasion",
+            "execution",
+            "lateral-movement",
+            "persistence",
+            "privilege-escalation"
+          ],
+          "first_seen": "2023-07-19T09:02:17.941Z",
+          "last_seen": "2023-07-19T16:03:49.617Z"
+        },
+        "entities": [
+          {
+            "ref": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+            "type": "asset",
+            "name": "DC01",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": null,
+              "resolved": false
+            }
+          },
+          {
+            "ref": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "type": "identity",
+            "name": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "role": "involved",
+            "facts": {
+              "privileged": false,
+              "kind": "user"
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "c878111e-8bf8-520f-8a1a-d27da0cd13f3",
+            "time": "2023-07-19T09:02:17.941Z",
+            "host": "DC01",
+            "action": "event_log_cleared",
+            "summary": "event_log_cleared",
+            "techniques": [
+              "T1070.001"
+            ],
+            "role": "trigger"
+          },
+          {
+            "ref": "2e4386ac-40b5-57d1-bc3a-2ab82d535751",
+            "time": "2023-07-19T09:03:37.257Z",
+            "host": "DC01",
+            "action": "process_start",
+            "summary": "process_start · by PANDALAB\\Administrator · ntdsutil  \"ac i ntds\" \"ifm\" \"create full C:\\Windows\\Temp\\ntds_T1003\" q q",
+            "techniques": [
+              "T1003.003"
+            ],
+            "role": "trigger"
+          },
+          {
+            "ref": "ee3a9bfd-46c0-506d-9571-7c9904a74dc2",
+            "time": "2023-07-19T09:05:41.130Z",
+            "host": "DC01",
+            "action": "share_access",
+            "summary": "share_access · by PANDALAB\\DC01$ · \\\\*\\IPC$",
+            "techniques": [
+              "T1021.002"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "3452bf8e-8f33-535a-b8db-db5acccaf4d8",
+            "time": "2023-07-19T09:05:41.718Z",
+            "host": "DC01",
+            "action": "scheduled_task_updated",
+            "summary": "scheduled_task_updated · by PANDALAB\\DC01$ · \\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser",
+            "techniques": [
+              "T1053.005"
+            ],
+            "role": "trigger"
+          },
+          {
+            "ref": "2d0d2081-3173-539d-ba9a-6c1695367aea",
+            "time": "2023-07-19T16:02:19.440Z",
+            "host": "DC01",
+            "action": "lsass_access",
+            "summary": "lsass_access · C:\\Windows\\System32\\VBoxService.exe · C:\\Windows\\system32\\lsass.exe",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "c8becd3a-7dc7-5844-9d57-71b677c35152",
+            "time": "2023-07-19T16:03:37.257Z",
+            "host": "DC01",
+            "action": "process_start",
+            "summary": "process_start · by PANDALAB\\Administrator · ntdsutil  \"ac i ntds\" \"ifm\" \"create full C:\\Windows\\Temp\\ntds_T1003\" q q",
+            "techniques": [
+              "T1003.003"
+            ],
+            "role": "trigger"
+          },
+          {
+            "ref": "7f0b705f-33b7-59e8-90bc-b46d3aa095d1",
+            "time": "2023-07-19T16:03:49.617Z",
+            "host": "DC01",
+            "action": "file_create",
+            "summary": "file_create · by PANDALAB\\Administrator · C:\\Windows\\system32\\ntdsutil.exe · C:\\Windows\\Temp\\ntds_T1003\\Active Directory\\ntds.dit",
+            "techniques": [
+              "T1003.003"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "ff64665f-97ea-4f5e-8cd7-bf79d6f57e8e",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "NTDS on DC01 by PANDALAB\\Administrator",
+                "event_id": "c8becd3a-7dc7-5844-9d57-71b677c35152"
+              }
+            ]
+          },
+          {
+            "ref": "e9898357-f785-4ca4-b1ea-cd78dbc3916b",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "Clear Windows Event Logs on DC01 by unknown user",
+                "event_id": "c878111e-8bf8-520f-8a1a-d27da0cd13f3"
+              }
+            ]
+          },
+          {
+            "ref": "fdaed419-e805-42f8-b0f1-2ce9b809c1b2",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "NTDS on DC01 by PANDALAB\\Administrator",
+                "event_id": "2e4386ac-40b5-57d1-bc3a-2ab82d535751"
+              }
+            ]
+          },
+          {
+            "ref": "05c59181-fecb-4384-aa34-bc66d3607b52",
+            "rule_id": "R6_MULTI_TACTIC_HOST",
+            "explanation": [
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "credential-access",
+                "event_id": "2d0d2081-3173-539d-ba9a-6c1695367aea"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "lateral-movement",
+                "event_id": "ee3a9bfd-46c0-506d-9571-7c9904a74dc2"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "execution",
+                "event_id": "3452bf8e-8f33-535a-b8db-db5acccaf4d8"
+              }
+            ]
+          },
+          {
+            "ref": "c22a2a30-0804-4428-97c9-95e946569a73",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "NTDS on DC01 by PANDALAB\\Administrator",
+                "event_id": "7f0b705f-33b7-59e8-90bc-b46d3aa095d1"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 20,
+            "reason": "incident severity is critical"
+          },
+          {
+            "name": "stage",
+            "contribution": 17,
+            "reason": "furthest attack stage reached: lateral-movement"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.95"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 21512 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "collect_triage",
+            "target_id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+            "status": "succeeded"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "DC01:2772",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "reset_password",
+            "target_id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "DC01:{fe86be69-0959-64b8-0b03-000000001000}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "DC01:{fe86be69-25d2-64b6-2000-000000001000}",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+                "label": "DC01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "c878111e-8bf8-520f-8a1a-d27da0cd13f3",
+                  "2e4386ac-40b5-57d1-bc3a-2ab82d535751",
+                  "ee3a9bfd-46c0-506d-9571-7c9904a74dc2",
+                  "3452bf8e-8f33-535a-b8db-db5acccaf4d8",
+                  "2d0d2081-3173-539d-ba9a-6c1695367aea",
+                  "c8becd3a-7dc7-5844-9d57-71b677c35152",
+                  "7f0b705f-33b7-59e8-90bc-b46d3aa095d1"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "DC01:2772",
+                "label": "ntdsutil.exe (pid 2772) on DC01",
+                "facts": {
+                  "host": "DC01",
+                  "pid": 2772,
+                  "image": "C:\\Windows\\System32\\ntdsutil.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "2e4386ac-40b5-57d1-bc3a-2ab82d535751"
+                ]
+              },
+              {
+                "id": "DC01:{fe86be69-25d2-64b6-2000-000000001000}",
+                "label": "vboxservice.exe (pid 1244) on DC01",
+                "facts": {
+                  "host": "DC01",
+                  "pid": 1244,
+                  "image": "C:\\Windows\\System32\\VBoxService.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "2d0d2081-3173-539d-ba9a-6c1695367aea"
+                ]
+              },
+              {
+                "id": "DC01:{fe86be69-0959-64b8-0b03-000000001000}",
+                "label": "ntdsutil.exe (pid 2772) on DC01",
+                "facts": {
+                  "host": "DC01",
+                  "pid": 2772,
+                  "image": "C:\\Windows\\System32\\ntdsutil.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "c8becd3a-7dc7-5844-9d57-71b677c35152",
+                  "7f0b705f-33b7-59e8-90bc-b46d3aa095d1"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "74490da0-360d-5f71-a6c1-76f10cbb10e5",
+                "label": "DC01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "c878111e-8bf8-520f-8a1a-d27da0cd13f3",
+                  "2e4386ac-40b5-57d1-bc3a-2ab82d535751",
+                  "ee3a9bfd-46c0-506d-9571-7c9904a74dc2",
+                  "3452bf8e-8f33-535a-b8db-db5acccaf4d8",
+                  "2d0d2081-3173-539d-ba9a-6c1695367aea",
+                  "c8becd3a-7dc7-5844-9d57-71b677c35152",
+                  "7f0b705f-33b7-59e8-90bc-b46d3aa095d1"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "disable_account",
+            "target_type": "identity",
+            "description": "Disable the account in the directory",
+            "candidates": [
+              {
+                "id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "label": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "reset_password",
+            "target_type": "identity",
+            "description": "Force a password reset at next logon and invalidate the current one",
+            "candidates": [
+              {
+                "id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "label": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_type": "identity",
+            "description": "Revoke the account’s sessions and Kerberos tickets",
+            "candidates": [
+              {
+                "id": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "label": "c544fbfe-47bb-5acd-b811-d6b0865f6e28",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

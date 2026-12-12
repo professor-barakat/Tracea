@@ -1,0 +1,308 @@
+{
+  "incident_key": "SDWIN-200921175806",
+  "split": "test",
+  "category": "persistence",
+  "expected": {
+    "techniques": [
+      "T1053.005"
+    ],
+    "tactic": "persistence",
+    "actions": [
+      "quarantine_file",
+      "kill_process",
+      "collect_triage"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "aa808b9b-39f8-4c22-bdaa-1d74a68360a0",
+        "incident": {
+          "id": "477028c1-6a14-5aa0-a0a7-18801d2ae7e8",
+          "number": 1,
+          "title": "Multi-stage activity on WORKSTATION5",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 37,
+          "techniques": [
+            "T1053.005",
+            "T1055",
+            "T1546.003"
+          ],
+          "tactics": [
+            "defense-evasion",
+            "execution",
+            "persistence",
+            "privilege-escalation"
+          ],
+          "first_seen": "2020-09-21T21:58:17.000Z",
+          "last_seen": "2020-09-21T22:00:19.000Z"
+        },
+        "entities": [
+          {
+            "ref": "c26b3292-f822-5d13-8a30-11d99d1f7915",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          },
+          {
+            "ref": "14668338-8b29-5804-a139-8042e0df8451",
+            "type": "identity",
+            "name": "THESHIRE\\pgustavo",
+            "role": "involved",
+            "facts": {
+              "privileged": false,
+              "kind": "user"
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36",
+            "time": "2020-09-21T21:58:17.000Z",
+            "host": "WORKSTATION5",
+            "action": "process_start",
+            "summary": "process_start · by THESHIRE\\pgustavo · \"C:\\windows\\system32\\schtasks.exe\" /Create /F /RU system /SC ONLOGON /TN MordorElevated /TR \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NonI -W hidden -c \\\"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKLM:\\Software\\Microsoft\\Network debug).debug)))\\\"\"",
+            "techniques": [
+              "T1053.005"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "f2cdf89d-42b0-5444-9c49-49efb6477633",
+            "time": "2020-09-21T21:59:35.877Z",
+            "host": "WORKSTATION5",
+            "action": "create_remote_thread",
+            "summary": "create_remote_thread · C:\\Windows\\System32\\csrss.exe · C:\\Windows\\System32\\svchost.exe",
+            "techniques": [
+              "T1055"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "0699ad42-cd27-5744-911a-1b1362bc8f26",
+            "time": "2020-09-21T22:00:19.000Z",
+            "host": "WORKSTATION5",
+            "action": "wmi_permanent_subscription",
+            "summary": "wmi_permanent_subscription",
+            "techniques": [
+              "T1546.003"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "1668447b-22d6-4a9c-9a6e-287f6888855d",
+            "rule_id": "R6_MULTI_TACTIC_HOST",
+            "explanation": [
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "execution",
+                "event_id": "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "defense-evasion",
+                "event_id": "f2cdf89d-42b0-5444-9c49-49efb6477633"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "persistence",
+                "event_id": "0699ad42-cd27-5744-911a-1b1362bc8f26"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 12,
+            "reason": "furthest attack stage reached: privilege-escalation"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 12,
+            "reason": "from what the attacker holds, 1 more asset(s) and 1 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 10,
+            "reason": "a crown jewel is 1 hop(s) away; weakest link is observed"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.80"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 46250 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "collect_triage",
+            "target_id": "c26b3292-f822-5d13-8a30-11d99d1f7915",
+            "status": "succeeded"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "c26b3292-f822-5d13-8a30-11d99d1f7915",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "c26b3292-f822-5d13-8a30-11d99d1f7915",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36",
+                  "f2cdf89d-42b0-5444-9c49-49efb6477633",
+                  "0699ad42-cd27-5744-911a-1b1362bc8f26"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "WORKSTATION5:7384",
+                "label": "schtasks.exe (pid 7384) on WORKSTATION5",
+                "facts": {
+                  "host": "WORKSTATION5",
+                  "pid": 7384,
+                  "image": "C:\\Windows\\System32\\schtasks.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "c26b3292-f822-5d13-8a30-11d99d1f7915",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36",
+                  "f2cdf89d-42b0-5444-9c49-49efb6477633",
+                  "0699ad42-cd27-5744-911a-1b1362bc8f26"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "disable_account",
+            "target_type": "identity",
+            "description": "Disable the account in the directory",
+            "candidates": [
+              {
+                "id": "14668338-8b29-5804-a139-8042e0df8451",
+                "label": "THESHIRE\\pgustavo",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "reset_password",
+            "target_type": "identity",
+            "description": "Force a password reset at next logon and invalidate the current one",
+            "candidates": [
+              {
+                "id": "14668338-8b29-5804-a139-8042e0df8451",
+                "label": "THESHIRE\\pgustavo",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_type": "identity",
+            "description": "Revoke the account’s sessions and Kerberos tickets",
+            "candidates": [
+              {
+                "id": "14668338-8b29-5804-a139-8042e0df8451",
+                "label": "THESHIRE\\pgustavo",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "f3b7c0f1-c887-5f8c-95ad-b3873cae7c36"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

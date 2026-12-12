@@ -1,0 +1,1697 @@
+{
+  "tenant_id": "a561350b-a54f-4d7c-af45-4f82eaea9026",
+  "incident": {
+    "id": "0af8edb4-b74c-529e-b369-b81597aa018b",
+    "number": 1,
+    "title": "Malicious file opened by DMEVALS\\pbeesly on SCRANTON",
+    "severity": "critical",
+    "status": "new",
+    "risk_score": 68,
+    "techniques": [
+      "T1003.001",
+      "T1003.006",
+      "T1021",
+      "T1021.002",
+      "T1036.002",
+      "T1047",
+      "T1053.005",
+      "T1059",
+      "T1059.001",
+      "T1059.003",
+      "T1059.006",
+      "T1070.004",
+      "T1078",
+      "T1204.002",
+      "T1543.003",
+      "T1548.002",
+      "T1562.002",
+      "T1569.002"
+    ],
+    "tactics": [
+      "credential-access",
+      "defense-evasion",
+      "execution",
+      "initial-access",
+      "lateral-movement",
+      "persistence",
+      "privilege-escalation"
+    ],
+    "first_seen": "2020-05-02T02:55:56.000Z",
+    "last_seen": "2020-05-02T03:19:12.275Z"
+  },
+  "entities": [
+    {
+      "ref": "e5f57e6d-6ff2-5e8b-b76d-e0d3cd3fc851",
+      "type": "asset",
+      "name": "SCRANTON",
+      "role": "involved",
+      "facts": {
+        "criticality": "medium",
+        "role": "workstation",
+        "resolved": true
+      }
+    },
+    {
+      "ref": "d86ad7b4-8556-58ad-80a9-c71221f3b6fa",
+      "type": "asset",
+      "name": "NASHUA",
+      "role": "involved",
+      "facts": {
+        "criticality": "medium",
+        "role": "workstation",
+        "resolved": true
+      }
+    },
+    {
+      "ref": "9aba77e3-67ac-5f26-8f7a-aacfb1a348b8",
+      "type": "asset",
+      "name": "NEWYORK",
+      "role": "involved",
+      "facts": {
+        "criticality": "critical",
+        "role": "domain_controller",
+        "resolved": true
+      }
+    },
+    {
+      "ref": "7743c4b4-e574-5c88-8090-20598fe27a0f",
+      "type": "identity",
+      "name": "DMEVALS\\pbeesly",
+      "role": "involved",
+      "facts": {
+        "privileged": false,
+        "kind": "user"
+      }
+    }
+  ],
+  "events": [
+    {
+      "ref": "042a998c-a728-5bfc-b984-2b55115bb56a",
+      "time": "2020-05-02T02:55:56.000Z",
+      "host": "SCRANTON",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\ProgramData\\victim\\‮cod.3aka3.scr\" /S",
+      "techniques": ["T1036.002", "T1204.002"],
+      "role": "member"
+    },
+    {
+      "ref": "1d6dd717-a7fb-5cb1-9772-dd3c0b905058",
+      "time": "2020-05-02T02:55:56.157Z",
+      "host": "SCRANTON",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\ProgramData\\victim\\‮cod.3aka3.scr\" /S",
+      "techniques": ["T1036.002", "T1204.002"],
+      "role": "member"
+    },
+    {
+      "ref": "9e633bdf-c6ca-52ef-a3d8-e888158419ba",
+      "time": "2020-05-02T02:56:04.000Z",
+      "host": "SCRANTON",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\windows\\system32\\cmd.exe\"",
+      "techniques": ["T1059.003"],
+      "role": "trigger"
+    },
+    {
+      "ref": "80a626b0-957e-541a-89a1-2a347295ff56",
+      "time": "2020-05-02T02:56:04.510Z",
+      "host": "SCRANTON",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\windows\\system32\\cmd.exe\"",
+      "techniques": ["T1059.003"],
+      "role": "trigger"
+    },
+    {
+      "ref": "3823ee3b-98bc-565f-b191-6f7a5b6316f5",
+      "time": "2020-05-02T02:57:12.000Z",
+      "host": "SCRANTON",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\windows\\system32\\cmd.exe\"",
+      "techniques": ["T1059.003"],
+      "role": "member"
+    },
+    {
+      "ref": "ccda010e-a4f2-52c6-8ad3-87e3b646c298",
+      "time": "2020-05-02T02:57:12.376Z",
+      "host": "SCRANTON",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\windows\\system32\\cmd.exe\"",
+      "techniques": ["T1059.003"],
+      "role": "member"
+    },
+    {
+      "ref": "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7",
+      "time": "2020-05-02T02:57:18.306Z",
+      "host": "SCRANTON",
+      "action": "registry_key_event",
+      "summary": "registry_key_event · C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe · HKU\\S-1-5-21-1830255721-3727074217-2423397540-1107_Classes\\Folder\\shell\\open\\command",
+      "techniques": ["T1548.002"],
+      "role": "trigger"
+    },
+    {
+      "ref": "00283750-cdb6-5ac1-9b4c-5928dedc175e",
+      "time": "2020-05-02T02:58:18.576Z",
+      "host": "SCRANTON",
+      "action": "registry_value_set",
+      "summary": "registry_value_set · C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe · HKU\\S-1-5-21-1830255721-3727074217-2423397540-1107_Classes\\Folder\\shell\\open\\command\\(Default)",
+      "techniques": ["T1548.002"],
+      "role": "trigger"
+    },
+    {
+      "ref": "5f78c1ed-5798-57e8-a152-34e8c64827d9",
+      "time": "2020-05-02T02:58:45.000Z",
+      "host": "SCRANTON",
+      "action": "script_block",
+      "summary": "script_block · by DMEVALS\\pbeesly",
+      "techniques": ["T1059.001"],
+      "role": "member"
+    },
+    {
+      "ref": "f32c6801-4728-5aff-959d-02fab7481513",
+      "time": "2020-05-02T02:58:45.000Z",
+      "host": "SCRANTON",
+      "action": "script_block",
+      "summary": "script_block · by DMEVALS\\pbeesly",
+      "techniques": ["T1059.001"],
+      "role": "member"
+    },
+    {
+      "ref": "109bf5eb-56be-54aa-b197-365f3edda4ca",
+      "time": "2020-05-02T02:59:15.911Z",
+      "host": "SCRANTON",
+      "action": "registry_key_event",
+      "summary": "registry_key_event · C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe · HKU\\S-1-5-21-1830255721-3727074217-2423397540-1107_Classes\\Folder\\shell\\open\\command",
+      "techniques": ["T1548.002"],
+      "role": "trigger"
+    },
+    {
+      "ref": "0ca4525c-ab1b-5603-8063-c5c1b7639e60",
+      "time": "2020-05-02T03:01:03.622Z",
+      "host": "SCRANTON",
+      "action": "lsass_access",
+      "summary": "lsass_access · C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe · C:\\windows\\system32\\lsass.exe",
+      "techniques": ["T1003.001"],
+      "role": "trigger"
+    },
+    {
+      "ref": "252e249b-a597-5f85-b171-796ed5bea686",
+      "time": "2020-05-02T03:03:33.000Z",
+      "host": "SCRANTON",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\Program Files\\SysinternalsSuite\\sdelete64.exe\" /accepteula C:\\Users\\pbeesly\\Downloads\\SysinternalsSuite.zip",
+      "techniques": ["T1070.004"],
+      "role": "trigger"
+    },
+    {
+      "ref": "70a669e6-c151-5eba-bf7f-63f4a8efaadc",
+      "time": "2020-05-02T03:03:50.000Z",
+      "host": "NEWYORK",
+      "action": "scheduled_task_updated",
+      "summary": "scheduled_task_updated · by DMEVALS\\NEWYORK$ · \\Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTask",
+      "techniques": ["T1053.005"],
+      "role": "member"
+    },
+    {
+      "ref": "075924e0-8f35-554b-b154-22cc995aea3f",
+      "time": "2020-05-02T03:04:04.000Z",
+      "host": "SCRANTON",
+      "action": "script_block",
+      "summary": "script_block · by DMEVALS\\pbeesly · C:\\Program Files\\SysinternalsSuite\\readme.ps1",
+      "techniques": ["T1059.001"],
+      "role": "member"
+    },
+    {
+      "ref": "0f24f10d-b312-5b28-9b7d-310ecd7898bd",
+      "time": "2020-05-02T03:04:04.000Z",
+      "host": "NEWYORK",
+      "action": "share_object_access",
+      "summary": "share_object_access · by DMEVALS\\pbeesly · \\\\*\\IPC$\\samr",
+      "techniques": ["T1021.002"],
+      "role": "member"
+    },
+    {
+      "ref": "20c63d6f-4e3f-5f69-ba4c-2bbd3103227d",
+      "time": "2020-05-02T03:05:16.623Z",
+      "host": "SCRANTON",
+      "action": "lsass_access",
+      "summary": "lsass_access · C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe · C:\\windows\\system32\\lsass.exe",
+      "techniques": ["T1003.001"],
+      "role": "trigger"
+    },
+    {
+      "ref": "aa9c84f4-415c-5a9d-80cb-cee93a62c6cf",
+      "time": "2020-05-02T03:06:59.000Z",
+      "host": "SCRANTON",
+      "action": "script_block",
+      "summary": "script_block · by DMEVALS\\pbeesly · C:\\Program Files\\SysinternalsSuite\\psversion.ps1",
+      "techniques": ["T1059.001"],
+      "role": "member"
+    },
+    {
+      "ref": "70befe22-4d7f-5870-be0b-bbdf3a52af30",
+      "time": "2020-05-02T03:07:01.000Z",
+      "host": "SCRANTON",
+      "action": "script_block",
+      "summary": "script_block · by DMEVALS\\pbeesly",
+      "techniques": ["T1059.001"],
+      "role": "member"
+    },
+    {
+      "ref": "48cb000c-9bcd-5f65-a010-b5e04f8748ad",
+      "time": "2020-05-02T03:09:29.430Z",
+      "host": "NASHUA",
+      "action": "lsass_access",
+      "summary": "lsass_access · C:\\windows\\system32\\wsmprovhost.exe · C:\\windows\\system32\\lsass.exe",
+      "techniques": ["T1003.001"],
+      "role": "member"
+    },
+    {
+      "ref": "5802ff26-f356-572f-a91a-7f84e33f43df",
+      "time": "2020-05-02T03:10:23.000Z",
+      "host": "NASHUA",
+      "action": "share_object_access",
+      "summary": "share_object_access · by DMEVALS\\pbeesly · \\\\*\\ADMIN$\\Temp",
+      "techniques": ["T1021.002"],
+      "role": "member"
+    },
+    {
+      "ref": "6e97ec05-1e4c-5fe5-b483-8ed21efbc715",
+      "time": "2020-05-02T03:10:23.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "824764cd-1540-56c2-982a-e9f5a903f36a",
+      "time": "2020-05-02T03:10:23.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "a0d0fb74-a8a0-5f4f-86e3-76489af36c29",
+      "time": "2020-05-02T03:10:23.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "b559ba9f-c949-508c-b81e-fcc24fa241f4",
+      "time": "2020-05-02T03:10:23.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "7bd71410-5d28-56bf-9d67-3848ba6de543",
+      "time": "2020-05-02T03:10:40.000Z",
+      "host": "NASHUA",
+      "action": "scheduled_task_updated",
+      "summary": "scheduled_task_updated · by DMEVALS\\NASHUA$ · \\Microsoft\\Windows\\GroupPolicy\\{3E0A038B-D834-4930-9981-E89C9BFF83AA}",
+      "techniques": ["T1053.005"],
+      "role": "trigger"
+    },
+    {
+      "ref": "70e86a4d-7641-5f97-aae5-fce1624f964d",
+      "time": "2020-05-02T03:11:18.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "8d22c8a5-6d30-53f0-8022-e6e8427983bf",
+      "time": "2020-05-02T03:11:18.000Z",
+      "host": "SCRANTON",
+      "action": "explicit_credential_logon",
+      "summary": "explicit_credential_logon · by DMEVALS\\pbeesly · ? → 10.0.1.6:445 ·  target pbeesly",
+      "techniques": ["T1078"],
+      "role": "member"
+    },
+    {
+      "ref": "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb",
+      "time": "2020-05-02T03:11:39.000Z",
+      "host": "NASHUA",
+      "action": "service_installed",
+      "summary": "service_installed · PSEXESVC",
+      "techniques": ["T1569.002", "T1543.003"],
+      "role": "trigger"
+    },
+    {
+      "ref": "4c4a4308-d424-5e41-a528-3ba708a0abc7",
+      "time": "2020-05-02T03:11:39.000Z",
+      "host": "NASHUA",
+      "action": "service_installed",
+      "summary": "service_installed · by DMEVALS\\pbeesly · PSEXESVC",
+      "techniques": ["T1569.002", "T1543.003"],
+      "role": "trigger"
+    },
+    {
+      "ref": "7220bc77-accb-560c-8185-74b81dc18aee",
+      "time": "2020-05-02T03:11:40.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\NASHUA$ · \"C:\\Windows\\Temp\\python.exe\" ·  target pbeesly",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "9c13ea7e-398b-57e9-a1e5-2f93d2ae2d9e",
+      "time": "2020-05-02T03:11:40.213Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\Windows\\Temp\\python.exe\"",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "146878cc-718e-5d3c-ba21-5f8b4dcdf372",
+      "time": "2020-05-02T03:12:25.000Z",
+      "host": "SCRANTON",
+      "action": "explicit_credential_logon",
+      "summary": "explicit_credential_logon · by DMEVALS\\pbeesly · ? → 10.0.1.6:445 ·  target pbeesly",
+      "techniques": ["T1078"],
+      "role": "member"
+    },
+    {
+      "ref": "664da9a0-3f19-512c-9eba-dc37063dcb23",
+      "time": "2020-05-02T03:12:25.000Z",
+      "host": "NASHUA",
+      "action": "share_access",
+      "summary": "share_access · by DMEVALS\\pbeesly · \\\\*\\ADMIN$",
+      "techniques": ["T1021.002"],
+      "role": "trigger"
+    },
+    {
+      "ref": "9fb24288-a8ee-5167-9a0d-73b4a3cc9d44",
+      "time": "2020-05-02T03:12:25.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "bc14554b-7586-503b-aa55-3defede0354a",
+      "time": "2020-05-02T03:12:46.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\NASHUA$ · \"C:\\Windows\\Temp\\python.exe\" ·  target pbeesly",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "0733535e-a6e4-5297-bcc9-ee329a223a82",
+      "time": "2020-05-02T03:12:46.846Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\Windows\\Temp\\python.exe\"",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "41322d31-9413-5958-bcc1-32955f24f792",
+      "time": "2020-05-02T03:13:28.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "99021f7e-d18a-5a99-a1f8-3e8035292ab5",
+      "time": "2020-05-02T03:13:28.000Z",
+      "host": "SCRANTON",
+      "action": "explicit_credential_logon",
+      "summary": "explicit_credential_logon · by DMEVALS\\pbeesly · ? → 10.0.1.6:445 ·  target pbeesly",
+      "techniques": ["T1078"],
+      "role": "member"
+    },
+    {
+      "ref": "db577d0a-57ba-597f-b09f-8cfff4675c40",
+      "time": "2020-05-02T03:13:28.000Z",
+      "host": "NASHUA",
+      "action": "share_access",
+      "summary": "share_access · by DMEVALS\\pbeesly · \\\\*\\ADMIN$",
+      "techniques": ["T1021.002"],
+      "role": "trigger"
+    },
+    {
+      "ref": "3e5076f4-3db3-5342-8473-541d8bd0aba9",
+      "time": "2020-05-02T03:13:49.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\NASHUA$ · \"C:\\Windows\\Temp\\python.exe\" ·  target pbeesly",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "e041f2a5-f5c4-564b-995c-4018b7b7cdd3",
+      "time": "2020-05-02T03:13:49.648Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\Windows\\Temp\\python.exe\"",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "trigger"
+    },
+    {
+      "ref": "5765d0b4-45a3-5cac-b79f-b901e2bae591",
+      "time": "2020-05-02T03:14:42.000Z",
+      "host": "SCRANTON",
+      "action": "explicit_credential_logon",
+      "summary": "explicit_credential_logon · by DMEVALS\\pbeesly · ? → 10.0.1.6:445 ·  target pbeesly",
+      "techniques": ["T1078"],
+      "role": "member"
+    },
+    {
+      "ref": "84855fc3-1c0d-56f5-85ff-3fd8ed77cbe0",
+      "time": "2020-05-02T03:14:42.000Z",
+      "host": "NASHUA",
+      "action": "logon_success",
+      "summary": "logon_success · by DMEVALS\\pbeesly",
+      "techniques": [],
+      "role": "member"
+    },
+    {
+      "ref": "16311783-8e33-57d3-aed6-f8ca6c53e565",
+      "time": "2020-05-02T03:15:03.000Z",
+      "host": "NASHUA",
+      "action": "share_object_access",
+      "summary": "share_object_access · by DMEVALS\\pbeesly · \\\\*\\IPC$\\PSEXESVC-SCRANTON-8928-stdin",
+      "techniques": ["T1021.002"],
+      "role": "trigger"
+    },
+    {
+      "ref": "f70c9dfc-a26d-5826-87b7-7785b8220f56",
+      "time": "2020-05-02T03:15:03.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\NASHUA$ · \"C:\\Windows\\Temp\\python.exe\" ·  target pbeesly",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "17ed2abc-f72d-55eb-8d7f-20d80c74d6e4",
+      "time": "2020-05-02T03:15:03.954Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\Windows\\Temp\\python.exe\"",
+      "techniques": ["T1569.002", "T1059.006"],
+      "role": "trigger"
+    },
+    {
+      "ref": "1b1e3ed4-9451-59b4-be7e-2bbb95730223",
+      "time": "2020-05-02T03:15:04.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\Windows\\Temp\\python.exe\"",
+      "techniques": ["T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "c007620f-0847-5d0b-9898-7c8cfed40afd",
+      "time": "2020-05-02T03:15:04.235Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · \"C:\\Windows\\Temp\\python.exe\"",
+      "techniques": ["T1059.006"],
+      "role": "member"
+    },
+    {
+      "ref": "3399a4d0-735a-5ee4-9a68-d0191d6c8dfc",
+      "time": "2020-05-02T03:16:15.000Z",
+      "host": "NEWYORK",
+      "action": "directory_object_access",
+      "summary": "directory_object_access · by DMEVALS\\NEWYORK$",
+      "techniques": ["T1003.006"],
+      "role": "trigger"
+    },
+    {
+      "ref": "4069960d-ab05-5ce0-b6ec-9ea61b70b95b",
+      "time": "2020-05-02T03:16:40.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · C:\\windows\\system32\\cmd.exe",
+      "techniques": ["T1059.003"],
+      "role": "member"
+    },
+    {
+      "ref": "31e6683b-655f-583a-876b-fcffb0022787",
+      "time": "2020-05-02T03:16:40.975Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · C:\\windows\\system32\\cmd.exe",
+      "techniques": ["T1059.003"],
+      "role": "member"
+    },
+    {
+      "ref": "d521ad46-3e27-5361-a9c2-7380fa7d63d8",
+      "time": "2020-05-02T03:16:52.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · .\\sdelete64.exe  /accepteula \"C:\\Windows\\Temp\\Rar.exe\"",
+      "techniques": ["T1070.004"],
+      "role": "trigger"
+    },
+    {
+      "ref": "29aff2a9-a4a7-501e-9a4d-b8de40b00c01",
+      "time": "2020-05-02T03:17:18.000Z",
+      "host": "NASHUA",
+      "action": "process_start",
+      "summary": "process_start · by DMEVALS\\pbeesly · .\\sdelete64.exe  /accepteula \"C:\\Users\\pbeesly\\AppData\\Roaming\\working.zip\"",
+      "techniques": ["T1070.004"],
+      "role": "trigger"
+    },
+    {
+      "ref": "85dfedb8-ff34-5ee9-91be-2f88841d1c4f",
+      "time": "2020-05-02T03:19:12.275Z",
+      "host": "SCRANTON",
+      "action": "registry_value_set",
+      "summary": "registry_value_set · System · HKLM\\System\\CurrentControlSet\\Services\\EventLog\\System\\mrxsmb\\ParameterMessageFile",
+      "techniques": ["T1562.002"],
+      "role": "trigger"
+    }
+  ],
+  "matches": [
+    {
+      "ref": "04acec03-cb7b-4f1e-b9af-70468e98a8b7",
+      "rule_id": "R1_LURE_TO_INTERPRETER",
+      "explanation": [
+        {
+          "step": "lure executed",
+          "summary": "DMEVALS\\pbeesly ran ‮cod.3aka3.scr on SCRANTON",
+          "event_id": "042a998c-a728-5bfc-b984-2b55115bb56a"
+        },
+        {
+          "step": "interpreter started",
+          "summary": "cmd.exe started (\"C:\\windows\\system32\\cmd.exe\")",
+          "event_id": "9e633bdf-c6ca-52ef-a3d8-e888158419ba"
+        }
+      ]
+    },
+    {
+      "ref": "81a771ca-96e7-417b-9933-f235716c7eb8",
+      "rule_id": "R1_LURE_TO_INTERPRETER",
+      "explanation": [
+        {
+          "step": "lure executed",
+          "summary": "DMEVALS\\pbeesly ran ‮cod.3aka3.scr on SCRANTON",
+          "event_id": "1d6dd717-a7fb-5cb1-9772-dd3c0b905058"
+        },
+        {
+          "step": "interpreter started",
+          "summary": "cmd.exe started (\"C:\\windows\\system32\\cmd.exe\")",
+          "event_id": "80a626b0-957e-541a-89a1-2a347295ff56"
+        }
+      ]
+    },
+    {
+      "ref": "ee7ecd48-47a4-496f-98f6-9220f34d55df",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "‮cod.3aka3.scr by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "042a998c-a728-5bfc-b984-2b55115bb56a"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7"
+        }
+      ]
+    },
+    {
+      "ref": "9048d06e-fb03-40e9-810a-96b3e9c92885",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "‮cod.3aka3.scr by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "1d6dd717-a7fb-5cb1-9772-dd3c0b905058"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7"
+        }
+      ]
+    },
+    {
+      "ref": "18434bfc-0049-4976-9582-dd650b4a986c",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "cmd.exe by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "9e633bdf-c6ca-52ef-a3d8-e888158419ba"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7"
+        }
+      ]
+    },
+    {
+      "ref": "56d82ccb-cb0e-4f9f-bbe1-a31fbf43f6ba",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "cmd.exe by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "80a626b0-957e-541a-89a1-2a347295ff56"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7"
+        }
+      ]
+    },
+    {
+      "ref": "fe522352-25f7-4122-975d-beb384770c23",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "cmd.exe by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "ccda010e-a4f2-52c6-8ad3-87e3b646c298"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7"
+        }
+      ]
+    },
+    {
+      "ref": "2e140945-5f06-4897-941b-59ff1ac55b15",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "script_block by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "f32c6801-4728-5aff-959d-02fab7481513"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "00283750-cdb6-5ac1-9b4c-5928dedc175e"
+        }
+      ]
+    },
+    {
+      "ref": "7c0183bb-0b11-4aa7-951b-0889225e5d55",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "cmd.exe by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "3823ee3b-98bc-565f-b191-6f7a5b6316f5"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "00283750-cdb6-5ac1-9b4c-5928dedc175e"
+        }
+      ]
+    },
+    {
+      "ref": "5d9e0a5d-b645-4a2d-aafc-794f0bc062b5",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "script_block by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "5f78c1ed-5798-57e8-a152-34e8c64827d9"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "Bypass User Account Control on SCRANTON",
+          "event_id": "109bf5eb-56be-54aa-b197-365f3edda4ca"
+        }
+      ]
+    },
+    {
+      "ref": "2c888a84-2699-46c2-8030-3bd2c7f5ab64",
+      "rule_id": "R6_MULTI_TACTIC_HOST",
+      "explanation": [
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "defense-evasion",
+          "event_id": "042a998c-a728-5bfc-b984-2b55115bb56a"
+        },
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "execution",
+          "event_id": "f32c6801-4728-5aff-959d-02fab7481513"
+        },
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "credential-access",
+          "event_id": "0ca4525c-ab1b-5603-8063-c5c1b7639e60"
+        }
+      ]
+    },
+    {
+      "ref": "c7df3e5a-cf1e-4b7c-9b4b-b9f70b71dd02",
+      "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+      "explanation": [
+        {
+          "step": "detection",
+          "summary": "LSASS Memory on SCRANTON by unknown user",
+          "event_id": "0ca4525c-ab1b-5603-8063-c5c1b7639e60"
+        }
+      ]
+    },
+    {
+      "ref": "f783cd8d-2136-4823-afb8-7143c76b125d",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "script_block by DMEVALS\\pbeesly on SCRANTON",
+          "event_id": "075924e0-8f35-554b-b154-22cc995aea3f"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "File Deletion on SCRANTON",
+          "event_id": "252e249b-a597-5f85-b171-796ed5bea686"
+        }
+      ]
+    },
+    {
+      "ref": "58c50a86-352c-483d-8020-7367c8f4734e",
+      "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+      "explanation": [
+        {
+          "step": "detection",
+          "summary": "LSASS Memory on SCRANTON by unknown user",
+          "event_id": "20c63d6f-4e3f-5f69-ba4c-2bbd3103227d"
+        }
+      ]
+    },
+    {
+      "ref": "881cfa8a-c7fd-41d5-8160-8575506559fa",
+      "rule_id": "R6_MULTI_TACTIC_HOST",
+      "explanation": [
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "credential-access",
+          "event_id": "48cb000c-9bcd-5f65-a010-b5e04f8748ad"
+        },
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "lateral-movement",
+          "event_id": "5802ff26-f356-572f-a91a-7f84e33f43df"
+        },
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "execution",
+          "event_id": "7bd71410-5d28-56bf-9d67-3848ba6de543"
+        }
+      ]
+    },
+    {
+      "ref": "9862010d-7c3d-49c4-b8c9-23042607df52",
+      "rule_id": "R3_LATERAL_ADMIN_SHARE_SERVICE",
+      "explanation": [
+        {
+          "step": "remote execution attempted",
+          "summary": "DMEVALS\\pbeesly on SCRANTON used credentials of pbeesly for NASHUA",
+          "event_id": "8d22c8a5-6d30-53f0-8022-e6e8427983bf"
+        },
+        {
+          "step": "remote service or share on target",
+          "summary": "Service Execution on NASHUA",
+          "event_id": "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb"
+        }
+      ]
+    },
+    {
+      "ref": "a65eab74-ffd9-4a94-acc7-b4291d3fe6e4",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "6e97ec05-1e4c-5fe5-b483-8ed21efbc715"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: service_installed on NASHUA",
+          "event_id": "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb"
+        }
+      ]
+    },
+    {
+      "ref": "c7a1f83b-e4f7-4998-b455-c56611a7516d",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "b559ba9f-c949-508c-b81e-fcc24fa241f4"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: service_installed on NASHUA",
+          "event_id": "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb"
+        }
+      ]
+    },
+    {
+      "ref": "32e88c28-7ade-49e4-b59d-cf946494cb7f",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "824764cd-1540-56c2-982a-e9f5a903f36a"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: service_installed on NASHUA",
+          "event_id": "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb"
+        }
+      ]
+    },
+    {
+      "ref": "3671311e-43ad-412e-b160-36f3973635ff",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "a0d0fb74-a8a0-5f4f-86e3-76489af36c29"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: service_installed on NASHUA",
+          "event_id": "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb"
+        }
+      ]
+    },
+    {
+      "ref": "67fb4850-f874-46b4-b3af-5c5de175b2f8",
+      "rule_id": "R3_LATERAL_ADMIN_SHARE_SERVICE",
+      "explanation": [
+        {
+          "step": "remote execution attempted",
+          "summary": "DMEVALS\\pbeesly on SCRANTON used credentials of pbeesly for NASHUA",
+          "event_id": "146878cc-718e-5d3c-ba21-5f8b4dcdf372"
+        },
+        {
+          "step": "remote service or share on target",
+          "summary": "SMB/Windows Admin Shares on NASHUA from 10.0.1.4",
+          "event_id": "664da9a0-3f19-512c-9eba-dc37063dcb23"
+        }
+      ]
+    },
+    {
+      "ref": "476b927f-2fc1-454b-a3c9-c1710c4f019f",
+      "rule_id": "R3_LATERAL_ADMIN_SHARE_SERVICE",
+      "explanation": [
+        {
+          "step": "remote execution attempted",
+          "summary": "DMEVALS\\pbeesly on SCRANTON used credentials of pbeesly for NASHUA",
+          "event_id": "99021f7e-d18a-5a99-a1f8-3e8035292ab5"
+        },
+        {
+          "step": "remote service or share on target",
+          "summary": "SMB/Windows Admin Shares on NASHUA from 10.0.1.4",
+          "event_id": "db577d0a-57ba-597f-b09f-8cfff4675c40"
+        }
+      ]
+    },
+    {
+      "ref": "68eb7d21-00e4-46e0-9a84-48da4ddcad41",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "9fb24288-a8ee-5167-9a0d-73b4a3cc9d44"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: python.exe on NASHUA",
+          "event_id": "e041f2a5-f5c4-564b-995c-4018b7b7cdd3"
+        }
+      ]
+    },
+    {
+      "ref": "647e0454-f4d4-4c11-9d99-efcfdc30a65f",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "41322d31-9413-5958-bcc1-32955f24f792"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: python.exe on NASHUA",
+          "event_id": "e041f2a5-f5c4-564b-995c-4018b7b7cdd3"
+        }
+      ]
+    },
+    {
+      "ref": "c69eec6d-c9e4-4f43-952b-93606d207001",
+      "rule_id": "R3_LATERAL_ADMIN_SHARE_SERVICE",
+      "explanation": [
+        {
+          "step": "remote execution attempted",
+          "summary": "DMEVALS\\pbeesly on SCRANTON used credentials of pbeesly for NASHUA",
+          "event_id": "5765d0b4-45a3-5cac-b79f-b901e2bae591"
+        },
+        {
+          "step": "remote service or share on target",
+          "summary": "SMB/Windows Admin Shares on NASHUA from 10.0.1.4",
+          "event_id": "16311783-8e33-57d3-aed6-f8ca6c53e565"
+        }
+      ]
+    },
+    {
+      "ref": "9e402e46-5c34-41b3-ad22-c65e636719b3",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "70e86a4d-7641-5f97-aae5-fce1624f964d"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: service_installed on NASHUA",
+          "event_id": "4c4a4308-d424-5e41-a528-3ba708a0abc7"
+        }
+      ]
+    },
+    {
+      "ref": "24723ff6-4c14-4d9f-b12c-d72c651618de",
+      "rule_id": "R9_REMOTE_EXECUTION",
+      "explanation": [
+        {
+          "step": "network logon from another machine",
+          "summary": "DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+          "event_id": "84855fc3-1c0d-56f5-85ff-3fd8ed77cbe0"
+        },
+        {
+          "step": "remote execution on the host",
+          "summary": "Service Execution: python.exe on NASHUA",
+          "event_id": "17ed2abc-f72d-55eb-8d7f-20d80c74d6e4"
+        }
+      ]
+    },
+    {
+      "ref": "c90302e0-2983-466a-89ea-0ec5cdd9b9e2",
+      "rule_id": "R6_MULTI_TACTIC_HOST",
+      "explanation": [
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "lateral-movement",
+          "event_id": "0f24f10d-b312-5b28-9b7d-310ecd7898bd"
+        },
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "execution",
+          "event_id": "70a669e6-c151-5eba-bf7f-63f4a8efaadc"
+        },
+        {
+          "step": "Several attack tactics on one host",
+          "summary": "credential-access",
+          "event_id": "3399a4d0-735a-5ee4-9a68-d0191d6c8dfc"
+        }
+      ]
+    },
+    {
+      "ref": "c957ebe7-478e-4ed2-ab8b-4d4b4bf3d94e",
+      "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+      "explanation": [
+        {
+          "step": "detection",
+          "summary": "DCSync on NEWYORK by DMEVALS\\NEWYORK$",
+          "event_id": "3399a4d0-735a-5ee4-9a68-d0191d6c8dfc"
+        }
+      ]
+    },
+    {
+      "ref": "c1e537c0-83ed-4e0f-b735-3d16813db75e",
+      "rule_id": "R2_EXEC_THEN_EVASION",
+      "explanation": [
+        {
+          "step": "suspicious execution",
+          "summary": "python.exe by DMEVALS\\pbeesly on NASHUA",
+          "event_id": "9c13ea7e-398b-57e9-a1e5-2f93d2ae2d9e"
+        },
+        {
+          "step": "escalation or evasion",
+          "summary": "File Deletion on NASHUA",
+          "event_id": "d521ad46-3e27-5361-a9c2-7380fa7d63d8"
+        }
+      ]
+    }
+  ],
+  "risk_factors": [
+    {
+      "name": "severity",
+      "contribution": 20,
+      "reason": "incident severity is critical"
+    },
+    {
+      "name": "stage",
+      "contribution": 17,
+      "reason": "furthest attack stage reached: lateral-movement"
+    },
+    {
+      "name": "asset_criticality",
+      "contribution": 15,
+      "reason": "most critical asset involved is critical"
+    },
+    {
+      "name": "privileged_identity",
+      "contribution": 0,
+      "reason": "no privileged account involved"
+    },
+    {
+      "name": "blast_radius",
+      "contribution": 1.5,
+      "reason": "from what the attacker holds, 1 more asset(s) and 0 crown jewel(s) are reachable"
+    },
+    {
+      "name": "path_to_crown_jewel",
+      "contribution": 10,
+      "reason": "a crown jewel is already involved in the incident"
+    },
+    {
+      "name": "exploitable_vulnerability",
+      "contribution": 5,
+      "reason": "2 remotely exploitable critical vulnerability(ies) on involved assets"
+    },
+    {
+      "name": "spread",
+      "contribution": 3.3,
+      "reason": "3 host(s) involved"
+    },
+    {
+      "name": "confidence",
+      "contribution": 0,
+      "reason": "score scaled by confidence 0.90"
+    }
+  ],
+  "actions": [
+    {
+      "action_type": "collect_triage",
+      "target_id": "e5f57e6d-6ff2-5e8b-b76d-e0d3cd3fc851",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:2772",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:{47ab858c-e144-5eac-ab03-000000000400}",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:8524",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:{47ab858c-e13c-5eac-a903-000000000400}",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:{47ab858c-e18b-5eac-b103-000000000400}",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "quarantine_file",
+      "target_id": "SCRANTON:c:\\programdata\\victim\\‮cod.3aka3.scr",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "revoke_sessions",
+      "target_id": "7743c4b4-e574-5c88-8090-20598fe27a0f",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "reset_password",
+      "target_id": "7743c4b4-e574-5c88-8090-20598fe27a0f",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "isolate_host",
+      "target_id": "e5f57e6d-6ff2-5e8b-b76d-e0d3cd3fc851",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "collect_triage",
+      "target_id": "d86ad7b4-8556-58ad-80a9-c71221f3b6fa",
+      "status": "succeeded"
+    },
+    {
+      "action_type": "isolate_host",
+      "target_id": "d86ad7b4-8556-58ad-80a9-c71221f3b6fa",
+      "status": "succeeded"
+    }
+  ],
+  "catalog": [
+    {
+      "action_type": "collect_triage",
+      "target_type": "asset",
+      "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+      "candidates": [
+        {
+          "id": "e5f57e6d-6ff2-5e8b-b76d-e0d3cd3fc851",
+          "label": "SCRANTON",
+          "facts": {
+            "criticality": "medium",
+            "role": "workstation",
+            "resolved": true
+          },
+          "evidence": [
+            "042a998c-a728-5bfc-b984-2b55115bb56a",
+            "1d6dd717-a7fb-5cb1-9772-dd3c0b905058",
+            "9e633bdf-c6ca-52ef-a3d8-e888158419ba",
+            "80a626b0-957e-541a-89a1-2a347295ff56",
+            "3823ee3b-98bc-565f-b191-6f7a5b6316f5",
+            "ccda010e-a4f2-52c6-8ad3-87e3b646c298",
+            "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7",
+            "00283750-cdb6-5ac1-9b4c-5928dedc175e",
+            "5f78c1ed-5798-57e8-a152-34e8c64827d9",
+            "f32c6801-4728-5aff-959d-02fab7481513",
+            "109bf5eb-56be-54aa-b197-365f3edda4ca",
+            "0ca4525c-ab1b-5603-8063-c5c1b7639e60",
+            "252e249b-a597-5f85-b171-796ed5bea686",
+            "075924e0-8f35-554b-b154-22cc995aea3f",
+            "20c63d6f-4e3f-5f69-ba4c-2bbd3103227d",
+            "aa9c84f4-415c-5a9d-80cb-cee93a62c6cf",
+            "70befe22-4d7f-5870-be0b-bbdf3a52af30",
+            "8d22c8a5-6d30-53f0-8022-e6e8427983bf",
+            "146878cc-718e-5d3c-ba21-5f8b4dcdf372",
+            "99021f7e-d18a-5a99-a1f8-3e8035292ab5"
+          ]
+        },
+        {
+          "id": "d86ad7b4-8556-58ad-80a9-c71221f3b6fa",
+          "label": "NASHUA",
+          "facts": {
+            "criticality": "medium",
+            "role": "workstation",
+            "resolved": true
+          },
+          "evidence": [
+            "48cb000c-9bcd-5f65-a010-b5e04f8748ad",
+            "5802ff26-f356-572f-a91a-7f84e33f43df",
+            "6e97ec05-1e4c-5fe5-b483-8ed21efbc715",
+            "824764cd-1540-56c2-982a-e9f5a903f36a",
+            "a0d0fb74-a8a0-5f4f-86e3-76489af36c29",
+            "b559ba9f-c949-508c-b81e-fcc24fa241f4",
+            "7bd71410-5d28-56bf-9d67-3848ba6de543",
+            "70e86a4d-7641-5f97-aae5-fce1624f964d",
+            "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb",
+            "4c4a4308-d424-5e41-a528-3ba708a0abc7",
+            "7220bc77-accb-560c-8185-74b81dc18aee",
+            "9c13ea7e-398b-57e9-a1e5-2f93d2ae2d9e",
+            "664da9a0-3f19-512c-9eba-dc37063dcb23",
+            "9fb24288-a8ee-5167-9a0d-73b4a3cc9d44",
+            "bc14554b-7586-503b-aa55-3defede0354a",
+            "0733535e-a6e4-5297-bcc9-ee329a223a82",
+            "41322d31-9413-5958-bcc1-32955f24f792",
+            "db577d0a-57ba-597f-b09f-8cfff4675c40",
+            "3e5076f4-3db3-5342-8473-541d8bd0aba9",
+            "e041f2a5-f5c4-564b-995c-4018b7b7cdd3"
+          ]
+        },
+        {
+          "id": "9aba77e3-67ac-5f26-8f7a-aacfb1a348b8",
+          "label": "NEWYORK",
+          "facts": {
+            "criticality": "critical",
+            "role": "domain_controller",
+            "resolved": true
+          },
+          "evidence": [
+            "70a669e6-c151-5eba-bf7f-63f4a8efaadc",
+            "0f24f10d-b312-5b28-9b7d-310ecd7898bd",
+            "3399a4d0-735a-5ee4-9a68-d0191d6c8dfc"
+          ]
+        }
+      ]
+    },
+    {
+      "action_type": "kill_process",
+      "target_type": "process",
+      "description": "Terminate the process and its children",
+      "candidates": [
+        {
+          "id": "SCRANTON:8524",
+          "label": "‮cod.3aka3.scr (pid 8524) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 8524,
+            "image": "C:\\ProgramData\\victim\\‮cod.3aka3.scr",
+            "system_process": false
+          },
+          "evidence": ["042a998c-a728-5bfc-b984-2b55115bb56a"]
+        },
+        {
+          "id": "SCRANTON:2772",
+          "label": "cmd.exe (pid 2772) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 2772,
+            "image": "C:\\Windows\\System32\\cmd.exe",
+            "system_process": false
+          },
+          "evidence": ["9e633bdf-c6ca-52ef-a3d8-e888158419ba"]
+        },
+        {
+          "id": "SCRANTON:{47ab858c-e13c-5eac-a903-000000000400}",
+          "label": "‮cod.3aka3.scr (pid 8524) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 8524,
+            "image": "C:\\ProgramData\\victim\\‮cod.3aka3.scr",
+            "system_process": false
+          },
+          "evidence": ["1d6dd717-a7fb-5cb1-9772-dd3c0b905058"]
+        },
+        {
+          "id": "SCRANTON:{47ab858c-e144-5eac-ab03-000000000400}",
+          "label": "cmd.exe (pid 2772) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 2772,
+            "image": "C:\\Windows\\System32\\cmd.exe",
+            "system_process": false
+          },
+          "evidence": ["80a626b0-957e-541a-89a1-2a347295ff56"]
+        },
+        {
+          "id": "SCRANTON:{47ab858c-e18b-5eac-b103-000000000400}",
+          "label": "powershell.exe (pid 6868) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 6868,
+            "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "system_process": false
+          },
+          "evidence": ["ec2bd40f-2f1d-5561-985e-b5e9bd454fb7", "00283750-cdb6-5ac1-9b4c-5928dedc175e"]
+        },
+        {
+          "id": "SCRANTON:{47ab858c-e188-5eac-b003-000000000400}",
+          "label": "cmd.exe (pid 3480) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 3480,
+            "image": "C:\\Windows\\System32\\cmd.exe",
+            "system_process": false
+          },
+          "evidence": ["ccda010e-a4f2-52c6-8ad3-87e3b646c298"]
+        },
+        {
+          "id": "SCRANTON:3480",
+          "label": "cmd.exe (pid 3480) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 3480,
+            "image": "C:\\Windows\\System32\\cmd.exe",
+            "system_process": false
+          },
+          "evidence": ["3823ee3b-98bc-565f-b191-6f7a5b6316f5"]
+        },
+        {
+          "id": "SCRANTON:{47ab858c-e1f8-5eac-bc03-000000000400}",
+          "label": "powershell.exe (pid 3832) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 3832,
+            "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "system_process": false
+          },
+          "evidence": ["109bf5eb-56be-54aa-b197-365f3edda4ca"]
+        },
+        {
+          "id": "SCRANTON:{47ab858c-e23d-5eac-c603-000000000400}",
+          "label": "powershell.exe (pid 3876) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 3876,
+            "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "system_process": false
+          },
+          "evidence": ["0ca4525c-ab1b-5603-8063-c5c1b7639e60"]
+        },
+        {
+          "id": "SCRANTON:8848",
+          "label": "sdelete64.exe (pid 8848) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 8848,
+            "image": "C:\\Program Files\\SysinternalsSuite\\sdelete64.exe",
+            "system_process": false
+          },
+          "evidence": ["252e249b-a597-5f85-b171-796ed5bea686"]
+        },
+        {
+          "id": "SCRANTON:{47ab858c-e1e4-5eac-b803-000000000400}",
+          "label": "powershell.exe (pid 2976) on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "pid": 2976,
+            "image": "C:\\windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell.exe",
+            "system_process": false
+          },
+          "evidence": ["20c63d6f-4e3f-5f69-ba4c-2bbd3103227d"]
+        },
+        {
+          "id": "NASHUA:{5aa8ec29-e463-5eac-6303-000000000400}",
+          "label": "wsmprovhost.exe (pid 7720) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 7720,
+            "image": "C:\\windows\\system32\\wsmprovhost.exe",
+            "system_process": false
+          },
+          "evidence": ["48cb000c-9bcd-5f65-a010-b5e04f8748ad"]
+        },
+        {
+          "id": "NASHUA:{5aa8ec29-e56d-5eac-6e03-000000000400}",
+          "label": "python.exe (pid 4592) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 4592,
+            "image": "C:\\Windows\\Temp\\python.exe",
+            "system_process": false
+          },
+          "evidence": ["e041f2a5-f5c4-564b-995c-4018b7b7cdd3"]
+        },
+        {
+          "id": "NASHUA:{5aa8ec29-e5b7-5eac-7703-000000000400}",
+          "label": "python.exe (pid 2952) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 2952,
+            "image": "C:\\Windows\\Temp\\python.exe",
+            "system_process": false
+          },
+          "evidence": ["17ed2abc-f72d-55eb-8d7f-20d80c74d6e4"]
+        },
+        {
+          "id": "NASHUA:{5aa8ec29-e4ec-5eac-6803-000000000400}",
+          "label": "python.exe (pid 2792) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 2792,
+            "image": "C:\\Windows\\Temp\\python.exe",
+            "system_process": false
+          },
+          "evidence": ["9c13ea7e-398b-57e9-a1e5-2f93d2ae2d9e"]
+        },
+        {
+          "id": "NASHUA:3552",
+          "label": "sdelete64.exe (pid 3552) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 3552,
+            "image": "C:\\Windows\\Temp\\sdelete64.exe",
+            "system_process": false
+          },
+          "evidence": ["d521ad46-3e27-5361-a9c2-7380fa7d63d8"]
+        },
+        {
+          "id": "NASHUA:4592",
+          "label": "python.exe (pid 4592) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 4592,
+            "image": "C:\\Windows\\Temp\\python.exe",
+            "system_process": false
+          },
+          "evidence": ["3e5076f4-3db3-5342-8473-541d8bd0aba9"]
+        },
+        {
+          "id": "NASHUA:{5aa8ec29-e5b8-5eac-7903-000000000400}",
+          "label": "python.exe (pid 2172) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 2172,
+            "image": "C:\\Windows\\Temp\\python.exe",
+            "system_process": false
+          },
+          "evidence": ["c007620f-0847-5d0b-9898-7c8cfed40afd"]
+        },
+        {
+          "id": "NASHUA:2792",
+          "label": "python.exe (pid 2792) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 2792,
+            "image": "C:\\Windows\\Temp\\python.exe",
+            "system_process": false
+          },
+          "evidence": ["7220bc77-accb-560c-8185-74b81dc18aee"]
+        },
+        {
+          "id": "NASHUA:1088",
+          "label": "python.exe (pid 1088) on NASHUA",
+          "facts": {
+            "host": "NASHUA",
+            "pid": 1088,
+            "image": "C:\\Windows\\Temp\\python.exe",
+            "system_process": false
+          },
+          "evidence": ["bc14554b-7586-503b-aa55-3defede0354a"]
+        }
+      ]
+    },
+    {
+      "action_type": "quarantine_file",
+      "target_type": "file",
+      "description": "Move the file to quarantine",
+      "candidates": [
+        {
+          "id": "SCRANTON:c:\\programdata\\victim\\‮cod.3aka3.scr",
+          "label": "C:\\ProgramData\\victim\\‮cod.3aka3.scr on SCRANTON",
+          "facts": {
+            "host": "SCRANTON",
+            "path": "C:\\ProgramData\\victim\\‮cod.3aka3.scr"
+          },
+          "evidence": ["042a998c-a728-5bfc-b984-2b55115bb56a", "1d6dd717-a7fb-5cb1-9772-dd3c0b905058"]
+        }
+      ]
+    },
+    {
+      "action_type": "isolate_host",
+      "target_type": "asset",
+      "description": "Network-isolate the host (EDR containment)",
+      "candidates": [
+        {
+          "id": "e5f57e6d-6ff2-5e8b-b76d-e0d3cd3fc851",
+          "label": "SCRANTON",
+          "facts": {
+            "criticality": "medium",
+            "role": "workstation",
+            "resolved": true
+          },
+          "evidence": [
+            "042a998c-a728-5bfc-b984-2b55115bb56a",
+            "1d6dd717-a7fb-5cb1-9772-dd3c0b905058",
+            "9e633bdf-c6ca-52ef-a3d8-e888158419ba",
+            "80a626b0-957e-541a-89a1-2a347295ff56",
+            "3823ee3b-98bc-565f-b191-6f7a5b6316f5",
+            "ccda010e-a4f2-52c6-8ad3-87e3b646c298",
+            "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7",
+            "00283750-cdb6-5ac1-9b4c-5928dedc175e",
+            "5f78c1ed-5798-57e8-a152-34e8c64827d9",
+            "f32c6801-4728-5aff-959d-02fab7481513",
+            "109bf5eb-56be-54aa-b197-365f3edda4ca",
+            "0ca4525c-ab1b-5603-8063-c5c1b7639e60",
+            "252e249b-a597-5f85-b171-796ed5bea686",
+            "075924e0-8f35-554b-b154-22cc995aea3f",
+            "20c63d6f-4e3f-5f69-ba4c-2bbd3103227d",
+            "aa9c84f4-415c-5a9d-80cb-cee93a62c6cf",
+            "70befe22-4d7f-5870-be0b-bbdf3a52af30",
+            "8d22c8a5-6d30-53f0-8022-e6e8427983bf",
+            "146878cc-718e-5d3c-ba21-5f8b4dcdf372",
+            "99021f7e-d18a-5a99-a1f8-3e8035292ab5"
+          ]
+        },
+        {
+          "id": "d86ad7b4-8556-58ad-80a9-c71221f3b6fa",
+          "label": "NASHUA",
+          "facts": {
+            "criticality": "medium",
+            "role": "workstation",
+            "resolved": true
+          },
+          "evidence": [
+            "48cb000c-9bcd-5f65-a010-b5e04f8748ad",
+            "5802ff26-f356-572f-a91a-7f84e33f43df",
+            "6e97ec05-1e4c-5fe5-b483-8ed21efbc715",
+            "824764cd-1540-56c2-982a-e9f5a903f36a",
+            "a0d0fb74-a8a0-5f4f-86e3-76489af36c29",
+            "b559ba9f-c949-508c-b81e-fcc24fa241f4",
+            "7bd71410-5d28-56bf-9d67-3848ba6de543",
+            "70e86a4d-7641-5f97-aae5-fce1624f964d",
+            "2dd8f78e-144e-579e-9cf6-be9cb5fb90eb",
+            "4c4a4308-d424-5e41-a528-3ba708a0abc7",
+            "7220bc77-accb-560c-8185-74b81dc18aee",
+            "9c13ea7e-398b-57e9-a1e5-2f93d2ae2d9e",
+            "664da9a0-3f19-512c-9eba-dc37063dcb23",
+            "9fb24288-a8ee-5167-9a0d-73b4a3cc9d44",
+            "bc14554b-7586-503b-aa55-3defede0354a",
+            "0733535e-a6e4-5297-bcc9-ee329a223a82",
+            "41322d31-9413-5958-bcc1-32955f24f792",
+            "db577d0a-57ba-597f-b09f-8cfff4675c40",
+            "3e5076f4-3db3-5342-8473-541d8bd0aba9",
+            "e041f2a5-f5c4-564b-995c-4018b7b7cdd3"
+          ]
+        },
+        {
+          "id": "9aba77e3-67ac-5f26-8f7a-aacfb1a348b8",
+          "label": "NEWYORK",
+          "facts": {
+            "criticality": "critical",
+            "role": "domain_controller",
+            "resolved": true
+          },
+          "evidence": [
+            "70a669e6-c151-5eba-bf7f-63f4a8efaadc",
+            "0f24f10d-b312-5b28-9b7d-310ecd7898bd",
+            "3399a4d0-735a-5ee4-9a68-d0191d6c8dfc"
+          ]
+        }
+      ]
+    },
+    {
+      "action_type": "disable_account",
+      "target_type": "identity",
+      "description": "Disable the account in the directory",
+      "candidates": [
+        {
+          "id": "7743c4b4-e574-5c88-8090-20598fe27a0f",
+          "label": "DMEVALS\\pbeesly",
+          "facts": {
+            "privileged": false,
+            "kind": "user"
+          },
+          "evidence": [
+            "042a998c-a728-5bfc-b984-2b55115bb56a",
+            "1d6dd717-a7fb-5cb1-9772-dd3c0b905058",
+            "9e633bdf-c6ca-52ef-a3d8-e888158419ba",
+            "80a626b0-957e-541a-89a1-2a347295ff56",
+            "3823ee3b-98bc-565f-b191-6f7a5b6316f5",
+            "ccda010e-a4f2-52c6-8ad3-87e3b646c298",
+            "5f78c1ed-5798-57e8-a152-34e8c64827d9",
+            "f32c6801-4728-5aff-959d-02fab7481513",
+            "252e249b-a597-5f85-b171-796ed5bea686",
+            "075924e0-8f35-554b-b154-22cc995aea3f",
+            "0f24f10d-b312-5b28-9b7d-310ecd7898bd",
+            "aa9c84f4-415c-5a9d-80cb-cee93a62c6cf",
+            "70befe22-4d7f-5870-be0b-bbdf3a52af30",
+            "5802ff26-f356-572f-a91a-7f84e33f43df",
+            "6e97ec05-1e4c-5fe5-b483-8ed21efbc715",
+            "824764cd-1540-56c2-982a-e9f5a903f36a",
+            "a0d0fb74-a8a0-5f4f-86e3-76489af36c29",
+            "b559ba9f-c949-508c-b81e-fcc24fa241f4",
+            "70e86a4d-7641-5f97-aae5-fce1624f964d",
+            "8d22c8a5-6d30-53f0-8022-e6e8427983bf"
+          ]
+        }
+      ]
+    },
+    {
+      "action_type": "reset_password",
+      "target_type": "identity",
+      "description": "Force a password reset at next logon and invalidate the current one",
+      "candidates": [
+        {
+          "id": "7743c4b4-e574-5c88-8090-20598fe27a0f",
+          "label": "DMEVALS\\pbeesly",
+          "facts": {
+            "privileged": false,
+            "kind": "user"
+          },
+          "evidence": [
+            "042a998c-a728-5bfc-b984-2b55115bb56a",
+            "1d6dd717-a7fb-5cb1-9772-dd3c0b905058",
+            "9e633bdf-c6ca-52ef-a3d8-e888158419ba",
+            "80a626b0-957e-541a-89a1-2a347295ff56",
+            "3823ee3b-98bc-565f-b191-6f7a5b6316f5",
+            "ccda010e-a4f2-52c6-8ad3-87e3b646c298",
+            "5f78c1ed-5798-57e8-a152-34e8c64827d9",
+            "f32c6801-4728-5aff-959d-02fab7481513",
+            "252e249b-a597-5f85-b171-796ed5bea686",
+            "075924e0-8f35-554b-b154-22cc995aea3f",
+            "0f24f10d-b312-5b28-9b7d-310ecd7898bd",
+            "aa9c84f4-415c-5a9d-80cb-cee93a62c6cf",
+            "70befe22-4d7f-5870-be0b-bbdf3a52af30",
+            "5802ff26-f356-572f-a91a-7f84e33f43df",
+            "6e97ec05-1e4c-5fe5-b483-8ed21efbc715",
+            "824764cd-1540-56c2-982a-e9f5a903f36a",
+            "a0d0fb74-a8a0-5f4f-86e3-76489af36c29",
+            "b559ba9f-c949-508c-b81e-fcc24fa241f4",
+            "70e86a4d-7641-5f97-aae5-fce1624f964d",
+            "8d22c8a5-6d30-53f0-8022-e6e8427983bf"
+          ]
+        }
+      ]
+    },
+    {
+      "action_type": "revoke_sessions",
+      "target_type": "identity",
+      "description": "Revoke the account’s sessions and Kerberos tickets",
+      "candidates": [
+        {
+          "id": "7743c4b4-e574-5c88-8090-20598fe27a0f",
+          "label": "DMEVALS\\pbeesly",
+          "facts": {
+            "privileged": false,
+            "kind": "user"
+          },
+          "evidence": [
+            "042a998c-a728-5bfc-b984-2b55115bb56a",
+            "1d6dd717-a7fb-5cb1-9772-dd3c0b905058",
+            "9e633bdf-c6ca-52ef-a3d8-e888158419ba",
+            "80a626b0-957e-541a-89a1-2a347295ff56",
+            "3823ee3b-98bc-565f-b191-6f7a5b6316f5",
+            "ccda010e-a4f2-52c6-8ad3-87e3b646c298",
+            "5f78c1ed-5798-57e8-a152-34e8c64827d9",
+            "f32c6801-4728-5aff-959d-02fab7481513",
+            "252e249b-a597-5f85-b171-796ed5bea686",
+            "075924e0-8f35-554b-b154-22cc995aea3f",
+            "0f24f10d-b312-5b28-9b7d-310ecd7898bd",
+            "aa9c84f4-415c-5a9d-80cb-cee93a62c6cf",
+            "70befe22-4d7f-5870-be0b-bbdf3a52af30",
+            "5802ff26-f356-572f-a91a-7f84e33f43df",
+            "6e97ec05-1e4c-5fe5-b483-8ed21efbc715",
+            "824764cd-1540-56c2-982a-e9f5a903f36a",
+            "a0d0fb74-a8a0-5f4f-86e3-76489af36c29",
+            "b559ba9f-c949-508c-b81e-fcc24fa241f4",
+            "70e86a4d-7641-5f97-aae5-fce1624f964d",
+            "8d22c8a5-6d30-53f0-8022-e6e8427983bf"
+          ]
+        }
+      ]
+    }
+  ]
+}

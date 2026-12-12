@@ -1,0 +1,38 @@
+{
+  "split": "validation",
+  "provider": "rules",
+  "model": "rules-v1",
+  "recordings": 18,
+  "incidents": 16,
+  "incidents_about_label": 11,
+  "grounded": 1.0,
+  "fallback": 0.0,
+  "dropped_items": 0,
+  "citations_valid": 1.0,
+  "unsupported_identifiers": 0,
+  "key_fact_coverage": 0.889,
+  "key_fact_coverage_by_kind": {
+    "asset": 1.0,
+    "identity": 1.0,
+    "tactic": 0.818,
+    "technique": 0.727
+  },
+  "key_fact_coverage_of_known": 1.0,
+  "expected_action_rate": 0.909,
+  "expected_action_added_by_ai": 0.455,
+  "recommendations_valid": 1.0,
+  "recommendations_per_incident": 0.9,
+  "latency_ms": {
+    "p50": 0.2,
+    "p95": 0.3
+  },
+  "missed_facts": [
+    "SDWIN-200806035621.json#1: tactic lateral-movement (not detected, so not in the request)",
+    "SDWIN-201019232515.json#1: technique T1055 (not detected, so not in the request)",
+    "SDWIN-201022022144.json#1: technique T1218.005 (not detected, so not in the request)",
+    "SDWIN-201023031210.json#1: technique T1055.002 (not detected, so not in the request)",
+    "SDWIN-201219070027.json#1: tactic lateral-movement (not detected, so not in the request)"
+  ],
+  "missed_actions": ["SDWIN-190518202151.json#1 (credential_access)"],
+  "unsupported": []
+}

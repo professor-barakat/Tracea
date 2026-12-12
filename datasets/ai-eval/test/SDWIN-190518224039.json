@@ -1,0 +1,16 @@
+{
+  "incident_key": "SDWIN-190518224039",
+  "split": "test",
+  "category": "discovery",
+  "expected": {
+    "techniques": [
+      "T1069.001"
+    ],
+    "tactic": "discovery",
+    "actions": [
+      "collect_triage",
+      "revoke_sessions"
+    ]
+  },
+  "requests": []
+}

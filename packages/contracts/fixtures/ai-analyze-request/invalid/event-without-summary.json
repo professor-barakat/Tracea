@@ -1,0 +1,19 @@
+{
+  "tenant_id": "t1",
+  "incident": {
+    "id": "i1",
+    "number": 1,
+    "title": "x",
+    "severity": "high",
+    "status": "open",
+    "first_seen": "2020-05-01T00:00:00Z",
+    "last_seen": "2020-05-01T01:00:00Z"
+  },
+  "events": [
+    {
+      "ref": "e1",
+      "time": "2020-05-01T00:00:00Z",
+      "action": "process_start"
+    }
+  ]
+}

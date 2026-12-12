@@ -1,0 +1,368 @@
+{
+  "incident_key": "SDWIN-201018225619",
+  "split": "test",
+  "category": "credential_access",
+  "expected": {
+    "techniques": [
+      "T1003.001"
+    ],
+    "tactic": "credential-access",
+    "actions": [
+      "reset_password",
+      "revoke_sessions",
+      "disable_account"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": false,
+      "request": {
+        "tenant_id": "73d88191-d1f6-4850-9e3c-ccd00011f597",
+        "incident": {
+          "id": "3f052187-8ca8-5804-bb94-5127facd7982",
+          "number": 1,
+          "title": "Clear Windows Event Logs on WORKSTATION5",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 23,
+          "techniques": [
+            "T1070.001"
+          ],
+          "tactics": [
+            "defense-evasion"
+          ],
+          "first_seen": "2020-10-18T10:56:05.751Z",
+          "last_seen": "2020-10-18T10:56:05.751Z"
+        },
+        "entities": [
+          {
+            "ref": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "45f0ce8a-8646-5635-8191-f5ce95dbbb9e",
+            "time": "2020-10-18T10:56:05.751Z",
+            "host": "WORKSTATION5",
+            "action": "audit_log_cleared",
+            "summary": "audit_log_cleared",
+            "techniques": [
+              "T1070.001"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "50194a78-b2e3-4cfc-9032-ded1cfb558ed",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "Clear Windows Event Logs on WORKSTATION5 by unknown user",
+                "event_id": "45f0ce8a-8646-5635-8191-f5ce95dbbb9e"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 10,
+            "reason": "furthest attack stage reached: defense-evasion"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.95"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 45613 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "isolate_host",
+            "target_id": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "45f0ce8a-8646-5635-8191-f5ce95dbbb9e"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "45f0ce8a-8646-5635-8191-f5ce95dbbb9e"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "73d88191-d1f6-4850-9e3c-ccd00011f597",
+        "incident": {
+          "id": "e256809c-f612-5523-9e42-3a5064a9ce19",
+          "number": 2,
+          "title": "LSASS Memory on WORKSTATION5",
+          "severity": "critical",
+          "status": "new",
+          "risk_score": 29,
+          "techniques": [
+            "T1003.001"
+          ],
+          "tactics": [
+            "credential-access"
+          ],
+          "first_seen": "2020-10-19T02:56:14.360Z",
+          "last_seen": "2020-10-19T02:56:14.360Z"
+        },
+        "entities": [
+          {
+            "ref": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "c9fce1f1-7f9f-5484-b744-c3a21c7425ac",
+            "time": "2020-10-19T02:56:14.360Z",
+            "host": "WORKSTATION5",
+            "action": "lsass_access",
+            "summary": "lsass_access · C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe · C:\\windows\\system32\\lsass.exe",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "e934026f-8b52-45a5-9ed4-91fb47e2ce72",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "LSASS Memory on WORKSTATION5 by unknown user",
+                "event_id": "c9fce1f1-7f9f-5484-b744-c3a21c7425ac"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 20,
+            "reason": "incident severity is critical"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.90"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 45597 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "kill_process",
+            "target_id": "WORKSTATION5:{39e4a257-004e-5f8d-4304-000000000700}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "collect_triage",
+            "target_id": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+            "status": "succeeded"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "c9fce1f1-7f9f-5484-b744-c3a21c7425ac"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "WORKSTATION5:{39e4a257-004e-5f8d-4304-000000000700}",
+                "label": "outflank-dumpert.exe (pid 6772) on WORKSTATION5",
+                "facts": {
+                  "host": "WORKSTATION5",
+                  "pid": 6772,
+                  "image": "C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "c9fce1f1-7f9f-5484-b744-c3a21c7425ac"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "4dac0c23-8c49-5597-b51f-18c2328837a8",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "c9fce1f1-7f9f-5484-b744-c3a21c7425ac"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

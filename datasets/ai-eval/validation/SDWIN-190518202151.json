@@ -1,0 +1,208 @@
+{
+  "incident_key": "SDWIN-190518202151",
+  "split": "validation",
+  "category": "credential_access",
+  "expected": {
+    "techniques": [
+      "T1003.001"
+    ],
+    "tactic": "credential-access",
+    "actions": [
+      "reset_password",
+      "revoke_sessions",
+      "disable_account"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "1f1e158d-4e9b-4e57-8643-ac3d57d74742",
+        "incident": {
+          "id": "e6290e8d-bc51-5121-a098-b5f3c812d045",
+          "number": 1,
+          "title": "LSASS Memory on WORKSTATION5",
+          "severity": "critical",
+          "status": "new",
+          "risk_score": 29,
+          "techniques": [
+            "T1003.001"
+          ],
+          "tactics": [
+            "credential-access"
+          ],
+          "first_seen": "2020-08-07T14:32:56.540Z",
+          "last_seen": "2020-08-07T14:32:56.540Z"
+        },
+        "entities": [
+          {
+            "ref": "949e10b8-f6d7-5577-8ea2-81bdf756a912",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "91f7f99a-b26a-5b3e-8a83-51315f6e9fda",
+            "time": "2020-08-07T14:32:56.540Z",
+            "host": "WORKSTATION5",
+            "action": "lsass_access",
+            "summary": "lsass_access · C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe · C:\\windows\\system32\\lsass.exe",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "e6892153-8ebf-441b-9148-5a6c836a69c1",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "LSASS Memory on WORKSTATION5 by unknown user",
+                "event_id": "91f7f99a-b26a-5b3e-8a83-51315f6e9fda"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 20,
+            "reason": "incident severity is critical"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.90"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 47337 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "kill_process",
+            "target_id": "WORKSTATION5:{297bc33e-65d0-5f2d-8207-000000000400}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "949e10b8-f6d7-5577-8ea2-81bdf756a912",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "collect_triage",
+            "target_id": "949e10b8-f6d7-5577-8ea2-81bdf756a912",
+            "status": "succeeded"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "949e10b8-f6d7-5577-8ea2-81bdf756a912",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "91f7f99a-b26a-5b3e-8a83-51315f6e9fda"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "WORKSTATION5:{297bc33e-65d0-5f2d-8207-000000000400}",
+                "label": "powershell.exe (pid 1648) on WORKSTATION5",
+                "facts": {
+                  "host": "WORKSTATION5",
+                  "pid": 1648,
+                  "image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "91f7f99a-b26a-5b3e-8a83-51315f6e9fda"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "949e10b8-f6d7-5577-8ea2-81bdf756a912",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "91f7f99a-b26a-5b3e-8a83-51315f6e9fda"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tracea.local/schemas/ai-analyze-request.v1.json",
+  "title": "AnalyzeRequest",
+  "description": "Body of POST /v1/analyze (AI-02). Built by the worker from TRACEA's own records: the incident, its entities, up to 400 events, correlation matches, risk factors, existing actions and the catalog of response actions the AI may choose from. Every id the AI may cite is in this document.",
+  "$defs": {
+    "Candidate": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "facts": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facts"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": ["id", "label"],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "CatalogEntry": {
+      "properties": {
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "target_type": {
+          "title": "Target Type",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "candidates": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": ["action_type", "target_type", "description"],
+      "title": "CatalogEntry",
+      "type": "object"
+    },
+    "Entity": {
+      "properties": {
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "facts": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facts"
+        }
+      },
+      "required": ["ref", "type", "name", "role"],
+      "title": "Entity",
+      "type": "object"
+    },
+    "Event": {
+      "properties": {
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "techniques": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Techniques",
+          "type": "array"
+        },
+        "role": {
+          "default": "member",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": ["ref", "time", "action", "summary"],
+      "title": "Event",
+      "type": "object"
+    },
+    "ExistingAction": {
+      "properties": {
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": ["action_type", "target_id", "status"],
+      "title": "ExistingAction",
+      "type": "object"
+    },
+    "Factor": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "contribution": {
+          "title": "Contribution",
+          "type": "number"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": ["name", "contribution", "reason"],
+      "title": "Factor",
+      "type": "object"
+    },
+    "Incident": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "risk_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Score"
+        },
+        "techniques": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Techniques",
+          "type": "array"
+        },
+        "tactics": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tactics",
+          "type": "array"
+        },
+        "first_seen": {
+          "title": "First Seen",
+          "type": "string"
+        },
+        "last_seen": {
+          "title": "Last Seen",
+          "type": "string"
+        }
+      },
+      "required": ["id", "number", "title", "severity", "status", "first_seen", "last_seen"],
+      "title": "Incident",
+      "type": "object"
+    },
+    "Match": {
+      "properties": {
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "explanation": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "title": "Explanation",
+          "type": "array"
+        }
+      },
+      "required": ["ref", "rule_id"],
+      "title": "Match",
+      "type": "object"
+    },
+    "Step": {
+      "properties": {
+        "step": {
+          "title": "Step",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Id"
+        }
+      },
+      "required": ["step", "summary"],
+      "title": "Step",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "tenant_id": {
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "incident": {
+      "$ref": "#/$defs/Incident"
+    },
+    "entities": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Entity"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "maxItems": 400,
+      "title": "Events",
+      "type": "array"
+    },
+    "matches": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Match"
+      },
+      "title": "Matches",
+      "type": "array"
+    },
+    "risk_factors": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Factor"
+      },
+      "title": "Risk Factors",
+      "type": "array"
+    },
+    "paths": {
+      "default": [],
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Paths",
+      "type": "array"
+    },
+    "blast": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {},
+      "title": "Blast",
+      "type": "object"
+    },
+    "actions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ExistingAction"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "catalog": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      },
+      "title": "Catalog",
+      "type": "array"
+    }
+  },
+  "required": ["tenant_id", "incident"],
+  "type": "object"
+}

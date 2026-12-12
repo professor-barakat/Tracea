@@ -134,6 +134,9 @@ services:
       AI_REDACT: ${AI_REDACT:-}
       AI_TIMEOUT_S: ${AI_TIMEOUT_S:-60}
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}
+      AI_TENANT_CALLS_PER_HOUR: ${AI_TENANT_CALLS_PER_HOUR:-120}
+      AI_COST_INPUT_PER_MTOK: ${AI_COST_INPUT_PER_MTOK:-0}
+      AI_COST_OUTPUT_PER_MTOK: ${AI_COST_OUTPUT_PER_MTOK:-0}
     healthcheck:
       test: ['CMD', 'python', '-c', "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s

@@ -1,0 +1,247 @@
+{
+  "incident_key": "SDWIN-200805020926",
+  "split": "test",
+  "category": "credential_access",
+  "expected": {
+    "techniques": [
+      "T1003.006"
+    ],
+    "tactic": "credential-access",
+    "actions": [
+      "reset_password",
+      "revoke_sessions",
+      "disable_account"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "7a7066d4-f554-4d9c-be98-5ec26d2efa2e",
+        "incident": {
+          "id": "2962c847-b90f-5f26-b588-6fcea800310f",
+          "number": 1,
+          "title": "DCSync on MORDORDC",
+          "severity": "critical",
+          "status": "new",
+          "risk_score": 45,
+          "techniques": [
+            "T1003.006"
+          ],
+          "tactics": [
+            "credential-access"
+          ],
+          "first_seen": "2020-08-05T06:10:02.000Z",
+          "last_seen": "2020-08-05T06:10:02.000Z"
+        },
+        "entities": [
+          {
+            "ref": "96d87e44-1b31-5c7a-bdd8-04f8560b39ab",
+            "type": "asset",
+            "name": "MORDORDC",
+            "role": "involved",
+            "facts": {
+              "criticality": "critical",
+              "role": "domain_controller",
+              "resolved": true
+            }
+          },
+          {
+            "ref": "318eec6b-e617-55e2-a028-1d05d184235c",
+            "type": "identity",
+            "name": "THESHIRE\\pgustavo",
+            "role": "involved",
+            "facts": {
+              "privileged": false,
+              "kind": "user"
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "2846d9ae-7ff0-57ef-9a8c-f121932c3cda",
+            "time": "2020-08-05T06:10:02.000Z",
+            "host": "MORDORDC",
+            "action": "directory_object_access",
+            "summary": "directory_object_access · by THESHIRE\\pgustavo",
+            "techniques": [
+              "T1003.006"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "cb9995af-a07f-4af9-aba9-1fa484527d52",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "DCSync on MORDORDC by THESHIRE\\pgustavo",
+                "event_id": "2846d9ae-7ff0-57ef-9a8c-f121932c3cda"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 20,
+            "reason": "incident severity is critical"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 15,
+            "reason": "most critical asset involved is critical"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 10,
+            "reason": "a crown jewel is already involved in the incident"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 5,
+            "reason": "1 remotely exploitable critical vulnerability(ies) on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.85"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 47394 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "revoke_sessions",
+            "target_id": "318eec6b-e617-55e2-a028-1d05d184235c",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "reset_password",
+            "target_id": "318eec6b-e617-55e2-a028-1d05d184235c",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "96d87e44-1b31-5c7a-bdd8-04f8560b39ab",
+                "label": "MORDORDC",
+                "facts": {
+                  "criticality": "critical",
+                  "role": "domain_controller",
+                  "resolved": true
+                },
+                "evidence": [
+                  "2846d9ae-7ff0-57ef-9a8c-f121932c3cda"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "96d87e44-1b31-5c7a-bdd8-04f8560b39ab",
+                "label": "MORDORDC",
+                "facts": {
+                  "criticality": "critical",
+                  "role": "domain_controller",
+                  "resolved": true
+                },
+                "evidence": [
+                  "2846d9ae-7ff0-57ef-9a8c-f121932c3cda"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "disable_account",
+            "target_type": "identity",
+            "description": "Disable the account in the directory",
+            "candidates": [
+              {
+                "id": "318eec6b-e617-55e2-a028-1d05d184235c",
+                "label": "THESHIRE\\pgustavo",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "2846d9ae-7ff0-57ef-9a8c-f121932c3cda"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "reset_password",
+            "target_type": "identity",
+            "description": "Force a password reset at next logon and invalidate the current one",
+            "candidates": [
+              {
+                "id": "318eec6b-e617-55e2-a028-1d05d184235c",
+                "label": "THESHIRE\\pgustavo",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "2846d9ae-7ff0-57ef-9a8c-f121932c3cda"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_type": "identity",
+            "description": "Revoke the account’s sessions and Kerberos tickets",
+            "candidates": [
+              {
+                "id": "318eec6b-e617-55e2-a028-1d05d184235c",
+                "label": "THESHIRE\\pgustavo",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "2846d9ae-7ff0-57ef-9a8c-f121932c3cda"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

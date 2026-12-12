@@ -1,0 +1,202 @@
+{
+  "incident_key": "SDWIN-201023031210",
+  "split": "validation",
+  "category": "defense_evasion",
+  "expected": {
+    "techniques": [
+      "T1055.002"
+    ],
+    "tactic": "defense-evasion",
+    "actions": [
+      "kill_process",
+      "quarantine_file",
+      "collect_triage"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "30674d95-021e-4000-822f-6c631cdb948f",
+        "incident": {
+          "id": "baa363a3-c663-5ba4-8c30-d59b9ece41c9",
+          "number": 1,
+          "title": "Clear Windows Event Logs on WORKSTATION5",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 23,
+          "techniques": [
+            "T1070.001"
+          ],
+          "tactics": [
+            "defense-evasion"
+          ],
+          "first_seen": "2020-10-23T03:12:00.928Z",
+          "last_seen": "2020-10-23T03:12:00.975Z"
+        },
+        "entities": [
+          {
+            "ref": "a7915a26-0cbe-5ba9-b278-a5339ca0f237",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "9b0840a0-ef3d-5c02-a21a-6b48a123f776",
+            "time": "2020-10-23T03:12:00.928Z",
+            "host": "WORKSTATION5",
+            "action": "audit_log_cleared",
+            "summary": "audit_log_cleared",
+            "techniques": [
+              "T1070.001"
+            ],
+            "role": "trigger"
+          },
+          {
+            "ref": "54b01366-061b-5a49-a3e2-3e4770f738c6",
+            "time": "2020-10-23T03:12:00.975Z",
+            "host": "WORKSTATION5",
+            "action": "event_log_cleared",
+            "summary": "event_log_cleared",
+            "techniques": [
+              "T1070.001"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "6bae14a8-47ef-4e5d-b2c0-909923eb82b7",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "Clear Windows Event Logs on WORKSTATION5 by unknown user",
+                "event_id": "9b0840a0-ef3d-5c02-a21a-6b48a123f776"
+              }
+            ]
+          },
+          {
+            "ref": "9eb8edcd-244e-4bee-8162-db2fdd6d0a8b",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "Clear Windows Event Logs on WORKSTATION5 by unknown user",
+                "event_id": "54b01366-061b-5a49-a3e2-3e4770f738c6"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 10,
+            "reason": "furthest attack stage reached: defense-evasion"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.95"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 45501 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "isolate_host",
+            "target_id": "a7915a26-0cbe-5ba9-b278-a5339ca0f237",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "a7915a26-0cbe-5ba9-b278-a5339ca0f237",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "9b0840a0-ef3d-5c02-a21a-6b48a123f776",
+                  "54b01366-061b-5a49-a3e2-3e4770f738c6"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "a7915a26-0cbe-5ba9-b278-a5339ca0f237",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "9b0840a0-ef3d-5c02-a21a-6b48a123f776",
+                  "54b01366-061b-5a49-a3e2-3e4770f738c6"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

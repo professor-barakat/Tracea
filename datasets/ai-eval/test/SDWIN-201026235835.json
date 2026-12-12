@@ -1,0 +1,353 @@
+{
+  "incident_key": "SDWIN-201026235835",
+  "split": "test",
+  "category": "defense_evasion",
+  "expected": {
+    "techniques": [
+      "T1055"
+    ],
+    "tactic": "defense-evasion",
+    "actions": [
+      "kill_process",
+      "quarantine_file",
+      "collect_triage"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "8ac2f2e8-2084-4769-809d-e6f18d2c4910",
+        "incident": {
+          "id": "b44bdb86-94a7-5359-bd04-21ffceae02b2",
+          "number": 1,
+          "title": "Clear Windows Event Logs on WORKSTATION5",
+          "severity": "critical",
+          "status": "new",
+          "risk_score": 45,
+          "techniques": [
+            "T1003.001",
+            "T1070.001"
+          ],
+          "tactics": [
+            "credential-access",
+            "defense-evasion"
+          ],
+          "first_seen": "2020-10-27T08:28:54.351Z",
+          "last_seen": "2020-10-27T12:28:57.061Z"
+        },
+        "entities": [
+          {
+            "ref": "fb8b40ba-f200-556f-91ac-c9b531af2e2f",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          },
+          {
+            "ref": "08350310-0356-5d9a-b721-30b7e0fdff61",
+            "type": "identity",
+            "name": "THESHIRE\\wardog",
+            "role": "involved",
+            "facts": {
+              "privileged": true,
+              "kind": "user"
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "ff1322eb-dc1b-5a98-87a1-d7b57eab3e7c",
+            "time": "2020-10-27T08:28:54.351Z",
+            "host": "WORKSTATION5",
+            "action": "audit_log_cleared",
+            "summary": "audit_log_cleared",
+            "techniques": [
+              "T1070.001"
+            ],
+            "role": "trigger"
+          },
+          {
+            "ref": "14ba57af-b9ee-5f29-8642-4b51c43e7082",
+            "time": "2020-10-27T08:28:57.061Z",
+            "host": "WORKSTATION5",
+            "action": "process_start",
+            "summary": "process_start · by WORKSTATION5\\wardog · ProcessHerpaderping.exe  mimikatz.exe wardog.exe C:\\windows\\System32\\SnippingTool.exe",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "trigger"
+          },
+          {
+            "ref": "8cdca86c-708a-5c6f-95b3-db0f699b3071",
+            "time": "2020-10-27T12:28:57.061Z",
+            "host": "WORKSTATION5",
+            "action": "process_start",
+            "summary": "process_start · by WORKSTATION5\\wardog · ProcessHerpaderping.exe  mimikatz.exe wardog.exe C:\\windows\\System32\\SnippingTool.exe",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "22450c89-0f15-4d1c-8396-ecdcdd63d0da",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "Clear Windows Event Logs on WORKSTATION5 by unknown user",
+                "event_id": "ff1322eb-dc1b-5a98-87a1-d7b57eab3e7c"
+              }
+            ]
+          },
+          {
+            "ref": "03536151-4613-4fe9-bdad-754ade3266ab",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "LSASS Memory on WORKSTATION5 by WORKSTATION5\\wardog",
+                "event_id": "14ba57af-b9ee-5f29-8642-4b51c43e7082"
+              }
+            ]
+          },
+          {
+            "ref": "d9f8268e-653b-49fb-90aa-0b75bb972607",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "LSASS Memory on WORKSTATION5 by WORKSTATION5\\wardog",
+                "event_id": "8cdca86c-708a-5c6f-95b3-db0f699b3071"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 20,
+            "reason": "incident severity is critical"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 10,
+            "reason": "1 privileged account(s) involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 10,
+            "reason": "a crown jewel is already involved in the incident"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.95"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 45396 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "collect_triage",
+            "target_id": "fb8b40ba-f200-556f-91ac-c9b531af2e2f",
+            "status": "succeeded"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "WORKSTATION5:10164",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "WORKSTATION5:{39e4a257-1289-5f98-472d-000000000700}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_id": "08350310-0356-5d9a-b721-30b7e0fdff61",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "reset_password",
+            "target_id": "08350310-0356-5d9a-b721-30b7e0fdff61",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "fb8b40ba-f200-556f-91ac-c9b531af2e2f",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "fb8b40ba-f200-556f-91ac-c9b531af2e2f",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "ff1322eb-dc1b-5a98-87a1-d7b57eab3e7c",
+                  "14ba57af-b9ee-5f29-8642-4b51c43e7082",
+                  "8cdca86c-708a-5c6f-95b3-db0f699b3071"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "WORKSTATION5:10164",
+                "label": "processherpaderping.exe (pid 10164) on WORKSTATION5",
+                "facts": {
+                  "host": "WORKSTATION5",
+                  "pid": 10164,
+                  "image": "C:\\Users\\wardog\\Desktop\\ProcessHerpaderping.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "14ba57af-b9ee-5f29-8642-4b51c43e7082"
+                ]
+              },
+              {
+                "id": "WORKSTATION5:{39e4a257-1289-5f98-472d-000000000700}",
+                "label": "processherpaderping.exe (pid 10164) on WORKSTATION5",
+                "facts": {
+                  "host": "WORKSTATION5",
+                  "pid": 10164,
+                  "image": "C:\\Users\\wardog\\Desktop\\ProcessHerpaderping.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "8cdca86c-708a-5c6f-95b3-db0f699b3071"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "fb8b40ba-f200-556f-91ac-c9b531af2e2f",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "ff1322eb-dc1b-5a98-87a1-d7b57eab3e7c",
+                  "14ba57af-b9ee-5f29-8642-4b51c43e7082",
+                  "8cdca86c-708a-5c6f-95b3-db0f699b3071"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "disable_account",
+            "target_type": "identity",
+            "description": "Disable the account in the directory",
+            "candidates": [
+              {
+                "id": "08350310-0356-5d9a-b721-30b7e0fdff61",
+                "label": "THESHIRE\\wardog",
+                "facts": {
+                  "privileged": true,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "14ba57af-b9ee-5f29-8642-4b51c43e7082",
+                  "8cdca86c-708a-5c6f-95b3-db0f699b3071"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "reset_password",
+            "target_type": "identity",
+            "description": "Force a password reset at next logon and invalidate the current one",
+            "candidates": [
+              {
+                "id": "08350310-0356-5d9a-b721-30b7e0fdff61",
+                "label": "THESHIRE\\wardog",
+                "facts": {
+                  "privileged": true,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "14ba57af-b9ee-5f29-8642-4b51c43e7082",
+                  "8cdca86c-708a-5c6f-95b3-db0f699b3071"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_type": "identity",
+            "description": "Revoke the account’s sessions and Kerberos tickets",
+            "candidates": [
+              {
+                "id": "08350310-0356-5d9a-b721-30b7e0fdff61",
+                "label": "THESHIRE\\wardog",
+                "facts": {
+                  "privileged": true,
+                  "kind": "user"
+                },
+                "evidence": [
+                  "14ba57af-b9ee-5f29-8642-4b51c43e7082",
+                  "8cdca86c-708a-5c6f-95b3-db0f699b3071"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

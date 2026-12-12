@@ -1,0 +1,266 @@
+{
+  "incident_key": "SDWIN-191027055035",
+  "split": "validation",
+  "category": "credential_access",
+  "expected": {
+    "techniques": [
+      "T1003.001"
+    ],
+    "tactic": "credential-access",
+    "actions": [
+      "reset_password",
+      "revoke_sessions",
+      "disable_account"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "79df04cb-1f46-4476-9712-9be6ba590c4d",
+        "incident": {
+          "id": "73f6246a-f1dc-5054-baf2-a9b98501a3e7",
+          "number": 1,
+          "title": "LSASS Memory on WORKSTATION5",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 40,
+          "techniques": [
+            "T1003.001",
+            "T1053.005",
+            "T1055"
+          ],
+          "tactics": [
+            "credential-access",
+            "defense-evasion",
+            "execution",
+            "persistence",
+            "privilege-escalation"
+          ],
+          "first_seen": "2020-09-22T08:38:04.500Z",
+          "last_seen": "2020-09-22T08:38:27.371Z"
+        },
+        "entities": [
+          {
+            "ref": "41081707-805d-5f60-9a0a-a1e1440ba50b",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "4c24c936-b006-537e-a096-86fb3e08fcc6",
+            "time": "2020-09-22T08:38:04.500Z",
+            "host": "WORKSTATION5",
+            "action": "create_remote_thread",
+            "summary": "create_remote_thread · C:\\Windows\\System32\\dwm.exe · C:\\Windows\\System32\\csrss.exe",
+            "techniques": [
+              "T1055"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "53639760-e085-5e6d-bc5b-e7ee36ae9c9a",
+            "time": "2020-09-22T08:38:15.000Z",
+            "host": "WORKSTATION5",
+            "action": "scheduled_task_updated",
+            "summary": "scheduled_task_updated · by THESHIRE\\WORKSTATION5$ · \\Microsoft\\Windows\\GroupPolicy\\{A7719E0F-10DB-4640-AD8C-490CC6AD5202}",
+            "techniques": [
+              "T1053.005"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "da6eb8f7-0db7-54a6-aede-4ba8b1e88f70",
+            "time": "2020-09-22T08:38:27.371Z",
+            "host": "WORKSTATION5",
+            "action": "file_create",
+            "summary": "file_create · C:\\windows\\system32\\taskmgr.exe · C:\\Users\\pgustavo\\AppData\\Local\\Temp\\lsass.DMP",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "a35deb44-2752-44a8-8615-ff9f9f2db97a",
+            "rule_id": "R6_MULTI_TACTIC_HOST",
+            "explanation": [
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "defense-evasion",
+                "event_id": "4c24c936-b006-537e-a096-86fb3e08fcc6"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "execution",
+                "event_id": "53639760-e085-5e6d-bc5b-e7ee36ae9c9a"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "credential-access",
+                "event_id": "da6eb8f7-0db7-54a6-aede-4ba8b1e88f70"
+              }
+            ]
+          },
+          {
+            "ref": "a6cf1e2d-973a-4539-9294-6a514ce9c597",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "LSASS Memory on WORKSTATION5 by unknown user",
+                "event_id": "da6eb8f7-0db7-54a6-aede-4ba8b1e88f70"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 12,
+            "reason": "from what the attacker holds, 2 more asset(s) and 1 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 10,
+            "reason": "a crown jewel is 1 hop(s) away; weakest link is observed"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.85"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 46239 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "kill_process",
+            "target_id": "WORKSTATION5:{b34bc01c-22a4-5f69-9900-000000000900}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "41081707-805d-5f60-9a0a-a1e1440ba50b",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_id": "3c35d3fa-475b-5ba0-ad33-e26c33f42108",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "collect_triage",
+            "target_id": "41081707-805d-5f60-9a0a-a1e1440ba50b",
+            "status": "succeeded"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "41081707-805d-5f60-9a0a-a1e1440ba50b",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "4c24c936-b006-537e-a096-86fb3e08fcc6",
+                  "53639760-e085-5e6d-bc5b-e7ee36ae9c9a",
+                  "da6eb8f7-0db7-54a6-aede-4ba8b1e88f70"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "WORKSTATION5:{b34bc01c-22a4-5f69-9900-000000000900}",
+                "label": "dwm.exe (pid 5344) on WORKSTATION5",
+                "facts": {
+                  "host": "WORKSTATION5",
+                  "pid": 5344,
+                  "image": "C:\\Windows\\System32\\dwm.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "4c24c936-b006-537e-a096-86fb3e08fcc6"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "41081707-805d-5f60-9a0a-a1e1440ba50b",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "4c24c936-b006-537e-a096-86fb3e08fcc6",
+                  "53639760-e085-5e6d-bc5b-e7ee36ae9c9a",
+                  "da6eb8f7-0db7-54a6-aede-4ba8b1e88f70"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

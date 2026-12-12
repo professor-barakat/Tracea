@@ -1,0 +1,327 @@
+{
+  "incident_key": "SDWIN-220708104300",
+  "split": "test",
+  "category": "defense_evasion",
+  "expected": {
+    "techniques": [
+      "T1562.002"
+    ],
+    "tactic": "defense-evasion",
+    "actions": [
+      "kill_process",
+      "quarantine_file",
+      "collect_triage"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": false,
+      "request": {
+        "tenant_id": "c5719ecc-63bf-4e71-a59e-888091c0c628",
+        "incident": {
+          "id": "e2deb1ac-e0cc-5ba8-8648-32015c1a92e3",
+          "number": 1,
+          "title": "Malicious file opened by PEDRO01\\pedro on PEDRO01",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 18,
+          "techniques": [
+            "T1059",
+            "T1059.003",
+            "T1204.002"
+          ],
+          "tactics": [
+            "execution"
+          ],
+          "first_seen": "2022-08-08T19:30:12.434Z",
+          "last_seen": "2022-08-08T19:30:20.536Z"
+        },
+        "entities": [
+          {
+            "ref": "00a4282f-50db-541c-be44-8ffc0d688ff7",
+            "type": "asset",
+            "name": "PEDRO01",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": null,
+              "resolved": false
+            }
+          },
+          {
+            "ref": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+            "type": "identity",
+            "name": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+            "role": "involved",
+            "facts": {
+              "privileged": false,
+              "kind": "user"
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "46021fe7-f9d3-5144-a34b-2ec5c9a6b13f",
+            "time": "2022-08-08T19:30:12.434Z",
+            "host": "PEDRO01",
+            "action": "process_start",
+            "summary": "process_start · by PEDRO01\\pedro · \"C:\\Users\\IT01-Pedro\\Downloads\\payload.exe\"",
+            "techniques": [
+              "T1204.002"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "b4577162-9f4c-5d0f-bc63-3d07975f9775",
+            "time": "2022-08-08T19:30:20.536Z",
+            "host": "PEDRO01",
+            "action": "process_start",
+            "summary": "process_start · by PEDRO01\\pedro · C:\\Windows\\system32\\cmd.exe",
+            "techniques": [
+              "T1059.003"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "dd8a9bf7-9cc9-4ebd-a71d-33a107f22f5b",
+            "rule_id": "R1_LURE_TO_INTERPRETER",
+            "explanation": [
+              {
+                "step": "lure executed",
+                "summary": "PEDRO01\\pedro ran payload.exe on PEDRO01",
+                "event_id": "46021fe7-f9d3-5144-a34b-2ec5c9a6b13f"
+              },
+              {
+                "step": "interpreter started",
+                "summary": "cmd.exe started (C:\\Windows\\system32\\cmd.exe)",
+                "event_id": "b4577162-9f4c-5d0f-bc63-3d07975f9775"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 7,
+            "reason": "furthest attack stage reached: execution"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.75"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 29788 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "collect_triage",
+            "target_id": "00a4282f-50db-541c-be44-8ffc0d688ff7",
+            "status": "succeeded"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "PEDRO01:{625b42a0-644c-62f1-2b06-000000000900}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "PEDRO01:{625b42a0-6444-62f1-2806-000000000900}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "quarantine_file",
+            "target_id": "PEDRO01:c:\\users\\it01-pedro\\downloads\\payload.exe",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "00a4282f-50db-541c-be44-8ffc0d688ff7",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "00a4282f-50db-541c-be44-8ffc0d688ff7",
+                "label": "PEDRO01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "46021fe7-f9d3-5144-a34b-2ec5c9a6b13f",
+                  "b4577162-9f4c-5d0f-bc63-3d07975f9775"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "PEDRO01:{625b42a0-6444-62f1-2806-000000000900}",
+                "label": "payload.exe (pid 3000) on PEDRO01",
+                "facts": {
+                  "host": "PEDRO01",
+                  "pid": 3000,
+                  "image": "C:\\Users\\IT01-Pedro\\Downloads\\payload.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "46021fe7-f9d3-5144-a34b-2ec5c9a6b13f"
+                ]
+              },
+              {
+                "id": "PEDRO01:{625b42a0-644c-62f1-2b06-000000000900}",
+                "label": "cmd.exe (pid 9804) on PEDRO01",
+                "facts": {
+                  "host": "PEDRO01",
+                  "pid": 9804,
+                  "image": "C:\\Windows\\System32\\cmd.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "b4577162-9f4c-5d0f-bc63-3d07975f9775"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "quarantine_file",
+            "target_type": "file",
+            "description": "Move the file to quarantine",
+            "candidates": [
+              {
+                "id": "PEDRO01:c:\\users\\it01-pedro\\downloads\\payload.exe",
+                "label": "C:\\Users\\IT01-Pedro\\Downloads\\payload.exe on PEDRO01",
+                "facts": {
+                  "host": "PEDRO01",
+                  "path": "C:\\Users\\IT01-Pedro\\Downloads\\payload.exe"
+                },
+                "evidence": [
+                  "46021fe7-f9d3-5144-a34b-2ec5c9a6b13f"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "00a4282f-50db-541c-be44-8ffc0d688ff7",
+                "label": "PEDRO01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "46021fe7-f9d3-5144-a34b-2ec5c9a6b13f",
+                  "b4577162-9f4c-5d0f-bc63-3d07975f9775"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "disable_account",
+            "target_type": "identity",
+            "description": "Disable the account in the directory",
+            "candidates": [
+              {
+                "id": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+                "label": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "reset_password",
+            "target_type": "identity",
+            "description": "Force a password reset at next logon and invalidate the current one",
+            "candidates": [
+              {
+                "id": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+                "label": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_type": "identity",
+            "description": "Revoke the account’s sessions and Kerberos tickets",
+            "candidates": [
+              {
+                "id": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+                "label": "ff59c104-9cef-5435-9a9c-716e68dbbb6b",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -55,4 +55,4 @@ jobs:
       - run: python -m pytest -q packages/contracts/python
       - run: python datasets/scripts/check_test_freeze.py
       - name: AI service tests
-        run: pip install ./apps/ai-service pytest && python -m pytest -q apps/ai-service/tests
+        run: pip install ./apps/ai-service pytest jsonschema && python -m pytest -q apps/ai-service/tests

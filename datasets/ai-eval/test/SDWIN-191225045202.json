@@ -1,0 +1,17 @@
+{
+  "incident_key": "SDWIN-191225045202",
+  "split": "test",
+  "category": "defense_evasion",
+  "expected": {
+    "techniques": [
+      "T1112"
+    ],
+    "tactic": "defense-evasion",
+    "actions": [
+      "kill_process",
+      "quarantine_file",
+      "collect_triage"
+    ]
+  },
+  "requests": []
+}

@@ -12,7 +12,13 @@ const require = createRequire(import.meta.url);
 const Ajv2020 = (require('ajv/dist/2020.js') as { default: typeof Ajv2020Class }).default;
 const addFormats = (require('ajv-formats') as { default: (a: Ajv2020Class) => unknown }).default;
 
-export const SCHEMA_NAMES = ['ingestion-envelope.v1', 'normalized-event.v1', 'graph-projection-command.v1'] as const;
+export const SCHEMA_NAMES = [
+  'ingestion-envelope.v1',
+  'normalized-event.v1',
+  'graph-projection-command.v1',
+  'ai-analyze-request.v1',
+  'ai-analyze-response.v1',
+] as const;
 export type SchemaName = (typeof SCHEMA_NAMES)[number];
 
 export const schemaDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'schemas');

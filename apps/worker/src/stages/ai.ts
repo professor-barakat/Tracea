@@ -256,6 +256,14 @@ export async function analyzeIncident(
             .filter((e) => e.host && e.host.split('.')[0]!.toLowerCase() === host)
             .slice(0, 20)
             .map((e) => e.ref);
+        } else if (c.target_type === 'identity' && !cand.evidence.length) {
+          // Accounts come from the incident's entities; tie each to the events that name it.
+          const user = cand.label.split('\\').pop()!.toLowerCase();
+          if (user.length > 2)
+            cand.evidence = req.events
+              .filter((e) => e.summary.toLowerCase().includes(user))
+              .slice(0, 20)
+              .map((e) => e.ref);
         }
     const inputsHash = sha256(JSON.stringify(req));
     return {

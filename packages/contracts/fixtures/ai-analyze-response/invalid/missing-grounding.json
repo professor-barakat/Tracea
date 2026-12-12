@@ -1,0 +1,181 @@
+{
+  "provider": "rules",
+  "model": "rules-v1",
+  "prompt_version": "analyze-v2",
+  "latency_ms": 0,
+  "inputs_hash": "9faf5343621afdd910ca36470bc464ee1c19cd16e6469dbdbdacc1bf26be3887",
+  "summary": {
+    "text": "Malicious file opened by DMEVALS\\pbeesly on SCRANTON. It involves 3 hosts (NASHUA, NEWYORK, SCRANTON) and 1 account (DMEVALS\\pbeesly). ATT&CK techniques seen: T1003.001, T1003.006, T1021, T1021.002, T1036.002, T1047, T1053.005, T1059. Attack stages: credential-access, defense-evasion, execution, initial-access, lateral-movement, persistence, privilege-escalation. Risk 68/100, mostly because incident severity is critical; furthest attack stage reached: lateral-movement.",
+    "citations": [
+      "9e633bdf-c6ca-52ef-a3d8-e888158419ba",
+      "80a626b0-957e-541a-89a1-2a347295ff56",
+      "ec2bd40f-2f1d-5561-985e-b5e9bd454fb7",
+      "00283750-cdb6-5ac1-9b4c-5928dedc175e",
+      "109bf5eb-56be-54aa-b197-365f3edda4ca"
+    ]
+  },
+  "narrative": [
+    {
+      "text": "2020-05-02T02:55:56.000Z DMEVALS\\pbeesly ran [U+202E]cod.3aka3.scr on SCRANTON",
+      "citations": ["042a998c-a728-5bfc-b984-2b55115bb56a", "04acec03-cb7b-4f1e-b9af-70468e98a8b7"]
+    },
+    {
+      "text": "2020-05-02T02:56:04.000Z cmd.exe started (\"C:\\windows\\system32\\cmd.exe\")",
+      "citations": ["9e633bdf-c6ca-52ef-a3d8-e888158419ba", "04acec03-cb7b-4f1e-b9af-70468e98a8b7"]
+    },
+    {
+      "text": "2020-05-02T02:57:12.376Z cmd.exe by DMEVALS\\pbeesly on SCRANTON",
+      "citations": ["ccda010e-a4f2-52c6-8ad3-87e3b646c298", "fe522352-25f7-4122-975d-beb384770c23"]
+    },
+    {
+      "text": "2020-05-02T02:57:18.306Z Bypass User Account Control on SCRANTON",
+      "citations": ["ec2bd40f-2f1d-5561-985e-b5e9bd454fb7", "ee7ecd48-47a4-496f-98f6-9220f34d55df"]
+    },
+    {
+      "text": "2020-05-02T02:58:45.000Z script_block by DMEVALS\\pbeesly on SCRANTON",
+      "citations": ["f32c6801-4728-5aff-959d-02fab7481513", "2e140945-5f06-4897-941b-59ff1ac55b15"]
+    },
+    {
+      "text": "2020-05-02T03:01:03.622Z credential-access",
+      "citations": ["0ca4525c-ab1b-5603-8063-c5c1b7639e60", "2c888a84-2699-46c2-8030-3bd2c7f5ab64"]
+    },
+    {
+      "text": "2020-05-02T03:03:33.000Z File Deletion on SCRANTON",
+      "citations": ["252e249b-a597-5f85-b171-796ed5bea686", "f783cd8d-2136-4823-afb8-7143c76b125d"]
+    },
+    {
+      "text": "2020-05-02T03:05:16.623Z LSASS Memory on SCRANTON by unknown user",
+      "citations": ["20c63d6f-4e3f-5f69-ba4c-2bbd3103227d", "58c50a86-352c-483d-8020-7367c8f4734e"]
+    },
+    {
+      "text": "2020-05-02T03:10:23.000Z DMEVALS\\pbeesly logged on to NASHUA over the network from 10.0.1.4",
+      "citations": ["6e97ec05-1e4c-5fe5-b483-8ed21efbc715", "a65eab74-ffd9-4a94-acc7-b4291d3fe6e4"]
+    },
+    {
+      "text": "2020-05-02T03:10:23.000Z lateral-movement",
+      "citations": ["5802ff26-f356-572f-a91a-7f84e33f43df", "881cfa8a-c7fd-41d5-8160-8575506559fa"]
+    },
+    {
+      "text": "2020-05-02T03:10:40.000Z execution",
+      "citations": ["7bd71410-5d28-56bf-9d67-3848ba6de543", "881cfa8a-c7fd-41d5-8160-8575506559fa"]
+    },
+    {
+      "text": "2020-05-02T03:11:18.000Z DMEVALS\\pbeesly on SCRANTON used credentials of pbeesly for NASHUA",
+      "citations": ["8d22c8a5-6d30-53f0-8022-e6e8427983bf", "9862010d-7c3d-49c4-b8c9-23042607df52"]
+    },
+    {
+      "text": "2020-05-02T03:11:39.000Z Service Execution on NASHUA",
+      "citations": ["2dd8f78e-144e-579e-9cf6-be9cb5fb90eb", "9862010d-7c3d-49c4-b8c9-23042607df52"]
+    },
+    {
+      "text": "2020-05-02T03:11:39.000Z Service Execution: service_installed on NASHUA",
+      "citations": ["4c4a4308-d424-5e41-a528-3ba708a0abc7", "9e402e46-5c34-41b3-ad22-c65e636719b3"]
+    },
+    {
+      "text": "2020-05-02T03:11:40.213Z python.exe by DMEVALS\\pbeesly on NASHUA",
+      "citations": ["9c13ea7e-398b-57e9-a1e5-2f93d2ae2d9e", "c1e537c0-83ed-4e0f-b735-3d16813db75e"]
+    }
+  ],
+  "recommendations": [
+    {
+      "action_type": "collect_triage",
+      "target_id": "9aba77e3-67ac-5f26-8f7a-aacfb1a348b8",
+      "target_label": "NEWYORK",
+      "reason": "Collect triage data from NEWYORK before anything is changed on it.",
+      "citations": [
+        "70a669e6-c151-5eba-bf7f-63f4a8efaadc",
+        "0f24f10d-b312-5b28-9b7d-310ecd7898bd",
+        "3399a4d0-735a-5ee4-9a68-d0191d6c8dfc"
+      ],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:{47ab858c-e188-5eac-b003-000000000400}",
+      "target_label": "cmd.exe (pid 3480) on SCRANTON",
+      "reason": "Process cmd.exe (pid 3480) on SCRANTON is part of the attack chain.",
+      "citations": ["ccda010e-a4f2-52c6-8ad3-87e3b646c298"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:3480",
+      "target_label": "cmd.exe (pid 3480) on SCRANTON",
+      "reason": "Process cmd.exe (pid 3480) on SCRANTON is part of the attack chain.",
+      "citations": ["3823ee3b-98bc-565f-b191-6f7a5b6316f5"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:{47ab858c-e1f8-5eac-bc03-000000000400}",
+      "target_label": "powershell.exe (pid 3832) on SCRANTON",
+      "reason": "Process powershell.exe (pid 3832) on SCRANTON is part of the attack chain.",
+      "citations": ["109bf5eb-56be-54aa-b197-365f3edda4ca"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:{47ab858c-e23d-5eac-c603-000000000400}",
+      "target_label": "powershell.exe (pid 3876) on SCRANTON",
+      "reason": "Process powershell.exe (pid 3876) on SCRANTON is part of the attack chain.",
+      "citations": ["0ca4525c-ab1b-5603-8063-c5c1b7639e60"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:8848",
+      "target_label": "sdelete64.exe (pid 8848) on SCRANTON",
+      "reason": "Process sdelete64.exe (pid 8848) on SCRANTON is part of the attack chain.",
+      "citations": ["252e249b-a597-5f85-b171-796ed5bea686"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "SCRANTON:{47ab858c-e1e4-5eac-b803-000000000400}",
+      "target_label": "powershell.exe (pid 2976) on SCRANTON",
+      "reason": "Process powershell.exe (pid 2976) on SCRANTON is part of the attack chain.",
+      "citations": ["20c63d6f-4e3f-5f69-ba4c-2bbd3103227d"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "NASHUA:{5aa8ec29-e463-5eac-6303-000000000400}",
+      "target_label": "wsmprovhost.exe (pid 7720) on NASHUA",
+      "reason": "Process wsmprovhost.exe (pid 7720) on NASHUA is part of the attack chain.",
+      "citations": ["48cb000c-9bcd-5f65-a010-b5e04f8748ad"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "NASHUA:{5aa8ec29-e56d-5eac-6e03-000000000400}",
+      "target_label": "python.exe (pid 4592) on NASHUA",
+      "reason": "Process python.exe (pid 4592) on NASHUA is part of the attack chain.",
+      "citations": ["e041f2a5-f5c4-564b-995c-4018b7b7cdd3"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "NASHUA:{5aa8ec29-e5b7-5eac-7703-000000000400}",
+      "target_label": "python.exe (pid 2952) on NASHUA",
+      "reason": "Process python.exe (pid 2952) on NASHUA is part of the attack chain.",
+      "citations": ["17ed2abc-f72d-55eb-8d7f-20d80c74d6e4"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "NASHUA:{5aa8ec29-e4ec-5eac-6803-000000000400}",
+      "target_label": "python.exe (pid 2792) on NASHUA",
+      "reason": "Process python.exe (pid 2792) on NASHUA is part of the attack chain.",
+      "citations": ["9c13ea7e-398b-57e9-a1e5-2f93d2ae2d9e"],
+      "urgency": "now"
+    },
+    {
+      "action_type": "kill_process",
+      "target_id": "NASHUA:3552",
+      "target_label": "sdelete64.exe (pid 3552) on NASHUA",
+      "reason": "Process sdelete64.exe (pid 3552) on NASHUA is part of the attack chain.",
+      "citations": ["d521ad46-3e27-5361-a9c2-7380fa7d63d8"],
+      "urgency": "now"
+    }
+  ]
+}

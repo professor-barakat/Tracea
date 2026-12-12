@@ -1,0 +1,529 @@
+{
+  "incident_key": "SDWIN-220708104215",
+  "split": "validation",
+  "category": "defense_evasion",
+  "expected": {
+    "techniques": [
+      "T1562.002"
+    ],
+    "tactic": "defense-evasion",
+    "actions": [
+      "kill_process",
+      "quarantine_file",
+      "collect_triage"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": false,
+      "request": {
+        "tenant_id": "15c8d82e-dac1-4413-a183-4a2c6d329667",
+        "incident": {
+          "id": "7650db0a-4580-5c2d-a410-0bdf7ab31fdc",
+          "number": 1,
+          "title": "NTDS on PEDRO01",
+          "severity": "critical",
+          "status": "new",
+          "risk_score": 29,
+          "techniques": [
+            "T1003.003"
+          ],
+          "tactics": [
+            "credential-access"
+          ],
+          "first_seen": "2022-08-04T08:36:54.485Z",
+          "last_seen": "2022-08-04T08:36:54.485Z"
+        },
+        "entities": [
+          {
+            "ref": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+            "type": "asset",
+            "name": "PEDRO01",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": null,
+              "resolved": false
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "2ff24281-ea40-5204-8670-9c12212ff8d4",
+            "time": "2022-08-04T08:36:54.485Z",
+            "host": "PEDRO01",
+            "action": "script_block",
+            "summary": "script_block",
+            "techniques": [
+              "T1003.003"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "15e2fd58-5b65-4347-993f-d7781fd3039a",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "NTDS on PEDRO01 by unknown user",
+                "event_id": "2ff24281-ea40-5204-8670-9c12212ff8d4"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 20,
+            "reason": "incident severity is critical"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.90"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 29895 h"
+          }
+        ],
+        "actions": [],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+                "label": "PEDRO01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "2ff24281-ea40-5204-8670-9c12212ff8d4"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+                "label": "PEDRO01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "2ff24281-ea40-5204-8670-9c12212ff8d4"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "about_label": true,
+      "request": {
+        "tenant_id": "15c8d82e-dac1-4413-a183-4a2c6d329667",
+        "incident": {
+          "id": "4d9d87b2-26c4-5b5c-8fcf-48d0ba97664e",
+          "number": 2,
+          "title": "Privilege escalation or evasion on PEDRO01",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 24,
+          "techniques": [
+            "T1003.001",
+            "T1059",
+            "T1204.002",
+            "T1548.002",
+            "T1562.002"
+          ],
+          "tactics": [
+            "credential-access",
+            "defense-evasion",
+            "execution"
+          ],
+          "first_seen": "2022-08-04T15:36:18.917Z",
+          "last_seen": "2022-08-04T15:37:04.864Z"
+        },
+        "entities": [
+          {
+            "ref": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+            "type": "asset",
+            "name": "PEDRO01",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": null,
+              "resolved": false
+            }
+          },
+          {
+            "ref": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+            "type": "identity",
+            "name": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+            "role": "involved",
+            "facts": {
+              "privileged": false,
+              "kind": "user"
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "6d65ee7b-4038-52e7-9c6a-f2d200c6b26d",
+            "time": "2022-08-04T15:36:18.917Z",
+            "host": "PEDRO01",
+            "action": "lsass_access",
+            "summary": "lsass_access · C:\\Windows\\System32\\VBoxService.exe · C:\\Windows\\system32\\lsass.exe",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "03b8d2f0-cd32-505b-baea-f57e5f591b5c",
+            "time": "2022-08-04T15:36:35.599Z",
+            "host": "PEDRO01",
+            "action": "process_start",
+            "summary": "process_start · by PEDRO01\\pedro · \"C:\\Users\\IT01-Pedro\\Downloads\\payload.exe\"",
+            "techniques": [
+              "T1204.002"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "2f98b754-62c5-52c5-9cff-674fbf98e276",
+            "time": "2022-08-04T15:37:04.864Z",
+            "host": "PEDRO01",
+            "action": "registry_value_set",
+            "summary": "registry_value_set · by NT AUTHORITY\\SYSTEM · C:\\Windows\\system32\\services.exe · HKLM\\System\\CurrentControlSet\\Services\\EventLog\\Start",
+            "techniques": [
+              "T1562.002"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "8f868139-52ad-4798-8d7a-64e7daaf3f72",
+            "rule_id": "R2_EXEC_THEN_EVASION",
+            "explanation": [
+              {
+                "step": "suspicious execution",
+                "summary": "payload.exe by PEDRO01\\pedro on PEDRO01",
+                "event_id": "03b8d2f0-cd32-505b-baea-f57e5f591b5c"
+              },
+              {
+                "step": "escalation or evasion",
+                "summary": "Disable Windows Event Logging on PEDRO01",
+                "event_id": "2f98b754-62c5-52c5-9cff-674fbf98e276"
+              }
+            ]
+          },
+          {
+            "ref": "2780f1e0-b721-4983-9d58-2ab3ec614894",
+            "rule_id": "R6_MULTI_TACTIC_HOST",
+            "explanation": [
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "credential-access",
+                "event_id": "6d65ee7b-4038-52e7-9c6a-f2d200c6b26d"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "execution",
+                "event_id": "03b8d2f0-cd32-505b-baea-f57e5f591b5c"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "defense-evasion",
+                "event_id": "2f98b754-62c5-52c5-9cff-674fbf98e276"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.80"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 29888 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "collect_triage",
+            "target_id": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+            "status": "succeeded"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "PEDRO01:{625b42a0-e783-62eb-4607-000000000900}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "kill_process",
+            "target_id": "PEDRO01:{625b42a0-6b36-62e9-1b00-000000000900}",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "quarantine_file",
+            "target_id": "PEDRO01:c:\\users\\it01-pedro\\downloads\\payload.exe",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_id": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "reset_password",
+            "target_id": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+            "status": "awaiting_approval"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+                "label": "PEDRO01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "6d65ee7b-4038-52e7-9c6a-f2d200c6b26d",
+                  "03b8d2f0-cd32-505b-baea-f57e5f591b5c",
+                  "2f98b754-62c5-52c5-9cff-674fbf98e276"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "PEDRO01:{625b42a0-e783-62eb-4607-000000000900}",
+                "label": "payload.exe (pid 10228) on PEDRO01",
+                "facts": {
+                  "host": "PEDRO01",
+                  "pid": 10228,
+                  "image": "C:\\Users\\IT01-Pedro\\Downloads\\payload.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "03b8d2f0-cd32-505b-baea-f57e5f591b5c"
+                ]
+              },
+              {
+                "id": "PEDRO01:{625b42a0-6b36-62e9-1b00-000000000900}",
+                "label": "vboxservice.exe (pid 1048) on PEDRO01",
+                "facts": {
+                  "host": "PEDRO01",
+                  "pid": 1048,
+                  "image": "C:\\Windows\\System32\\VBoxService.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "6d65ee7b-4038-52e7-9c6a-f2d200c6b26d"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "quarantine_file",
+            "target_type": "file",
+            "description": "Move the file to quarantine",
+            "candidates": [
+              {
+                "id": "PEDRO01:c:\\users\\it01-pedro\\downloads\\payload.exe",
+                "label": "C:\\Users\\IT01-Pedro\\Downloads\\payload.exe on PEDRO01",
+                "facts": {
+                  "host": "PEDRO01",
+                  "path": "C:\\Users\\IT01-Pedro\\Downloads\\payload.exe"
+                },
+                "evidence": [
+                  "03b8d2f0-cd32-505b-baea-f57e5f591b5c"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "290fdcea-c904-54f1-a2fc-780c82f488aa",
+                "label": "PEDRO01",
+                "facts": {
+                  "criticality": "medium",
+                  "role": null,
+                  "resolved": false
+                },
+                "evidence": [
+                  "6d65ee7b-4038-52e7-9c6a-f2d200c6b26d",
+                  "03b8d2f0-cd32-505b-baea-f57e5f591b5c",
+                  "2f98b754-62c5-52c5-9cff-674fbf98e276"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "disable_account",
+            "target_type": "identity",
+            "description": "Disable the account in the directory",
+            "candidates": [
+              {
+                "id": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+                "label": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "reset_password",
+            "target_type": "identity",
+            "description": "Force a password reset at next logon and invalidate the current one",
+            "candidates": [
+              {
+                "id": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+                "label": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          },
+          {
+            "action_type": "revoke_sessions",
+            "target_type": "identity",
+            "description": "Revoke the account’s sessions and Kerberos tickets",
+            "candidates": [
+              {
+                "id": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+                "label": "b835c9ec-ef58-523c-9dbb-788ca36e0c17",
+                "facts": {
+                  "privileged": false,
+                  "kind": "user"
+                },
+                "evidence": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

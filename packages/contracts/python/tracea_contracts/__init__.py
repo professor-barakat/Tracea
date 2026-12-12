@@ -9,7 +9,13 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schemas"
-SCHEMA_NAMES = ("ingestion-envelope.v1", "normalized-event.v1", "graph-projection-command.v1")
+SCHEMA_NAMES = (
+    "ingestion-envelope.v1",
+    "normalized-event.v1",
+    "graph-projection-command.v1",
+    "ai-analyze-request.v1",
+    "ai-analyze-response.v1",
+)
 
 
 class ContractError(ValueError):

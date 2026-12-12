@@ -1,0 +1,17 @@
+{
+  "incident_key": "SDWIN-190518230752",
+  "split": "test",
+  "category": "credential_access",
+  "expected": {
+    "techniques": [
+      "T1003.004"
+    ],
+    "tactic": "credential-access",
+    "actions": [
+      "reset_password",
+      "revoke_sessions",
+      "disable_account"
+    ]
+  },
+  "requests": []
+}

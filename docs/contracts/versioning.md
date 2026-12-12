@@ -7,3 +7,7 @@
   (jsonschema Draft 2020-12), so the API, worker and AI service cannot drift apart.
 - `normalized_events.schema_version` and `provenance.mapping_version` are stored on every row so a replay can tell
   which mapping produced an event.
+- The AI contract (`ai-analyze-request.v1`, `ai-analyze-response.v1`) is generated from the AI service's pydantic
+  models with `python -m tracea_ai.schemas --write packages/contracts/schemas`. `apps/ai-service/tests/test_contract.py`
+  fails when the committed files differ from the models, and the worker's pipeline test validates the request it
+  really builds against `ai-analyze-request.v1` (AI-09).

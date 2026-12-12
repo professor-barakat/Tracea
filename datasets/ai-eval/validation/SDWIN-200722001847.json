@@ -1,0 +1,17 @@
+{
+  "incident_key": "SDWIN-200722001847",
+  "split": "validation",
+  "category": "persistence",
+  "expected": {
+    "techniques": [
+      "T1547.001"
+    ],
+    "tactic": "persistence",
+    "actions": [
+      "quarantine_file",
+      "kill_process",
+      "collect_triage"
+    ]
+  },
+  "requests": []
+}

@@ -16,9 +16,10 @@ import httpx
 
 from . import PROMPT_VERSION, rules
 from .grounding import ground
-from .models import AnalyzeRequest, AnalyzeResponse, Cited, Recommendation
+from .models import AnalyzeRequest, AnalyzeResponse, Cited, Dropped, Recommendation
 from .prompt import SYSTEM, user_message
 from .redact import Redactor, redact_request
+from .usage import BUDGET, METRICS
 
 
 @dataclass
@@ -29,6 +30,9 @@ class Settings:
     api_key: str = ""
     timeout_s: float = 60.0
     redact: bool | None = None  # None: redact for every provider that leaves the deployment
+    tenant_calls_per_hour: int = 0  # model calls per tenant per hour; 0 = no limit (AI-15)
+    cost_input_per_mtok: float = 0.0  # USD per million input tokens (AI-20)
+    cost_output_per_mtok: float = 0.0
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -47,6 +51,9 @@ class Settings:
             api_key=os.getenv("AI_API_KEY", ""),
             timeout_s=float(os.getenv("AI_TIMEOUT_S", "60")),
             redact=None if r is None else r.lower() in ("1", "true", "yes"),
+            tenant_calls_per_hour=int(os.getenv("AI_TENANT_CALLS_PER_HOUR", "120")),
+            cost_input_per_mtok=float(os.getenv("AI_COST_INPUT_PER_MTOK", "0")),
+            cost_output_per_mtok=float(os.getenv("AI_COST_OUTPUT_PER_MTOK", "0")),
         )
 
     @property
@@ -71,7 +78,12 @@ def _extract_json(text: str) -> dict:
     return json.loads(text[start : end + 1])
 
 
-async def _call_model(s: Settings, system: str, user: str, client: httpx.AsyncClient) -> str:
+def _tokens(text: str) -> int:
+    return max(1, len(text) // 4)
+
+
+async def _call_model(s: Settings, system: str, user: str, client: httpx.AsyncClient) -> tuple[str, int, int]:
+    """Returns the model's text and the input and output tokens, from the provider's usage report when it sends one."""
     if s.provider == "ollama":
         r = await client.post(
             f"{s.base_url}/api/chat",
@@ -84,7 +96,9 @@ async def _call_model(s: Settings, system: str, user: str, client: httpx.AsyncCl
             },
         )
         r.raise_for_status()
-        return r.json()["message"]["content"]
+        j = r.json()
+        text = j["message"]["content"]
+        return text, j.get("prompt_eval_count") or _tokens(system + user), j.get("eval_count") or _tokens(text)
     if s.provider == "openai_compatible":
         r = await client.post(
             f"{s.base_url}/chat/completions",
@@ -97,7 +111,10 @@ async def _call_model(s: Settings, system: str, user: str, client: httpx.AsyncCl
             },
         )
         r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"]
+        j = r.json()
+        text = j["choices"][0]["message"]["content"]
+        u = j.get("usage") or {}
+        return text, u.get("prompt_tokens") or _tokens(system + user), u.get("completion_tokens") or _tokens(text)
     if s.provider == "anthropic":
         r = await client.post(
             f"{s.base_url}/v1/messages",
@@ -110,7 +127,10 @@ async def _call_model(s: Settings, system: str, user: str, client: httpx.AsyncCl
             },
         )
         r.raise_for_status()
-        return "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
+        j = r.json()
+        text = "".join(b.get("text", "") for b in j["content"] if b.get("type") == "text")
+        u = j.get("usage") or {}
+        return text, u.get("input_tokens") or _tokens(system + user), u.get("output_tokens") or _tokens(text)
     raise ValueError(f"unknown AI_PROVIDER {s.provider!r}")
 
 
@@ -144,39 +164,66 @@ async def analyze(req: AnalyzeRequest, s: Settings, client: httpx.AsyncClient | 
     h = inputs_hash(req)
     provider, model = "rules", "rules-v1"
     notes: list[str] = []
+    # What the grounding check removed from the model's answer when a rules part replaced it; kept in the report so
+    # an answer is never shown as grounded while the model tried something it may not do.
+    model_dropped: list[Dropped] = []
     summary, narrative, recs = rules.summarize(req), rules.narrate(req), rules.recommend(req)
 
-    if s.provider != "rules":
+    outcome = "rules"
+    if s.provider != "rules" and not BUDGET.allow(req.tenant_id, s.tenant_calls_per_hour):
+        outcome = "limited"
+        notes.append(f"tenant used its {s.tenant_calls_per_hour} model calls for this hour; rules provider used")
+    elif s.provider != "rules":
+        outcome = "fallback"
         sent, red = (redact_request(req) if s.must_redact else (req, None))
         own = client is None
         client = client or httpx.AsyncClient(timeout=s.timeout_s)
         try:
-            text = await _call_model(s, SYSTEM, user_message(sent), client)
+            text, t_in, t_out = await _call_model(s, SYSTEM, user_message(sent), client)
+            METRICS.usage(
+                s.provider,
+                t_in,
+                t_out,
+                (t_in * s.cost_input_per_mtok + t_out * s.cost_output_per_mtok) / 1_000_000,
+            )
             m_summary, m_narr, m_recs = _parse(_extract_json(text), red)
             g_sum, g_narr, g_recs, g = ground(req, m_summary, m_narr, m_recs)
             if not g_sum.citations and not g_narr:
                 raise ValueError("model answer cites nothing from the incident")
-            provider, model = s.provider, s.model
-            summary, narrative = m_summary, m_narr
+            provider, model, outcome = s.provider, s.model, "model"
+            if g_sum.citations:
+                summary = m_summary
+            else:
+                # A summary is what an analyst reads first; one that rests on nothing in the incident is not shown.
+                notes.append("model summary cited nothing from the incident; rules summary used")
+                model_dropped.append(Dropped(item="model summary", why="cites no event or match from the incident"))
+            narrative = m_narr
             if g_recs:
                 recs = m_recs
             else:
                 notes.append("model gave no usable recommendation; rules recommendations used")
+                model_dropped += [d for d in g.dropped if d.item.startswith("recommendation")]
             if red:
                 notes.append("request was pseudonymised before it left the deployment")
         except Exception as e:  # noqa: BLE001 — any failure falls back to the rules provider
             notes.append(f"{s.provider} failed ({type(e).__name__}); rules provider used")
+            METRICS.error(s.provider, type(e).__name__)
         finally:
             if own:
                 await client.aclose()
 
     summary, narrative, recs, grounding = ground(req, summary, narrative, recs)
     grounding.notes = notes + grounding.notes
+    if model_dropped:
+        grounding.dropped = model_dropped + grounding.dropped
+        grounding.grounded = False
+    elapsed = time.perf_counter() - t0
+    METRICS.observe(s.provider, outcome, elapsed, len(grounding.dropped), grounding.grounded)
     return AnalyzeResponse(
         provider=provider,
         model=model,
         prompt_version=PROMPT_VERSION,
-        latency_ms=int((time.perf_counter() - t0) * 1000),
+        latency_ms=int(elapsed * 1000),
         inputs_hash=h,
         summary=summary,
         narrative=narrative,

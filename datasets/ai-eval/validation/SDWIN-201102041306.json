@@ -1,0 +1,178 @@
+{
+  "incident_key": "SDWIN-201102041306",
+  "split": "validation",
+  "category": "execution",
+  "expected": {
+    "techniques": [
+      "T1059.001"
+    ],
+    "tactic": "execution",
+    "actions": [
+      "kill_process",
+      "quarantine_file",
+      "isolate_host"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": false,
+      "request": {
+        "tenant_id": "67d35769-8827-4b3c-89a3-7ddf8fe66578",
+        "incident": {
+          "id": "1e3f9851-39db-5bf9-b894-a0220ba0242a",
+          "number": 1,
+          "title": "Clear Windows Event Logs on WORKSTATION5",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 23,
+          "techniques": [
+            "T1070.001"
+          ],
+          "tactics": [
+            "defense-evasion"
+          ],
+          "first_seen": "2020-11-02T04:12:58.211Z",
+          "last_seen": "2020-11-02T04:12:58.211Z"
+        },
+        "entities": [
+          {
+            "ref": "29eac3d5-5f2f-5551-93df-466e8ee8de02",
+            "type": "asset",
+            "name": "WORKSTATION5",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "dfd5b5bc-39da-5074-ba66-d7ee3dee7f2d",
+            "time": "2020-11-02T04:12:58.211Z",
+            "host": "WORKSTATION5",
+            "action": "audit_log_cleared",
+            "summary": "audit_log_cleared",
+            "techniques": [
+              "T1070.001"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "5912a5ba-d6f1-4913-bef7-b2f14a6da5af",
+            "rule_id": "R7_HIGH_SEVERITY_SINGLE",
+            "explanation": [
+              {
+                "step": "detection",
+                "summary": "Clear Windows Event Logs on WORKSTATION5 by unknown user",
+                "event_id": "dfd5b5bc-39da-5074-ba66-d7ee3dee7f2d"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 10,
+            "reason": "furthest attack stage reached: defense-evasion"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 0,
+            "reason": "from what the attacker holds, 0 more asset(s) and 0 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 0,
+            "reason": "no path to a crown jewel found"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.95"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 45260 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "isolate_host",
+            "target_id": "29eac3d5-5f2f-5551-93df-466e8ee8de02",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "29eac3d5-5f2f-5551-93df-466e8ee8de02",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "dfd5b5bc-39da-5074-ba66-d7ee3dee7f2d"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "29eac3d5-5f2f-5551-93df-466e8ee8de02",
+                "label": "WORKSTATION5",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "dfd5b5bc-39da-5074-ba66-d7ee3dee7f2d"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

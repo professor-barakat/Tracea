@@ -67,7 +67,8 @@ export function buildResponseContext(
         {
           type: 'asset',
           id,
-          label: String(n.props.hostname ?? id),
+          // A host seen only as the far end of a logon has no name yet; say so instead of showing an id.
+          label: String(n.props.hostname ?? n.props.fqdn ?? n.props.ip ?? `unnamed host ${id.slice(0, 8)}`),
           facts: {
             criticality: (n.props.criticality as string) ?? 'medium',
             role: (n.props.role as string) ?? null,

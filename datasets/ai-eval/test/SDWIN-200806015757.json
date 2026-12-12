@@ -1,0 +1,17 @@
+{
+  "incident_key": "SDWIN-200806015757",
+  "split": "test",
+  "category": "lateral_movement",
+  "expected": {
+    "techniques": [
+      "T1021.002"
+    ],
+    "tactic": "lateral-movement",
+    "actions": [
+      "isolate_host",
+      "disable_account",
+      "revoke_sessions"
+    ]
+  },
+  "requests": []
+}

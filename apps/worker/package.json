@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit -p .",
     "dev": "tsx watch src/main.ts",
     "start": "node dist/main.js",
-    "test:integration": "vitest run --root . test"
+    "test:integration": "vitest run --root . test",
+    "ai:eval-set": "tsx scripts/ai-eval-set.ts"
   },
   "dependencies": {
     "@tracea/contracts": "workspace:*",

@@ -1,0 +1,257 @@
+{
+  "incident_key": "SDWIN-190518211052",
+  "split": "validation",
+  "category": "lateral_movement",
+  "expected": {
+    "techniques": [
+      "T1021.003"
+    ],
+    "tactic": "lateral-movement",
+    "actions": [
+      "isolate_host",
+      "disable_account",
+      "revoke_sessions"
+    ]
+  },
+  "requests": [
+    {
+      "about_label": false,
+      "request": {
+        "tenant_id": "2d2bb989-a2b4-4a64-b888-9575fe9c014c",
+        "incident": {
+          "id": "80244a7d-2114-554d-af7a-113eecf92a66",
+          "number": 1,
+          "title": "Multi-stage activity on WORKSTATION6",
+          "severity": "high",
+          "status": "new",
+          "risk_score": 39,
+          "techniques": [
+            "T1003.001",
+            "T1055",
+            "T1543.003"
+          ],
+          "tactics": [
+            "credential-access",
+            "defense-evasion",
+            "persistence",
+            "privilege-escalation"
+          ],
+          "first_seen": "2020-09-18T17:06:05.193Z",
+          "last_seen": "2020-09-18T17:06:11.443Z"
+        },
+        "entities": [
+          {
+            "ref": "f079d8a9-b43a-5286-9479-7ff4e4752805",
+            "type": "asset",
+            "name": "WORKSTATION6",
+            "role": "involved",
+            "facts": {
+              "criticality": "medium",
+              "role": "workstation",
+              "resolved": true
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "44b25340-8e6c-5421-b8c4-c4d0c7952073",
+            "time": "2020-09-18T17:06:05.193Z",
+            "host": "WORKSTATION6",
+            "action": "lsass_access",
+            "summary": "lsass_access · C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-09-17_150921\\CollectGuestLogs.exe · C:\\windows\\system32\\lsass.exe",
+            "techniques": [
+              "T1003.001"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "aecf796b-eafd-5882-aa45-5a7d39c40d6c",
+            "time": "2020-09-18T17:06:08.365Z",
+            "host": "WORKSTATION6",
+            "action": "create_remote_thread",
+            "summary": "create_remote_thread · C:\\Windows\\System32\\dwm.exe · C:\\Windows\\System32\\csrss.exe",
+            "techniques": [
+              "T1055"
+            ],
+            "role": "member"
+          },
+          {
+            "ref": "cee5461d-6894-5547-ad06-bba9475b6bbe",
+            "time": "2020-09-18T17:06:11.443Z",
+            "host": "WORKSTATION6",
+            "action": "registry_value_set",
+            "summary": "registry_value_set · C:\\windows\\system32\\services.exe · HKLM\\System\\CurrentControlSet\\Services\\BcastDVRUserService_2739d6\\ImagePath",
+            "techniques": [
+              "T1543.003"
+            ],
+            "role": "trigger"
+          }
+        ],
+        "matches": [
+          {
+            "ref": "86100a99-d450-4337-b64d-371df06b7242",
+            "rule_id": "R6_MULTI_TACTIC_HOST",
+            "explanation": [
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "credential-access",
+                "event_id": "44b25340-8e6c-5421-b8c4-c4d0c7952073"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "defense-evasion",
+                "event_id": "aecf796b-eafd-5882-aa45-5a7d39c40d6c"
+              },
+              {
+                "step": "Several attack tactics on one host",
+                "summary": "persistence",
+                "event_id": "cee5461d-6894-5547-ad06-bba9475b6bbe"
+              }
+            ]
+          }
+        ],
+        "risk_factors": [
+          {
+            "name": "severity",
+            "contribution": 15,
+            "reason": "incident severity is high"
+          },
+          {
+            "name": "stage",
+            "contribution": 15,
+            "reason": "furthest attack stage reached: credential-access"
+          },
+          {
+            "name": "asset_criticality",
+            "contribution": 6,
+            "reason": "most critical asset involved is medium"
+          },
+          {
+            "name": "privileged_identity",
+            "contribution": 0,
+            "reason": "no privileged account involved"
+          },
+          {
+            "name": "blast_radius",
+            "contribution": 12,
+            "reason": "from what the attacker holds, 1 more asset(s) and 1 crown jewel(s) are reachable"
+          },
+          {
+            "name": "path_to_crown_jewel",
+            "contribution": 10,
+            "reason": "a crown jewel is 1 hop(s) away; weakest link is observed"
+          },
+          {
+            "name": "exploitable_vulnerability",
+            "contribution": 0,
+            "reason": "no exploitable vulnerability on involved assets"
+          },
+          {
+            "name": "spread",
+            "contribution": 0,
+            "reason": "1 host(s) involved"
+          },
+          {
+            "name": "confidence",
+            "contribution": 0,
+            "reason": "score scaled by confidence 0.80"
+          },
+          {
+            "name": "recency",
+            "contribution": 0,
+            "reason": "no new activity for 46327 h"
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "collect_triage",
+            "target_id": "f079d8a9-b43a-5286-9479-7ff4e4752805",
+            "status": "succeeded"
+          },
+          {
+            "action_type": "isolate_host",
+            "target_id": "f079d8a9-b43a-5286-9479-7ff4e4752805",
+            "status": "awaiting_approval"
+          }
+        ],
+        "catalog": [
+          {
+            "action_type": "collect_triage",
+            "target_type": "asset",
+            "description": "Collect a triage package (process list, autoruns, recent logs) from the host",
+            "candidates": [
+              {
+                "id": "f079d8a9-b43a-5286-9479-7ff4e4752805",
+                "label": "WORKSTATION6",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "44b25340-8e6c-5421-b8c4-c4d0c7952073",
+                  "aecf796b-eafd-5882-aa45-5a7d39c40d6c",
+                  "cee5461d-6894-5547-ad06-bba9475b6bbe"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "kill_process",
+            "target_type": "process",
+            "description": "Terminate the process and its children",
+            "candidates": [
+              {
+                "id": "WORKSTATION6:{d273d0f0-e8da-5f64-e500-000000000800}",
+                "label": "collectguestlogs.exe (pid 8268) on WORKSTATION6",
+                "facts": {
+                  "host": "WORKSTATION6",
+                  "pid": 8268,
+                  "image": "C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-09-17_150921\\CollectGuestLogs.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "44b25340-8e6c-5421-b8c4-c4d0c7952073"
+                ]
+              },
+              {
+                "id": "WORKSTATION6:{d273d0f0-e8ff-5f64-0901-000000000800}",
+                "label": "dwm.exe (pid 4604) on WORKSTATION6",
+                "facts": {
+                  "host": "WORKSTATION6",
+                  "pid": 4604,
+                  "image": "C:\\Windows\\System32\\dwm.exe",
+                  "system_process": false
+                },
+                "evidence": [
+                  "aecf796b-eafd-5882-aa45-5a7d39c40d6c"
+                ]
+              }
+            ]
+          },
+          {
+            "action_type": "isolate_host",
+            "target_type": "asset",
+            "description": "Network-isolate the host (EDR containment)",
+            "candidates": [
+              {
+                "id": "f079d8a9-b43a-5286-9479-7ff4e4752805",
+                "label": "WORKSTATION6",
+                "facts": {
+                  "criticality": "medium",
+                  "role": "workstation",
+                  "resolved": true
+                },
+                "evidence": [
+                  "44b25340-8e6c-5421-b8c4-c4d0c7952073",
+                  "aecf796b-eafd-5882-aa45-5a7d39c40d6c",
+                  "cee5461d-6894-5547-ad06-bba9475b6bbe"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -35,6 +35,8 @@ def summarize(req: AnalyzeRequest) -> Cited:
         parts.append("It involves " + " and ".join(scope) + ".")
     if inc.techniques:
         parts.append("ATT&CK techniques seen: " + ", ".join(inc.techniques[:8]) + ".")
+    if inc.tactics:
+        parts.append("Attack stages: " + ", ".join(inc.tactics) + ".")
     if inc.risk_score is not None:
         top = sorted(req.risk_factors, key=lambda f: -f.contribution)[:2]
         why = "; ".join(f.reason for f in top)
@@ -75,7 +77,8 @@ def recommend(req: AnalyzeRequest) -> list[Recommendation]:
     done = {(a.action_type, a.target_id) for a in req.actions if a.status in live}
 
     def add(action: str, cand, reason: str, urgency: str) -> None:
-        if (action, cand.id) in done:
+        # Without an event tying the target to this incident there is nothing to cite, so nothing is proposed.
+        if (action, cand.id) in done or not cand.evidence:
             return
         out.append(
             Recommendation(

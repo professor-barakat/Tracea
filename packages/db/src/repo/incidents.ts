@@ -62,7 +62,7 @@ export async function syncDraftStatus(tx: Tx, tenantId: string, drafts: Incident
   }
 }
 
-async function nextNumber(tx: Tx, tenantId: string): Promise<number> {
+export async function nextIncidentNumber(tx: Tx, tenantId: string): Promise<number> {
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${'incident-number:' + tenantId}))`;
   const max = await tx.incident.aggregate({ where: { tenantId }, _max: { number: true } });
   return (max._max.number ?? 0) + 1;
@@ -94,7 +94,9 @@ export async function persistGroupResult(
   let reopened = false;
   const existing = await tx.incident.findUnique({ where: { id: d.id }, select: { status: true, updatedAt: true } });
   if (!existing) {
-    await tx.incident.create({ data: { id: d.id, tenantId, number: await nextNumber(tx, tenantId), ...fields } });
+    await tx.incident.create({
+      data: { id: d.id, tenantId, number: await nextIncidentNumber(tx, tenantId), ...fields },
+    });
   } else {
     const ev = onNewEvidence(existing.status as IncidentStatus, existing.updatedAt.toISOString(), now);
     await tx.incident.update({

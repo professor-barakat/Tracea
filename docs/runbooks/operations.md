@@ -148,3 +148,20 @@ row is an upsert on a stable id, so sending the same export again changes nothin
 - The CVE catalog is shared by all tenants: an import may add a new CVE but never changes an existing one.
 - Audit entries: `directory.import` and `vulnerabilities.import`, with the counts.
 - The graph changes arrive through the outbox like any other graph update (§4 for failures).
+
+## 16. Merging and splitting incidents by hand
+
+When the grouper joined two attacks, or kept one attack in two incidents, an analyst fixes it on the incident. Both
+need a reason, which is written on the incidents' evidence, their history and the audit log.
+
+- Merge: `POST /v1/incidents/:id/merge` (analyst) with `{"incident_ids": [...], "reason": "..."}`. The named
+  incidents are closed with a pointer to `:id`, and their events, entities and rule matches are added to it. An
+  incident that was already merged, or a closed or false-positive target, is refused (409).
+- Split: `POST /v1/incidents/:id/split` (analyst) with `{"event_ids": [...], "reason": "...", "title": "..."}`. The
+  events move to a new incident with status **new**; rule matches whose events all move go with them. At least one
+  event has to stay.
+- Both wait for the tenant's correlation lock, so the worker never groups into a half-edited incident, and both
+  send the incidents to the graph again and recompute risk, which refreshes the response plan and the AI analysis.
+- Later evidence follows the grouping rules: it can still join the incidents on either side of a split if it links
+  them, since the grouper does not remember the split.
+- Audit entries: `incident.merge` and `incident.split`.

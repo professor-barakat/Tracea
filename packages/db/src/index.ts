@@ -140,3 +140,4 @@ export * from './repo/reference.js';
 export * from './repo/graph.js';
 export * from './repo/incidents.js';
 export * from './repo/directory.js';
+export * from './repo/incident-edit.js';

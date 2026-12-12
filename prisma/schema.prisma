@@ -1,0 +1,753 @@
+// TRACEA relational model (BE-02). Postgres is the source of truth; Neo4j is a rebuildable projection.
+// Every tenant-owned table carries tenant_id and is protected by row-level security (see migrations/*_rls).
+// Hostnames, IPs and usernames are attributes, never primary or unique keys on their own.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  soc_manager
+  analyst
+  viewer
+}
+
+enum SourceType {
+  edr
+  windows_security
+  powershell
+  windows_system
+  ids
+  ndr
+  siem
+  ad
+  vulnerability
+  other
+}
+
+enum RawEventStatus {
+  received
+  normalized
+  failed
+  dead_lettered
+}
+
+enum OutboxDestination {
+  normalize
+  enrich
+  correlate
+  graph
+  risk
+  ai
+  response
+}
+
+enum OutboxStatus {
+  pending
+  dispatched
+  failed
+}
+
+enum Severity {
+  info
+  low
+  medium
+  high
+  critical
+}
+
+enum IncidentStatus {
+  new
+  triaged
+  investigating
+  contained
+  resolved
+  closed
+  false_positive
+}
+
+enum EvidenceClass {
+  OBSERVED
+  INFERRED
+  POTENTIAL
+  UNKNOWN
+}
+
+enum ActionStatus {
+  proposed
+  awaiting_approval
+  approved
+  rejected
+  executing
+  succeeded
+  failed
+  rolled_back
+  cancelled
+}
+
+enum ActionMode {
+  auto
+  approval_required
+  manual
+}
+
+model Tenant {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique
+  name      String
+  timezone  String   @default("UTC")
+  settings  Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  users       User[]
+  dataSources DataSource[]
+
+  @@map("tenants")
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  tenantId     String    @map("tenant_id") @db.Uuid
+  email        String
+  displayName  String    @map("display_name")
+  passwordHash String    @map("password_hash")
+  role         UserRole  @default(analyst)
+  disabled     Boolean   @default(false)
+  failedLogins Int       @default(0) @map("failed_logins")
+  lockedUntil  DateTime? @map("locked_until") @db.Timestamptz(3)
+  lastLoginAt  DateTime? @map("last_login_at") @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant        Tenant         @relation(fields: [tenantId], references: [id])
+  refreshTokens RefreshToken[]
+
+  @@unique([tenantId, email])
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  tenantId   String    @map("tenant_id") @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  familyId   String    @map("family_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt     DateTime? @map("used_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  replacedBy String?   @map("replaced_by") @db.Uuid
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  userAgent  String?   @map("user_agent")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+model DataSource {
+  id             String     @id @default(uuid()) @db.Uuid
+  tenantId       String     @map("tenant_id") @db.Uuid
+  name           String
+  sourceType     SourceType @map("source_type")
+  vendor         String
+  product        String
+  normalizer     String
+  timezone       String     @default("UTC") // offset used to convert vendor local times
+  enabled        Boolean    @default(true)
+  lastReceivedAt DateTime?  @map("last_received_at") @db.Timestamptz(3)
+  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant  Tenant   @relation(fields: [tenantId], references: [id])
+  apiKeys ApiKey[]
+
+  @@unique([tenantId, name])
+  @@map("data_sources")
+}
+
+model ApiKey {
+  id         String    @id @default(uuid()) @db.Uuid
+  tenantId   String    @map("tenant_id") @db.Uuid
+  sourceId   String    @map("source_id") @db.Uuid
+  prefix     String    @unique // first 8 chars shown in the UI, used for lookup
+  keyHash    String    @map("key_hash") // argon2id of the full key
+  scopes     String[]  @default(["ingest"])
+  createdBy  String?   @map("created_by") @db.Uuid
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  expiresAt  DateTime? @map("expires_at") @db.Timestamptz(3)
+
+  source DataSource @relation(fields: [sourceId], references: [id])
+
+  @@map("api_keys")
+}
+
+model IdempotencyRecord {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  sourceId     String   @map("source_id") @db.Uuid
+  key          String // vendor_event_id, or sha256 of canonical payload
+  rawEventId   String?  @map("raw_event_id") @db.Uuid
+  requestHash  String?  @map("request_hash")
+  responseCode Int?     @map("response_code")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt    DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@unique([tenantId, sourceId, key])
+  @@index([expiresAt])
+  @@map("idempotency_records")
+}
+
+model RawEvent {
+  id            String         @id @default(uuid()) @db.Uuid
+  tenantId      String         @map("tenant_id") @db.Uuid
+  sourceId      String         @map("source_id") @db.Uuid
+  vendorEventId String?        @map("vendor_event_id")
+  payloadHash   String         @map("payload_hash")
+  payload       Json
+  receivedAt    DateTime       @default(now()) @map("received_at") @db.Timestamptz(3)
+  batchId       String?        @map("batch_id")
+  status        RawEventStatus @default(received)
+  attempts      Int            @default(0)
+  lastError     String?        @map("last_error")
+
+  normalized NormalizedEvent[]
+
+  @@index([tenantId, status, receivedAt])
+  @@index([tenantId, sourceId, receivedAt])
+  @@map("raw_events")
+}
+
+model NormalizedEvent {
+  id               String    @id @db.Uuid
+  tenantId         String    @map("tenant_id") @db.Uuid
+  sourceId         String    @map("source_id") @db.Uuid
+  rawEventId       String    @map("raw_event_id") @db.Uuid
+  schemaVersion    String    @map("schema_version")
+  mappingVersion   String    @map("mapping_version")
+  eventTime        DateTime  @map("event_time") @db.Timestamptz(3)
+  normalizedAt     DateTime  @default(now()) @map("normalized_at") @db.Timestamptz(3)
+  category         String
+  action           String
+  outcome          String
+  severityScore    Int       @map("severity_score")
+  hostname         String?
+  assetId          String?   @map("asset_id") @db.Uuid
+  actorIdentityId  String?   @map("actor_identity_id") @db.Uuid
+  targetIdentityId String?   @map("target_identity_id") @db.Uuid
+  srcIp            String?   @map("src_ip")
+  dstIp            String?   @map("dst_ip")
+  processGuid      String?   @map("process_guid")
+  techniqueIds     String[]  @map("technique_ids")
+  semanticKey      String    @map("semantic_key") // dedup fingerprint (BE-13)
+  duplicateOf      String?   @map("duplicate_of") @db.Uuid
+  enrichedAt       DateTime? @map("enriched_at") @db.Timestamptz(3)
+  correlatedAt     DateTime? @map("correlated_at") @db.Timestamptz(3)
+  document         Json // full normalized-event.v1 document
+
+  raw RawEvent @relation(fields: [rawEventId], references: [id])
+
+  @@unique([tenantId, rawEventId])
+  @@index([tenantId, eventTime])
+  @@index([tenantId, semanticKey, eventTime])
+  @@index([tenantId, assetId, eventTime])
+  @@index([tenantId, actorIdentityId, eventTime])
+  @@index([tenantId, processGuid])
+  @@map("normalized_events")
+}
+
+model OutboxEvent {
+  id            String            @id @default(uuid()) @db.Uuid
+  tenantId      String            @map("tenant_id") @db.Uuid
+  destination   OutboxDestination
+  aggregateType String            @map("aggregate_type")
+  aggregateId   String            @map("aggregate_id")
+  payload       Json
+  status        OutboxStatus      @default(pending)
+  attempts      Int               @default(0)
+  availableAt   DateTime          @default(now()) @map("available_at") @db.Timestamptz(3)
+  dispatchedAt  DateTime?         @map("dispatched_at") @db.Timestamptz(3)
+  lastError     String?           @map("last_error")
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([status, availableAt])
+  @@index([tenantId, aggregateType, aggregateId])
+  @@map("outbox_events")
+}
+
+model DeadLetter {
+  id         String    @id @default(uuid()) @db.Uuid
+  tenantId   String?   @map("tenant_id") @db.Uuid
+  queue      String
+  jobId      String    @map("job_id")
+  payload    Json
+  error      String
+  attempts   Int
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  replayedAt DateTime? @map("replayed_at") @db.Timestamptz(3)
+
+  @@index([queue, createdAt])
+  @@map("dead_letters")
+}
+
+// ---------- Reference / entity data ----------
+
+model Identity {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  kind        String // user | computer | service | builtin
+  sid         String?
+  domain      String?
+  name        String
+  displayName String?   @map("display_name")
+  upn         String?
+  privileged  Boolean   @default(false)
+  disabled    Boolean   @default(false)
+  source      String    @default("observed") // ad_import | observed | analyst
+  firstSeen   DateTime? @map("first_seen") @db.Timestamptz(3)
+  lastSeen    DateTime? @map("last_seen") @db.Timestamptz(3)
+  attributes  Json      @default("{}")
+
+  aliases     IdentityAlias[]
+  memberships GroupMembership[]
+
+  @@unique([tenantId, sid])
+  @@index([tenantId, domain, name])
+  @@map("identities")
+}
+
+model IdentityAlias {
+  id         String @id @default(uuid()) @db.Uuid
+  tenantId   String @map("tenant_id") @db.Uuid
+  identityId String @map("identity_id") @db.Uuid
+  alias      String // lower-cased DOMAIN\name, name@domain, bare name
+  source     String
+
+  identity Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, alias, identityId])
+  @@index([tenantId, alias])
+  @@map("identity_aliases")
+}
+
+model Group {
+  id         String  @id @default(uuid()) @db.Uuid
+  tenantId   String  @map("tenant_id") @db.Uuid
+  sid        String?
+  domain     String?
+  name       String
+  privileged Boolean @default(false)
+  source     String  @default("ad_import")
+
+  members       GroupMembership[] @relation("group_members")
+  nestedMembers GroupMembership[] @relation("nested_group")
+
+  @@unique([tenantId, domain, name])
+  @@map("groups")
+}
+
+model GroupMembership {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  groupId       String        @map("group_id") @db.Uuid
+  identityId    String?       @map("identity_id") @db.Uuid
+  memberGroupId String?       @map("member_group_id") @db.Uuid
+  evidence      EvidenceClass @default(OBSERVED)
+  source        String
+  validFrom     DateTime?     @map("valid_from") @db.Timestamptz(3)
+  validUntil    DateTime?     @map("valid_until") @db.Timestamptz(3)
+  evidenceRefs  String[]      @map("evidence_refs")
+
+  group       Group     @relation("group_members", fields: [groupId], references: [id], onDelete: Cascade)
+  identity    Identity? @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  memberGroup Group?    @relation("nested_group", fields: [memberGroupId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, groupId])
+  @@index([tenantId, identityId])
+  @@map("group_memberships")
+}
+
+model Asset {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  hostname    String
+  fqdn        String?
+  os          String?
+  role        String? // domain_controller | server | workstation | ...
+  criticality Severity  @default(medium)
+  zone        String?
+  owner       String?
+  source      String    @default("observed")
+  firstSeen   DateTime? @map("first_seen") @db.Timestamptz(3)
+  lastSeen    DateTime? @map("last_seen") @db.Timestamptz(3)
+  attributes  Json      @default("{}")
+
+  ipAssignments IpAssignment[]
+  vulns         AssetVulnerability[]
+
+  @@index([tenantId, hostname])
+  @@index([tenantId, fqdn])
+  @@map("assets")
+}
+
+model IpAssignment {
+  id         String        @id @default(uuid()) @db.Uuid
+  tenantId   String        @map("tenant_id") @db.Uuid
+  assetId    String        @map("asset_id") @db.Uuid
+  ip         String
+  validFrom  DateTime      @map("valid_from") @db.Timestamptz(3)
+  validUntil DateTime?     @map("valid_until") @db.Timestamptz(3)
+  source     String // dhcp | static | observed | reference
+  evidence   EvidenceClass @default(OBSERVED)
+
+  asset Asset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, ip, validFrom])
+  @@map("ip_assignments")
+}
+
+model LocalAdmin {
+  id           String        @id @default(uuid()) @db.Uuid
+  tenantId     String        @map("tenant_id") @db.Uuid
+  assetId      String        @map("asset_id") @db.Uuid
+  identityId   String?       @map("identity_id") @db.Uuid
+  groupId      String?       @map("group_id") @db.Uuid
+  evidence     EvidenceClass @default(OBSERVED)
+  source       String
+  evidenceRefs String[]      @map("evidence_refs")
+
+  @@index([tenantId, assetId])
+  @@map("local_admins")
+}
+
+model NetworkReachability {
+  id       String  @id @default(uuid()) @db.Uuid
+  tenantId String  @map("tenant_id") @db.Uuid
+  fromZone String  @map("from_zone")
+  toZone   String  @map("to_zone")
+  ports    Int[]
+  allowed  Boolean @default(true)
+  source   String
+
+  @@unique([tenantId, fromZone, toZone])
+  @@map("network_reachability")
+}
+
+model Vulnerability {
+  id          String  @id @default(uuid()) @db.Uuid
+  cve         String  @unique
+  title       String
+  cvss        Float
+  exploited   Boolean @default(false) // known exploited (KEV)
+  description String?
+
+  assets AssetVulnerability[]
+
+  @@map("vulnerabilities")
+}
+
+model AssetVulnerability {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  assetId         String    @map("asset_id") @db.Uuid
+  vulnerabilityId String    @map("vulnerability_id") @db.Uuid
+  detectedAt      DateTime  @map("detected_at") @db.Timestamptz(3)
+  remediatedAt    DateTime? @map("remediated_at") @db.Timestamptz(3)
+  source          String
+
+  asset         Asset         @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  vulnerability Vulnerability @relation(fields: [vulnerabilityId], references: [id])
+
+  @@unique([tenantId, assetId, vulnerabilityId])
+  @@map("asset_vulnerabilities")
+}
+
+// ---------- Correlation and incidents ----------
+
+model CorrelationRule {
+  id          String   @id // rule key, e.g. R1_LURE_TO_SCRIPT
+  version     Int
+  name        String
+  description String
+  severity    Severity
+  windowSec   Int      @map("window_sec")
+  techniques  String[]
+  enabled     Boolean  @default(true)
+  definition  Json
+
+  @@map("correlation_rules")
+}
+
+model CorrelationState {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  ruleId    String   @map("rule_id")
+  groupKey  String   @map("group_key") // e.g. asset id or identity id
+  stage     Int      @default(0)
+  eventIds  String[] @map("event_ids")
+  data      Json     @default("{}")
+  startedAt DateTime @map("started_at") @db.Timestamptz(3)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  version   Int      @default(0) // optimistic concurrency
+
+  @@unique([tenantId, ruleId, groupKey])
+  @@index([expiresAt])
+  @@map("correlation_states")
+}
+
+model CorrelationMatch {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  ruleId      String   @map("rule_id")
+  ruleVersion Int      @map("rule_version")
+  matchKey    String   @map("match_key") // idempotency: rule + sorted event ids
+  incidentId  String?  @map("incident_id") @db.Uuid
+  eventIds    String[] @map("event_ids")
+  confidence  Float
+  explanation Json
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([tenantId, matchKey])
+  @@index([tenantId, incidentId])
+  @@map("correlation_matches")
+}
+
+model Incident {
+  id         String         @id @default(uuid()) @db.Uuid
+  tenantId   String         @map("tenant_id") @db.Uuid
+  number     Int // per-tenant human number
+  title      String
+  status     IncidentStatus @default(new)
+  severity   Severity
+  riskScore  Float?         @map("risk_score")
+  confidence Float
+  firstSeen  DateTime       @map("first_seen") @db.Timestamptz(3)
+  lastSeen   DateTime       @map("last_seen") @db.Timestamptz(3)
+  tactics    String[]
+  techniques String[]
+  assignee   String?        @db.Uuid
+  mergedInto String?        @map("merged_into") @db.Uuid
+  version    Int            @default(0)
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  events      IncidentEvent[]
+  evidence    IncidentEvidence[]
+  entities    IncidentEntity[]
+  transitions IncidentTransition[]
+  notes       IncidentNote[]
+
+  @@unique([tenantId, number])
+  @@index([tenantId, status, lastSeen])
+  @@map("incidents")
+}
+
+model IncidentEvent {
+  incidentId String   @map("incident_id") @db.Uuid
+  eventId    String   @map("event_id") @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  ruleId     String?  @map("rule_id")
+  role       String   @default("member") // trigger | member | context
+  addedAt    DateTime @default(now()) @map("added_at") @db.Timestamptz(3)
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@id([incidentId, eventId])
+  @@index([tenantId, eventId])
+  @@map("incident_events")
+}
+
+model IncidentEvidence {
+  id         String        @id @default(uuid()) @db.Uuid
+  incidentId String        @map("incident_id") @db.Uuid
+  tenantId   String        @map("tenant_id") @db.Uuid
+  kind       String // event | rule_match | graph_edge | reference | analyst_note
+  ref        String // id of the thing referenced
+  evidence   EvidenceClass @default(OBSERVED)
+  summary    String
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+  @@map("incident_evidence")
+}
+
+model IncidentEntity {
+  incidentId String @map("incident_id") @db.Uuid
+  tenantId   String @map("tenant_id") @db.Uuid
+  entityType String @map("entity_type") // identity | asset | process | ip
+  entityId   String @map("entity_id")
+  role       String // actor | target | host | source | destination
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@id([incidentId, entityType, entityId, role])
+  @@index([tenantId, entityType, entityId])
+  @@map("incident_entities")
+}
+
+model IncidentTransition {
+  id         String         @id @default(uuid()) @db.Uuid
+  incidentId String         @map("incident_id") @db.Uuid
+  tenantId   String         @map("tenant_id") @db.Uuid
+  fromStatus IncidentStatus @map("from_status")
+  toStatus   IncidentStatus @map("to_status")
+  actorId    String?        @map("actor_id") @db.Uuid
+  reason     String?
+  at         DateTime       @default(now()) @db.Timestamptz(3)
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId, at])
+  @@map("incident_transitions")
+}
+
+model IncidentNote {
+  id         String   @id @default(uuid()) @db.Uuid
+  incidentId String   @map("incident_id") @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  authorId   String   @map("author_id") @db.Uuid
+  body       String
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@map("incident_notes")
+}
+
+// ---------- Analysis outputs ----------
+
+model RiskScore {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  incidentId   String   @map("incident_id") @db.Uuid
+  modelVersion String   @map("model_version")
+  score        Float
+  severity     Severity
+  factors      Json // [{name, value, weight, contribution, evidence_refs}]
+  inputsHash   String   @map("inputs_hash")
+  computedAt   DateTime @default(now()) @map("computed_at") @db.Timestamptz(3)
+
+  @@unique([tenantId, incidentId, inputsHash])
+  @@index([tenantId, incidentId, computedAt])
+  @@map("risk_scores")
+}
+
+model AttackPathResult {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  incidentId   String   @map("incident_id") @db.Uuid
+  kind         String // attack_path | blast_radius
+  graphVersion String   @map("graph_version")
+  params       Json
+  result       Json
+  computedAt   DateTime @default(now()) @map("computed_at") @db.Timestamptz(3)
+
+  @@index([tenantId, incidentId, kind, computedAt])
+  @@map("attack_path_results")
+}
+
+model AiOutput {
+  id              String   @id @default(uuid()) @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  incidentId      String   @map("incident_id") @db.Uuid
+  kind            String // summary | narrative | recommendations | response_plan
+  provider        String
+  model           String
+  promptVersion   String   @map("prompt_version")
+  inputsHash      String   @map("inputs_hash")
+  output          Json
+  citations       String[]
+  grounded        Boolean
+  groundingReport Json     @map("grounding_report")
+  latencyMs       Int      @map("latency_ms")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([tenantId, incidentId, kind, createdAt])
+  @@map("ai_outputs")
+}
+
+// ---------- Response ----------
+
+model Playbook {
+  id          String  @id // e.g. PB_LATERAL_MOVEMENT
+  version     Int
+  name        String
+  description String
+  triggers    Json // rule ids / techniques / severity
+  steps       Json // [{action_type, target, mode_override?}]
+  enabled     Boolean @default(true)
+
+  @@map("playbooks")
+}
+
+model ResponseAction {
+  id             String       @id @default(uuid()) @db.Uuid
+  tenantId       String       @map("tenant_id") @db.Uuid
+  incidentId     String       @map("incident_id") @db.Uuid
+  playbookId     String?      @map("playbook_id")
+  actionType     String       @map("action_type") // isolate_host | disable_account | reset_password | kill_process | block_ip | collect_triage
+  targetType     String       @map("target_type")
+  targetId       String       @map("target_id")
+  targetLabel    String       @map("target_label")
+  params         Json         @default("{}")
+  mode           ActionMode
+  status         ActionStatus @default(proposed)
+  riskLevel      Severity     @map("risk_level")
+  reason         String
+  proposedBy     String       @map("proposed_by") // system | ai | user:<id>
+  idempotencyKey String       @map("idempotency_key")
+  executor       String       @default("simulated")
+  result         Json?
+  rollback       Json?
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  approvals Approval[]
+
+  @@unique([tenantId, idempotencyKey])
+  @@index([tenantId, incidentId])
+  @@index([tenantId, status])
+  @@map("response_actions")
+}
+
+model Approval {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  actionId  String   @map("action_id") @db.Uuid
+  decidedBy String   @map("decided_by") @db.Uuid
+  decision  String // approve | reject
+  comment   String?
+  decidedAt DateTime @default(now()) @map("decided_at") @db.Timestamptz(3)
+
+  action ResponseAction @relation(fields: [actionId], references: [id], onDelete: Cascade)
+
+  @@unique([actionId, decidedBy])
+  @@map("approvals")
+}
+
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  tenantId   String?  @map("tenant_id") @db.Uuid
+  actorType  String   @map("actor_type") // user | api_key | system
+  actorId    String?  @map("actor_id")
+  action     String
+  targetType String?  @map("target_type")
+  targetId   String?  @map("target_id")
+  details    Json     @default("{}")
+  ip         String?
+  requestId  String?  @map("request_id")
+  prevHash   String?  @map("prev_hash")
+  hash       String // sha256(prev_hash || canonical row) → tamper evidence
+  at         DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([tenantId, at])
+  @@map("audit_log")
+}

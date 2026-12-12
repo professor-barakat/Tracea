@@ -32,7 +32,8 @@ OTRF Security-Datasets is MIT licensed (Copyright (c) 2021 Open Threat Research 
 ## Warning
 The raw data contains lab credentials typed on command lines (for example PsExec `-p`). They are from a public lab, but TRACEA treats them as secrets and redacts them during normalization.
 
-## Known quirk: Zeek clock
-The APT29 Zeek sensor's clock was about two days behind the Windows hosts (Zeek `ts` starts on 2020-04-30, Sysmon
-`UtcTime` on 2020-05-02). Replay each file with `--rebase-to now`, which aligns each file's first record to the same
-moment; network-to-host joins in TRACEA use time windows and the IP assignment history, not exact timestamps.
+## Known quirk: Zeek timing
+The APT29 Zeek capture does not line up with the Windows host logs: Zeek `ts` runs on 2020-04-30, Sysmon `UtcTime` on
+2020-05-02, and the two cover different stretches of the emulation. Treat Zeek as network context (hosts, DNS, flows
+into the IP history) and do not expect a Zeek connection to match a Sysmon network event by time. `--rebase-to now` on
+each file moves both to the present for a live demo, but it does not make them the same run.

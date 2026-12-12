@@ -1,0 +1,23 @@
+{
+  "name": "@tracea/domain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure TRACEA logic: normalization, ATT&CK mapping, dedup, correlation, incident lifecycle, graph derivation and paths, risk, response policy. No I/O.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tracea/contracts": "workspace:*"
+  }
+}

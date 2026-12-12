@@ -69,8 +69,10 @@ export async function fail(system: PrismaClient, dest: Destination, rows: Outbox
 }
 
 /** Put dead-lettered rows back in the queue (runbook: docs/runbooks/dead-letters.md). */
-export async function replayDeadLetters(system: PrismaClient, queue?: string): Promise<number> {
-  const dl = await system.deadLetter.findMany({ where: { replayedAt: null, ...(queue ? { queue } : {}) } });
+export async function replayDeadLetters(system: PrismaClient, queue?: string, tenantId?: string): Promise<number> {
+  const dl = await system.deadLetter.findMany({
+    where: { replayedAt: null, ...(queue ? { queue } : {}), ...(tenantId ? { tenantId } : {}) },
+  });
   for (const d of dl) {
     await system.$transaction([
       system.$executeRaw`UPDATE outbox_events SET status = 'pending', attempts = 0, available_at = now() WHERE id = ${d.jobId}::uuid`,

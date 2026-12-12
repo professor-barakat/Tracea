@@ -39,10 +39,37 @@ export async function tick(d: WorkerDeps, dest: Destination, opts: RunnerOptions
       );
     } catch (err) {
       d.log.error({ dest, tenant, rows: list.length, err: (err as Error).message }, 'stage failed');
-      await fail(d.system, dest, list, err);
+      if (list.length === 1) {
+        await fail(d.system, dest, list, err);
+        continue;
+      }
+      // One bad row must not take its batch-mates down with it: retry the rows one by one, so only the
+      // poison row counts an attempt and, after MAX_ATTEMPTS, goes to the dead-letter table (BE-36).
+      for (const row of list) {
+        try {
+          await handle(d, dest, tenant, [row], opts);
+          await complete(d.system, [row.id]);
+        } catch (e) {
+          await fail(d.system, dest, [row], e);
+        }
+      }
     }
   }
   return rows.length;
+}
+
+/**
+ * `tick` for the long-running loop: a database outage (or any error outside a stage) is logged and reported as
+ * `null` instead of crashing the process, so the worker waits and picks up where it left off when the database
+ * is back. Leases make that safe: rows claimed before the outage are claimed again once their lease runs out.
+ */
+export async function safeTick(d: WorkerDeps, dest: Destination, opts: RunnerOptions = {}): Promise<number | null> {
+  try {
+    return await tick(d, dest, opts);
+  } catch (err) {
+    d.log.error({ dest, err: (err as Error).message.slice(0, 500) }, 'worker tick failed');
+    return null;
+  }
 }
 
 async function handle(d: WorkerDeps, dest: Destination, tenant: string, rows: OutboxRow[], opts: RunnerOptions) {

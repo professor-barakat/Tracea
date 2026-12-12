@@ -32,7 +32,7 @@ export async function buildApp(d: Deps, opts: { logger?: boolean } = {}): Promis
     return payload;
   });
   await f.register(cors, { origin: d.config.corsOrigins, credentials: true });
-  await f.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
+  await f.register(rateLimit, { global: true, max: d.config.rateLimitPerMin, timeWindow: '1 minute' });
   await f.register(swagger, {
     openapi: {
       info: { title: 'TRACEA API', version: '1.0.0' },

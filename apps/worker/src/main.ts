@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { createClients } from '@tracea/db';
 import { makeDeps } from './deps.js';
-import { drain, tick } from './runner.js';
+import { drain, safeTick } from './runner.js';
 import { neo4jProjector, type Projector } from './stages/graph.js';
 import { sweep } from './stages/sweeper.js';
 import { replayDeadLetters } from './outbox.js';
@@ -25,7 +25,12 @@ process.on('SIGTERM', stop);
 const dlIdx = process.argv.indexOf('--replay-dead-letters');
 if (dlIdx > 0) {
   const queue = process.argv[dlIdx + 1]?.startsWith('--') ? undefined : process.argv[dlIdx + 1];
-  deps.log.info({ queue: queue ?? 'all', replayed: await replayDeadLetters(system, queue) }, 'dead letters requeued');
+  const tIdx = process.argv.indexOf('--tenant');
+  const tenant = tIdx > 0 ? process.argv[tIdx + 1] : undefined;
+  deps.log.info(
+    { queue: queue ?? 'all', tenant: tenant ?? 'all', replayed: await replayDeadLetters(system, queue, tenant) },
+    'dead letters requeued',
+  );
 } else if (process.argv.includes('--once')) {
   deps.log.info({ ...(await drain(deps, { projector })) }, 'drained');
 } else {
@@ -37,6 +42,7 @@ if (dlIdx > 0) {
   // Heartbeat for the container healthcheck: the file's mtime is the last loop the worker finished.
   const HEARTBEAT = env.WORKER_HEARTBEAT_FILE ?? '/tmp/tracea-worker.alive';
   let lastBeat = 0;
+  let backoff = 0;
   while (!stopping) {
     if (Date.now() - lastBeat > 5000) {
       lastBeat = Date.now();
@@ -47,7 +53,22 @@ if (dlIdx > 0) {
       }
     }
     let n = 0;
-    for (const dest of dests) n += await tick(deps, dest, { projector });
+    let down = false;
+    for (const dest of dests) {
+      const r = await safeTick(deps, dest, { projector });
+      if (r === null) {
+        down = true;
+        break;
+      }
+      n += r;
+    }
+    if (down) {
+      // Database (or another dependency) unreachable: back off, keep the process alive, try again.
+      backoff = Math.min(30_000, backoff ? backoff * 2 : 1000);
+      await new Promise((r) => setTimeout(r, backoff));
+      continue;
+    }
+    backoff = 0;
     if (Date.now() - lastSweep > SWEEP_MS) {
       lastSweep = Date.now();
       try {

@@ -591,6 +591,7 @@ export function incidentRoutes(f: FastifyInstance, d: Deps) {
       const p = user(req);
       const { id } = req.params as { id: string };
       return withTenant(d.app, p.tenantId, async (tx) => {
+        if (!(await tx.incident.findUnique({ where: { id }, select: { id: true } }))) throw notFound('incident');
         const rows = await tx.incidentReport.findMany({
           where: { tenantId: p.tenantId, incidentId: id },
           orderBy: { createdAt: 'desc' },

@@ -9,6 +9,8 @@ export interface ApiConfig {
   maxBodyBytes: number;
   loginMaxFailures: number;
   loginLockMinutes: number;
+  /** Requests per minute per client for routes without their own limit. */
+  rateLimitPerMin: number;
   env: Record<string, string | undefined>;
 }
 
@@ -32,6 +34,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     maxBodyBytes: Number(env.MAX_BODY_BYTES ?? 5 * 1024 * 1024),
     loginMaxFailures: 5,
     loginLockMinutes: 15,
+    rateLimitPerMin: Number(env.RATE_LIMIT_PER_MIN ?? 300),
     env,
   };
 }

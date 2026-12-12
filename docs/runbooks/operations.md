@@ -37,7 +37,7 @@ A pipeline row that fails 5 times (with exponential backoff) is marked `failed` 
 error. Nothing is lost.
 1. Find the cause: `SELECT queue, error, count(*) FROM dead_letters WHERE replayed_at IS NULL GROUP BY 1,2;`
 2. Fix it (bad normalizer, missing reference data, database outage…).
-3. Requeue: `pnpm --filter @tracea/worker exec tsx src/main.ts --replay-dead-letters [normalize|correlate|graph|risk|response]`
+3. Requeue: `pnpm --filter @tracea/worker exec tsx src/main.ts --replay-dead-letters [normalize|correlate|graph|risk|response|ai|report] [--tenant <id>]`
    (Docker: `docker compose run --rm worker node apps/worker/dist/main.js --replay-dead-letters`).
 Every stage is idempotent, so requeueing a row that partly succeeded is safe.
 

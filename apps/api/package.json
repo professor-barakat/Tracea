@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit -p .",
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
-    "test:integration": "vitest run --root . test"
+    "test:integration": "vitest run --root . test",
+    "perf": "tsx scripts/perf.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",

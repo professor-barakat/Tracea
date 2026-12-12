@@ -1,0 +1,169 @@
+{
+  "run_at": "2026-12-12T10:01:01.900Z",
+  "machine": {
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "memory_gb": 16
+  },
+  "ingestion": {
+    "events": 18749,
+    "batch_size": 1000,
+    "batches": 19,
+    "seconds": 5.9,
+    "events_per_sec": 3172,
+    "batch_latency": {
+      "n": 19,
+      "p50_ms": 305,
+      "p95_ms": 430.9,
+      "p99_ms": 430.9,
+      "max_ms": 430.9
+    }
+  },
+  "backlog": {
+    "outbox_rows_waiting": 18817,
+    "normalized_events": 18749,
+    "drain_seconds": 19.3,
+    "events_per_sec": 971,
+    "by_stage": {
+      "normalize": {
+        "rows": 18749,
+        "seconds": 11.5
+      },
+      "correlate": {
+        "rows": 38,
+        "seconds": 6.2
+      },
+      "graph": {
+        "rows": 1882,
+        "seconds": 0.3
+      },
+      "risk": {
+        "rows": 12,
+        "seconds": 0.5
+      },
+      "response": {
+        "rows": 11,
+        "seconds": 0.6
+      },
+      "ai": {
+        "rows": 0,
+        "seconds": 0.1
+      },
+      "report": {
+        "rows": 0,
+        "seconds": 0.1
+      }
+    }
+  },
+  "graph": {
+    "nodes": 133,
+    "edges": 172,
+    "build_ms": 61,
+    "attack_paths": {
+      "from_assets": 7,
+      "paths": 11,
+      "n": 20,
+      "p50_ms": 0,
+      "p95_ms": 0.1,
+      "p99_ms": 0.2,
+      "max_ms": 0.2
+    },
+    "blast_radius": {
+      "n": 20,
+      "p50_ms": 0,
+      "p95_ms": 0,
+      "p99_ms": 3,
+      "max_ms": 3
+    },
+    "synthetic": {
+      "nodes": 3040,
+      "edges": 5567,
+      "sources": 10,
+      "attack_paths": {
+        "paths": 50,
+        "truncated": true,
+        "n": 10,
+        "p50_ms": 4.1,
+        "p95_ms": 14.3,
+        "p99_ms": 14.3,
+        "max_ms": 14.3
+      },
+      "blast_radius": {
+        "reached": 789,
+        "n": 10,
+        "p50_ms": 1.5,
+        "p95_ms": 3.4,
+        "p99_ms": 3.4,
+        "max_ms": 3.4
+      }
+    }
+  },
+  "api": {
+    "requests_per_endpoint": 200,
+    "endpoints": {
+      "/v1/incidents": {
+        "n": 200,
+        "p50_ms": 3.5,
+        "p95_ms": 6.5,
+        "p99_ms": 10.5,
+        "max_ms": 12.1
+      },
+      "/v1/incidents/:id": {
+        "n": 200,
+        "p50_ms": 8.5,
+        "p95_ms": 11.5,
+        "p99_ms": 13,
+        "max_ms": 15.7
+      },
+      "/v1/incidents/:id/timeline": {
+        "n": 200,
+        "p50_ms": 31.4,
+        "p95_ms": 35.8,
+        "p99_ms": 37.4,
+        "max_ms": 45.1
+      },
+      "/v1/incidents/:id/graph": {
+        "n": 200,
+        "p50_ms": 18.9,
+        "p95_ms": 22.3,
+        "p99_ms": 24.5,
+        "max_ms": 38.2
+      },
+      "/v1/incidents/:id/analysis": {
+        "n": 200,
+        "p50_ms": 20.9,
+        "p95_ms": 26.6,
+        "p99_ms": 28,
+        "max_ms": 30.4
+      },
+      "/v1/incidents/:id/replay": {
+        "n": 200,
+        "p50_ms": 51.9,
+        "p95_ms": 58.3,
+        "p99_ms": 65.3,
+        "max_ms": 71
+      },
+      "/v1/incidents/:id/prediction": {
+        "n": 200,
+        "p50_ms": 18.1,
+        "p95_ms": 23.3,
+        "p99_ms": 26,
+        "max_ms": 31.1
+      },
+      "/v1/actions": {
+        "n": 200,
+        "p50_ms": 3.8,
+        "p95_ms": 4.9,
+        "p99_ms": 7.2,
+        "max_ms": 7.9
+      }
+    },
+    "overall": {
+      "n": 1600,
+      "p50_ms": 17.9,
+      "p95_ms": 52.7,
+      "p99_ms": 57.4,
+      "max_ms": 71
+    }
+  }
+}

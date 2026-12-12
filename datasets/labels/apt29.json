@@ -1,0 +1,47 @@
+{
+  "source": "OTRF Security-Datasets, datasets/compound/apt29 (MIT). Emulation of the MITRE ATT&CK Evaluations Round 2 (APT29) plan, recorded by OTRF in the dmevals.local lab.",
+  "verification": "Entities and times below were read from the curated host logs by TRACEA (Dec 2026). Step-to-technique labels follow the public APT29 emulation plan and must be confirmed by the SOC lead (SOC-01 acceptance).",
+  "incidents": [
+    {
+      "incident_key": "APT29-DAY1",
+      "tenant": "dmevals",
+      "title": "APT29 scenario 1: RTLO .scr lure on SCRANTON, UAC bypass, collection, PsExec to NASHUA, exfiltration, persistence",
+      "curated_files": ["curated/apt29-day1/windows.jsonl.gz", "curated/apt29-day1/zeek.jsonl.gz"],
+      "window_utc": ["2020-05-02T02:55:00Z", "2020-05-02T03:25:00Z"],
+      "entities": {
+        "identities": ["DMEVALS\\pbeesly"],
+        "hosts": ["SCRANTON.dmevals.local", "NASHUA.dmevals.local", "NEWYORK.dmevals.local"],
+        "external_ips": ["192.168.0.4", "172.18.39.2"]
+      },
+      "key_events": [
+        {"utc": "2020-05-02T02:55:56Z", "host": "SCRANTON", "what": "explorer.exe launches RTLO-named cod.3aka3.scr from C:\\ProgramData\\victim (user execution)", "techniques": ["T1204.002", "T1036.002"]},
+        {"utc": "2020-05-02T02:56:14Z", "host": "SCRANTON", "what": "scr -> cmd.exe -> powershell.exe", "techniques": ["T1059.001", "T1059.003"]},
+        {"utc": "2020-05-02T02:58:42Z", "host": "SCRANTON", "what": "sdclt.exe / control.exe UAC bypass spawning hidden PowerShell", "techniques": ["T1548.002"]},
+        {"utc": "2020-05-02T03:02:04Z", "host": "SCRANTON", "what": "sdelete64 removes payload and staged archives", "techniques": ["T1070.004"]},
+        {"utc": "2020-05-02T03:08:50Z", "host": "SCRANTON", "what": "WebDAV connection to 192.168.0.4", "techniques": ["T1071.001"]},
+        {"utc": "2020-05-02T03:11:18Z", "host": "SCRANTON", "what": "PsExec64 to \\\\NASHUA with explicit credentials (4648) and ADMIN$ access", "techniques": ["T1021.002", "T1569.002", "T1078"]},
+        {"utc": "2020-05-02T03:11:40Z", "host": "NASHUA", "what": "PSEXESVC launches C:\\Windows\\Temp\\python.exe implant", "techniques": ["T1569.002"]},
+        {"utc": "2020-05-02T03:16:19Z", "host": "NASHUA", "what": "Rar.exe archives collected data with a password", "techniques": ["T1560.001"]},
+        {"utc": "2020-05-02T03:21:19Z", "host": "SCRANTON", "what": "after re-logon, hostui.bat/hostui.exe runs PowerShell from registry (persistence execution)", "techniques": ["T1547.001", "T1059.001"]}
+      ],
+      "expected_incident": {"min_severity": "high", "group_as_one_incident": true, "lateral_movement": "SCRANTON -> NASHUA"}
+    },
+    {
+      "incident_key": "APT29-DAY2",
+      "tenant": "dmevals",
+      "title": "APT29 scenario 2: lure on UTICA as dschrute, credential theft, lateral movement to the NEWYORK domain controller, new account 'toby'",
+      "curated_files": ["curated/apt29-day2/windows.jsonl.gz", "curated/apt29-day2/zeek.jsonl.gz"],
+      "window_utc": null,
+      "entities": {
+        "identities": ["DMEVALS\\dschrute", "DMEVALS\\kmalone", "DMEVALS\\mscott", "DMEVALS\\toby"],
+        "hosts": ["UTICA.dmevals.local", "NEWYORK.dmevals.local", "SCRANTON.dmevals.local"]
+      },
+      "key_events": [
+        {"host": "UTICA", "what": "RDP logon (type 10) by dschrute from 172.18.39.2", "techniques": ["T1021.001"]},
+        {"host": "NEWYORK", "what": "network logons by dschrute and kmalone from UTICA (10.0.1.5) to the domain controller", "techniques": ["T1021"]},
+        {"host": "SCRANTON", "what": "kmalone creates account 'toby' (4720) and changes group membership (4728/4732)", "techniques": ["T1136.002", "T1098"]}
+      ],
+      "expected_incident": {"min_severity": "critical", "group_as_one_incident": true, "lateral_movement": "UTICA -> NEWYORK"}
+    }
+  ]
+}

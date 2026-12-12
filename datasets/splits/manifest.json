@@ -1,0 +1,1624 @@
+{
+ "version": "1.0.0",
+ "frozen": {
+  "test": true
+ },
+ "rule": "split by incident; test split untouched until week 8 (SOC-21)",
+ "counts": {
+  "test": 17,
+  "train": 64,
+  "validation": 18
+ },
+ "incidents": [
+  {
+   "incident_key": "SDWIN-200609225055",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "collection",
+   "split": "train",
+   "techniques": [
+    "T1123"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200609225055.jsonl.gz",
+     "sha256": "454629cb96ffb90ffa76d29999321319284b7e542127b5443d936321b708bc11"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190301174830",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.006"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190301174830.jsonl.gz",
+     "sha256": "cf21cedcd0c9dcf622048909b60e59cc2793a2a97f90abfaca9199608a1ee241"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190319131123",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1550.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190319131123.jsonl.gz",
+     "sha256": "72b44cc259f438cae3cd015adc8533e7025170b1c016159de58d3b878b461c5a"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190319145126",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190319145126.jsonl.gz",
+     "sha256": "45d522d739f1853f363c0f7320a1f6abfc5158f122727a37d73e036f3840ca7a"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518202151",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "validation",
+   "techniques": [
+    "T1003.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518202151.jsonl.gz",
+     "sha256": "6bbad30f9b97fead24e97ec1de2001613fe36a8795fb79f64349079400c963b8"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518230752",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "test",
+   "techniques": [
+    "T1003.004"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518230752.jsonl.gz",
+     "sha256": "8fe14bf13455e50eda7214a25fdb4f90796f0086c089b532cd2330a15c3c778a"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518235535",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518235535.jsonl.gz",
+     "sha256": "29caabaa977f730ecd6d3df6bd3ca0a6ffbd8a67713564dfe91c4ffb50b31973"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190625103712",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190625103712.jsonl.gz",
+     "sha256": "ae976acf24c9720733d414a2c06bd4f3cd9ea4fc0e39c4c77afc36bd65638df2"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190625133822",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190625133822.jsonl.gz",
+     "sha256": "06a34b86a7588783ab96acd9fc8e0172fcb76822246c47d1d5d28816a69f3a3e"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-191027055035",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "validation",
+   "techniques": [
+    "T1003.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-191027055035.jsonl.gz",
+     "sha256": "aef9a0b5d442fa2f798c0aac35dbff30d22ab6bdc923e518c10a1a63907d848d"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200805020926",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "test",
+   "techniques": [
+    "T1003.006"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200805020926.jsonl.gz",
+     "sha256": "363c81196ba31f233e2b352b03df17b4dedbffcd95284fad15bcb5e45ff5b69a"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200807103913",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200807103913.jsonl.gz",
+     "sha256": "47084ca5a611eb36ada6b7f164a789840be028e8aabe8b006983ecd1db3dacdc"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200921230246",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200921230246.jsonl.gz",
+     "sha256": "5fc2f731d9a0bf83aca6cdd4474c590a2c88ff9646abf11980db28959277aad2"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200922042230",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200922042230.jsonl.gz",
+     "sha256": "235ffff3a4c0e21e7b07811e39444749b34aa2558ced3fe72328bd2e3056fd26"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201018195009",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "validation",
+   "techniques": [
+    "T1003.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201018195009.jsonl.gz",
+     "sha256": "27055ff727e1497f53d282f109d4e1a367ae7ed55e22a3f07279c08427649592"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201018225619",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "test",
+   "techniques": [
+    "T1003.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201018225619.jsonl.gz",
+     "sha256": "a903db7db634e9d70b84fb52af79baecd4cb8f03721934a96d2c43af17dec104"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201019002900",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201019002900.jsonl.gz",
+     "sha256": "0618eb705ba778ef5a365365c36086fbf263404611987f92a13e7f5a8094fbd5"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201019033054",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.004"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201019033054.jsonl.gz",
+     "sha256": "224cdc56e51763aa0bb7f1f8c747d764e7d80cbe75a54e508c8ab333402cc36c"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201020013208",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1056.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201020013208.jsonl.gz",
+     "sha256": "f36a98d2fca60be58ad8c52874ea50e27c7c4c10429b348511441b357b01539e"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201028191914",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "validation",
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201028191914.jsonl.gz",
+     "sha256": "4f97f3f49ebac04fa89b55df858441ddfd4b9fe926fd3195ebe16110f9c85dc2"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-230718151900",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "test",
+   "techniques": [
+    "T1003.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-230718151900.jsonl.gz",
+     "sha256": "42653a4d55484fb75a1a215179b5e091118e75173409853426c407cfce17cd2e"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-230720004300",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "credential_access",
+   "split": "train",
+   "techniques": [
+    "T1003.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-230720004300.jsonl.gz",
+     "sha256": "e2d3b354a4e81b647e4f58f4d9797f1a0b5d13167e9d0d9756d62b5b41273f52"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190301125905",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1222.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190301125905.jsonl.gz",
+     "sha256": "c4330de8174bea9eb1568ad8d051ac6539719bbbef7f37ab0f487323649d55d6"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518200432",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1055.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518200432.jsonl.gz",
+     "sha256": "794b26bffe54da5f95ab6a301c0a6655dfe0cafe8b02cfa7236d13bd313d4e4b"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518221344",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1055.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518221344.jsonl.gz",
+     "sha256": "fa9ef8dc27aa21d08c6499ad435e447f791d496fdbf9b4cc1c7b90036cef8764"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-191027223020",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "validation",
+   "techniques": [
+    "T1218.004"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-191027223020.jsonl.gz",
+     "sha256": "1cfe09ac9cbb142016c8f6c44fc46b16e498ef4ca651870aee54cb746e65da31"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-191225045202",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "test",
+   "techniques": [
+    "T1112"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-191225045202.jsonl.gz",
+     "sha256": "554613040dc5c35c9b888538ee33bce4a16546077d16617b082da89d77d32b16"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200721232741",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1218.010"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200721232741.jsonl.gz",
+     "sha256": "e807014d2d981caf3d829c658b10d7b2d74e1d2cdbc49ed59f1bd9d43b6dcee7"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201012183248",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1218"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201012183248.jsonl.gz",
+     "sha256": "26a61c893ef17cf5cd608c925267f8d9474afa988bafc9bc8cb8ea2d4499b63e"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201017061100",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1220"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201017061100.jsonl.gz",
+     "sha256": "111badc4ba743e630cc78646fe0e62b19cee72987f1c6b393f34ed12e46dc0a3"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201019232515",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "validation",
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201019232515.jsonl.gz",
+     "sha256": "f31ee4fea01472c48413134d145108edc6efa39c994e80d2b761d58156800d18"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201021001911",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "test",
+   "techniques": [
+    "T1562.004"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201021001911.jsonl.gz",
+     "sha256": "ccb54f2099b6f86907e9f8590ae9c2f3bcee1367e7a92104dff57ef6d29c9a4e"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201022002145",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1218.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201022002145.jsonl.gz",
+     "sha256": "50cf3dec98b60b465c5c235a4bb2852da020169503454692454c0d7d78186e2a"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201022013121",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1218.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201022013121.jsonl.gz",
+     "sha256": "0191521b01dd2a553674f8c4e6b3947f6083aa00428dd86a92e7b15c90afe286"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201022015432",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1218.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201022015432.jsonl.gz",
+     "sha256": "4fc0e7411409a877cf6171b9e37ccac2430b0320410bab61eb03ad7028dbfe26"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201022022144",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "validation",
+   "techniques": [
+    "T1218.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201022022144.jsonl.gz",
+     "sha256": "b29cd76acd8d0de40999fdb000610728797645c4ca3a47d2a59e43c5e8e01c89"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201022025808",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "test",
+   "techniques": [
+    "T1218.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201022025808.jsonl.gz",
+     "sha256": "5340be51b1f3759359a7c886ad9ed39ff43e3bc8c61ea8d8786054ddfdecd19e"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201022035214",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1218.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201022035214.jsonl.gz",
+     "sha256": "8f7a2671b84ca1c1c149c8b0fb32e5d7929c014cab5128366bdb3db88709b2f3"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201023020513",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1218"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201023020513.jsonl.gz",
+     "sha256": "876c7754aca9cedfa102941d3cad31741ff7c58457aa562c4d5efe992074fa12"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201023023651",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1197"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201023023651.jsonl.gz",
+     "sha256": "0e43da271f9ca0ad43531b1b07e1ff5a8307bfecbaeb08c54e7a585e2b564ec6"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201023031210",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "validation",
+   "techniques": [
+    "T1055.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201023031210.jsonl.gz",
+     "sha256": "435d6a0a50130065f0d381a9dc77f0fd56a026eaa647c7c1f85c23c9c7a22ca6"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201026235835",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "test",
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201026235835.jsonl.gz",
+     "sha256": "765bb6c1a5365196e0192c17169e5c6c13c84a56a5866341740a4519a90f44c5"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-220630130349",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1562.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-220630130349.jsonl.gz",
+     "sha256": "c94a76d1f0c730245af4d5d2a467ef123ee2c76a1df0414a2d4328da13db63e6"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-220703123711",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1562.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-220703123711.jsonl.gz",
+     "sha256": "2deb98813cd01a089309c6f2ce6c68b227a7617f624c5a67337f380025417519"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-220705170038",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1562.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-220705170038.jsonl.gz",
+     "sha256": "7120e2b57b09af444ef11f0675e72ee65bed6481fd77fc78c2635387dd296fba"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-220708104215",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "validation",
+   "techniques": [
+    "T1562.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-220708104215.jsonl.gz",
+     "sha256": "607b7efd206220039831b9df5818fdc53b619edd0b2a7870d5f6e5cc911a9b07"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-220708104300",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "test",
+   "techniques": [
+    "T1562.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-220708104300.jsonl.gz",
+     "sha256": "3be14d35cffae98eb0067b8e03f1a72b67940e971f92fd2d00d9458d9a8a49ff"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-220803205800",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "defense_evasion",
+   "split": "train",
+   "techniques": [
+    "T1562.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-220803205800.jsonl.gz",
+     "sha256": "dc7e99a6d1ee0d2c62666442ede9001d6da5f4d29f545d318844fe7721e4692d"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190319020147",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "train",
+   "techniques": [
+    "T1069.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190319020147.jsonl.gz",
+     "sha256": "1b5776085c694eb10f8ebf9d3ffd8434b1aaca454147d5539fde2ed97039c7c6"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190319020729",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "train",
+   "techniques": [
+    "T1087.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190319020729.jsonl.gz",
+     "sha256": "67136ee3876b5198d4e392a74934aa4f017cfee5a15c004024c95dc217c267e4"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190319021158",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "train",
+   "techniques": [
+    "T1087.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190319021158.jsonl.gz",
+     "sha256": "91e886955bc8523a3145734eb4ea87a7f653e6e4e7e7ca69e6c547b55ff1b479"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518201207",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "validation",
+   "techniques": [
+    "T1069.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518201207.jsonl.gz",
+     "sha256": "1a90b865022fe0e41f3f7064b6014b6575eda9ad58b8b3eae0516d987e5a527f"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518224039",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "test",
+   "techniques": [
+    "T1069.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518224039.jsonl.gz",
+     "sha256": "b633abc74cbc49234ad5df0af9aa11968ee83d798eb2ec59cb10daf77b7e9b2b"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190519005224",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "train",
+   "techniques": [
+    "T1049"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190519005224.jsonl.gz",
+     "sha256": "fb05e5a46fe6d40f2799ddf1b1ce5cf69f25aef3b24ed09370499ecbbc6422d3"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806130039",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "train",
+   "techniques": [
+    "T1069.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806130039.jsonl.gz",
+     "sha256": "98b161d901348a8df9772c8e3e513d5683375e417159842fa229eba2cf9c7baa"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201021232814",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "train",
+   "techniques": [
+    "T1518"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201021232814.jsonl.gz",
+     "sha256": "8ce33ce71b238fba30b37f321b4e5a3574b2df0cd72446745820e2f5766c3c66"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201102163918",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "discovery",
+   "split": "validation",
+   "techniques": [
+    "T1012"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201102163918.jsonl.gz",
+     "sha256": "77aa7ff860b2cafb687a59c2a8ccedcabf7a38635d78c5a692b8ae98bdec6679"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518182022",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "execution",
+   "split": "train",
+   "techniques": [
+    "T1059.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518182022.jsonl.gz",
+     "sha256": "c8161f4e2137a50cd45b5345bc0d0d5a7808be54e81899faabeb0beaf525cf86"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201029001615",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "execution",
+   "split": "train",
+   "techniques": [
+    "T1059"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201029001615.jsonl.gz",
+     "sha256": "9ba1c9487bc829c72378e00ae48819f2a366401e10605d93ba67d38277f7b38b"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201029202324",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "execution",
+   "split": "train",
+   "techniques": [
+    "T1059"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201029202324.jsonl.gz",
+     "sha256": "d000ef076a26b072ed73b248163ae69322c68b70e192310577d86cd0b6e4b0d5"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201102041306",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "execution",
+   "split": "validation",
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201102041306.jsonl.gz",
+     "sha256": "7c81b4e24f281e44dd37e74cedeb5502ba0e7b19c170c3d1982b55ef6bce7041"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190403133337",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1574.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190403133337.jsonl.gz",
+     "sha256": "649b2b8fe2f7580eb1d1c303d44de3cfba57004191fce58a29a53e80383f6a79"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518210125",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518210125.jsonl.gz",
+     "sha256": "9eda63a8edd682a1600ce383b57c037d2a4c8935e0c5a868a3b5a8a272c15b99"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518210652",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518210652.jsonl.gz",
+     "sha256": "29870885b28b8b7e649fcdb60bb40a451d62992216c58b4774ddab842dfdf78f"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518211052",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "validation",
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518211052.jsonl.gz",
+     "sha256": "42ab7d082d8a44a65d6a169845bafbf22b811a47a52d6e8708835493ef37c753"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518211456",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "test",
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518211456.jsonl.gz",
+     "sha256": "27d74c9cbebeac4b430464c17a80fc89b2e24616189feb6843d691e56ed1bc82"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518213907",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518213907.jsonl.gz",
+     "sha256": "e1979107838a0545995b28446f17de9dd6e4aa514a33f500583fa0bc84cf9bec"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200724174200",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200724174200.jsonl.gz",
+     "sha256": "cd23d80f559a378bdc3ebc9ffc1294c2e3aeadba2bb25ad6c234733b191fc793"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200805034820",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200805034820.jsonl.gz",
+     "sha256": "dbaa057eb461dd6f277087b4e4e37079c5d479831f08fecebdabd133ce7d50ec"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806012009",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "validation",
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806012009.jsonl.gz",
+     "sha256": "68737319cb4cf278fe00b6e271a9cd680d87725012f47eac3faed7776ab724bf"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806015757",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "test",
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806015757.jsonl.gz",
+     "sha256": "a65a0e7af97dd7896a27b242fa18ad9a05e204233881cd687924b7dd8d04ab8d"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806022635",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806022635.jsonl.gz",
+     "sha256": "efcba629881d3ed4738c930444347fc7e25241fc335cc48c6f9ea8e90278b366"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806030120",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806030120.jsonl.gz",
+     "sha256": "b7395e24b325ff29702bb5ba32b85ca87061f81080d7a3e943053c075d1764c6"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806031938",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806031938.jsonl.gz",
+     "sha256": "d7e3f0bad8bc25dce9185c6839462754745141b7e6cad2154dff612176d90322"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806035621",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "validation",
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806035621.jsonl.gz",
+     "sha256": "72dd907f780dec9c59a1734424374d8ca2b396f746ab379fec70e5113b7a13c6"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200806115603",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "test",
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200806115603.jsonl.gz",
+     "sha256": "18a1fa87a4ba56e0a42a4c09bfb2ec6d561049a48b353f808e530f1ec39c8983"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200914080546",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200914080546.jsonl.gz",
+     "sha256": "5b0b02145ed01a2413875ed48f5982d88f68fac96e49e345ab8df19e421d9542"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200916232559",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1210"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200916232559.jsonl.gz",
+     "sha256": "d74e277161515edf022d28f324732dfb29db5ad045c565695a9cfc9db5965f08"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200917174542",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200917174542.jsonl.gz",
+     "sha256": "6bf99dbb155d27804ea7427e70322eb2d6e214714a8f4732dd3ffd42cc8c2478"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200918145959",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "validation",
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200918145959.jsonl.gz",
+     "sha256": "eb86b0aca7815a74e68ac5d6722b695723b4dca1f1e2bbc4b9e9c4088ea2f988"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200921001437",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "test",
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200921001437.jsonl.gz",
+     "sha256": "85e482a9b3cdf16ba3f5251100a79ba7937eb65401113dd61d1e310da06f424a"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201009173318",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201009173318.jsonl.gz",
+     "sha256": "deefddd10096838635732af0a8d14cd4c7685da51adb340b447233180484ec33"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201009183000",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201009183000.jsonl.gz",
+     "sha256": "1c62d50d32b71862eec3f8f50a6d7804bfd2c873b50b3e03d7f9111e8f8f962f"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201022042947",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T1021.006",
+    "T1110.003",
+    "T1135",
+    "T1558.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201022042947.jsonl.gz",
+     "sha256": "62a50c0f23457ec3283439752f08bd29450539475f1cf700720e8c7c1d75d022"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201219070027",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "validation",
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201219070027.jsonl.gz",
+     "sha256": "99f5e52891714e1c1e0acb2d106bfc074c2123b1d928ffe247ca1d26ebb56b57"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201219075059",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "test",
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201219075059.jsonl.gz",
+     "sha256": "bbde09a251a87e2321a9f5bafa8451b84eaeb206086fd5af12db4bf6d4cbb544"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-210427020247",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "lateral_movement",
+   "split": "train",
+   "techniques": [
+    "T0000"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-210427020247.jsonl.gz",
+     "sha256": "bd2f9b209fa3c3ad801f6cc751f9852b0f2facec791f2eb84061e4ed3ef96a40"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-210611210814",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "other",
+   "split": "train",
+   "techniques": [
+    "T1134.001",
+    "T1134.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-210611210814.jsonl.gz",
+     "sha256": "4d5d3e7bb1afc985586552b67e182dcf8841dafbb3db80ecef64e7b14c616966"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190319023812",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "persistence",
+   "split": "train",
+   "techniques": [
+    "T1547.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190319023812.jsonl.gz",
+     "sha256": "fc2227e222a64328ec2c9adb10c79b0d2ed307b8a7f5018728d3f32d9ff3b0be"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190319024742",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "persistence",
+   "split": "train",
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190319024742.jsonl.gz",
+     "sha256": "2a6deba42fdd0f68f470915cd4d75ba655ad9fcf43cab5a6798984abe0c94ca1"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-190518184306",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "persistence",
+   "split": "train",
+   "techniques": [
+    "T1546.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-190518184306.jsonl.gz",
+     "sha256": "37bbd161a28e3f5a5db3a729361a10f4c90c5210daa9a6fbdfacebe654f02a69"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200722001847",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "persistence",
+   "split": "validation",
+   "techniques": [
+    "T1547.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200722001847.jsonl.gz",
+     "sha256": "4ec56c1ba7711a24b615959685325e1ede38e98a7bf0e296eb3cb76d2706986a"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200921175806",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "persistence",
+   "split": "test",
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200921175806.jsonl.gz",
+     "sha256": "27d8131d68077a206495cf2077952d32d6d8a1a880a0260513b8bd867d4e51a7"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201019224718",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "persistence",
+   "split": "train",
+   "techniques": [
+    "T1037.001"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201019224718.jsonl.gz",
+     "sha256": "1496f9bb8c5f0213e16214acd6ef9b32a64d942005fa1a40dad226e2f78e635f"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-210314014019",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "persistence",
+   "split": "train",
+   "techniques": [
+    "T1505.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-210314014019.jsonl.gz",
+     "sha256": "26d2cae580e3770c5dffe324d678125a32e4d4424c579c3aef02f9d4909273fb"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-200904032946",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "privilege_escalation",
+   "split": "train",
+   "techniques": [
+    "T1548.002"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-200904032946.jsonl.gz",
+     "sha256": "8b3c2cff2784e9e70250750e38cac79d7458c1b7543a4bfd207e2b95b06b6ed7"
+    }
+   ]
+  },
+  {
+   "incident_key": "SDWIN-201021204544",
+   "tenant": "theshire",
+   "kind": "atomic",
+   "category": "privilege_escalation",
+   "split": "train",
+   "techniques": [
+    "T1543.003"
+   ],
+   "files": [
+    {
+     "path": "curated/atomic/SDWIN-201021204544.jsonl.gz",
+     "sha256": "3a3ef4bf46c4306c3a3a7764eb63727f0ff02738413b9760176c8e246fb9eae9"
+    }
+   ]
+  },
+  {
+   "incident_key": "APT29-DAY1",
+   "tenant": "dmevals",
+   "kind": "compound",
+   "category": "multi_stage",
+   "split": "train",
+   "techniques": [
+    "T1021.002",
+    "T1036.002",
+    "T1059.001",
+    "T1059.003",
+    "T1070.004",
+    "T1071.001",
+    "T1078",
+    "T1204.002",
+    "T1547.001",
+    "T1548.002",
+    "T1560.001",
+    "T1569.002"
+   ],
+   "files": [
+    {
+     "path": "curated/apt29-day1/windows.jsonl.gz",
+     "sha256": "1cbb8cd790d6e96ab598036b0c999554e1f03dd925d3b64344b869fd9aa03636"
+    },
+    {
+     "path": "curated/apt29-day1/zeek.jsonl.gz",
+     "sha256": "2eca93cf14be27a5645bb14bcefd86731ba57c32cf3ccee31441a5f8f203560a"
+    }
+   ]
+  },
+  {
+   "incident_key": "APT29-DAY2",
+   "tenant": "dmevals",
+   "kind": "compound",
+   "category": "multi_stage",
+   "split": "test",
+   "techniques": [
+    "T1021",
+    "T1021.001",
+    "T1098",
+    "T1136.002"
+   ],
+   "files": [
+    {
+     "path": "curated/apt29-day2/windows.jsonl.gz",
+     "sha256": "259dafafb630bd7a17535d292457fc52fed59af1f98ec5fe0fe70eb970caff7c"
+    },
+    {
+     "path": "curated/apt29-day2/zeek.jsonl.gz",
+     "sha256": "05251633afc595b892a52c22e6130ec2eff603543ad7c903974afc09257ca4f4"
+    }
+   ]
+  }
+ ]
+}

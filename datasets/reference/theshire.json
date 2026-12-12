@@ -1,0 +1,46 @@
+{
+  "tenant": "theshire",
+  "version": "1.0.0",
+  "note": "OTRF 'Mordor shire' lab used by most atomic datasets. Several labs reused names and IPs (THESHIRE vs MORDOR domains, pgustavo with two SIDs, 172.18.39.6 on two WORKSTATION6 hosts). Those collisions are kept on purpose for SOC-13.",
+  "domain": {"name": "theshire.local", "netbios": "THESHIRE", "sid": "S-1-5-21-3786818125-2382361537-3207726629"},
+  "identities": [
+    {"sid": "S-1-5-21-3786818125-2382361537-3207726629-1104", "domain": "THESHIRE", "sam": "pgustavo", "kind": "user", "aliases": ["pgustavo@THESHIRE.LOCAL"], "provenance": "observed"},
+    {"sid": "S-1-5-21-2253742117-2054739524-205962475-1104", "domain": "MORDOR", "sam": "pgustavo", "kind": "user", "aliases": ["pgustavo@MORDOR.LOCAL"], "provenance": "observed", "evidence": "same username, different domain and SID: must resolve to a different identity"},
+    {"sid": "S-1-5-21-4228717743-1032521047-1810997296-1106", "domain": "THESHIRE", "sam": "sbeavers", "kind": "user", "aliases": [], "provenance": "observed"},
+    {"sid": "S-1-5-21-4228717743-1032521047-1810997296-500", "domain": "THESHIRE", "sam": "wardog", "kind": "user", "aliases": [], "provenance": "observed"}
+  ],
+  "groups": [
+    {"name": "Domain Admins", "sid": "S-1-5-21-3786818125-2382361537-3207726629-512", "privileged": true, "admin_to": "all_domain_assets",
+     "members": [{"member": "THESHIRE\\wardog", "valid_from": "2019-01-01T00:00:00Z", "valid_to": null, "provenance": "inferred", "evidence": "RID 500"}]},
+    {"name": "Domain Users", "sid": "S-1-5-21-3786818125-2382361537-3207726629-513", "privileged": false,
+     "members": [
+       {"member": "THESHIRE\\pgustavo", "valid_from": "2019-01-01T00:00:00Z", "valid_to": null, "provenance": "inferred"},
+       {"member": "THESHIRE\\sbeavers", "valid_from": "2019-01-01T00:00:00Z", "valid_to": null, "provenance": "inferred"}
+     ]}
+  ],
+  "local_admins": [
+    {"principal": "THESHIRE\\pgustavo", "asset": "WORKSTATION5", "provenance": "synthetic"},
+    {"principal": "THESHIRE\\sbeavers", "asset": "WORKSTATION6", "provenance": "synthetic"}
+  ],
+  "assets": [
+    {"asset_key": "theshire:MORDORDC", "hostname": "MORDORDC", "fqdn": "MORDORDC.theshire.local", "role": "domain_controller", "os": "Windows Server 2016", "zone": "servers", "criticality": "critical", "owner": "IT", "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "theshire:WORKSTATION5", "hostname": "WORKSTATION5", "fqdn": "WORKSTATION5.theshire.local", "role": "workstation", "os": "Windows 10", "zone": "workstations", "criticality": "medium", "owner": "THESHIRE\\pgustavo", "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "theshire:WORKSTATION6", "hostname": "WORKSTATION6", "fqdn": "WORKSTATION6.theshire.local", "role": "workstation", "os": "Windows 10", "zone": "workstations", "criticality": "medium", "owner": "THESHIRE\\sbeavers", "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "theshire:WORKSTATION7", "hostname": "WORKSTATION7", "fqdn": "WORKSTATION7.theshire.local", "role": "workstation", "os": "Windows 10", "zone": "workstations", "criticality": "low", "owner": null, "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "mordor:WORKSTATION6", "hostname": "WORKSTATION6", "fqdn": "WORKSTATION6.mordor.local", "role": "workstation", "os": "Windows 10", "zone": "workstations", "criticality": "medium", "owner": null, "provenance": "observed", "evidence": "different domain, same hostname and IP as theshire:WORKSTATION6"}
+  ],
+  "ip_assignments": [
+    {"ip": "172.18.38.5", "asset": "theshire:MORDORDC", "valid_from": "2019-01-01T00:00:00Z", "valid_to": null, "provenance": "observed"},
+    {"ip": "172.18.39.5", "asset": "theshire:WORKSTATION5", "valid_from": "2019-01-01T00:00:00Z", "valid_to": null, "provenance": "observed"},
+    {"ip": "172.18.39.6", "asset": "mordor:WORKSTATION6", "valid_from": "2019-01-01T00:00:00Z", "valid_to": "2020-06-30T23:59:59Z", "provenance": "observed", "evidence": "older datasets (MORDOR domain)"},
+    {"ip": "172.18.39.6", "asset": "theshire:WORKSTATION6", "valid_from": "2020-07-01T00:00:00Z", "valid_to": null, "provenance": "inferred", "evidence": "IP reused by the THESHIRE lab; boundary date chosen between dataset dates"},
+    {"ip": "172.18.39.7", "asset": "theshire:WORKSTATION7", "valid_from": "2019-01-01T00:00:00Z", "valid_to": null, "provenance": "observed"}
+  ],
+  "network_reachability": [
+    {"from_zone": "workstations", "to_zone": "servers", "ports": [53, 88, 135, 389, 445, 5985], "provenance": "synthetic"},
+    {"from_zone": "workstations", "to_zone": "workstations", "ports": [135, 445, 3389, 5985], "provenance": "synthetic"}
+  ],
+  "vulnerabilities": [
+    {"asset": "theshire:MORDORDC", "cve": "CVE-2020-1472", "title": "Netlogon elevation of privilege (Zerologon)", "cvss": 10.0, "remote": true, "observed_at": "2020-09-01T00:00:00Z", "provenance": "synthetic", "evidence": "dataset SDWIN-200916232559 exploits it"}
+  ]
+}

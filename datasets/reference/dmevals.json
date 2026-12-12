@@ -1,0 +1,72 @@
+{
+  "tenant": "dmevals",
+  "version": "1.0.0",
+  "provenance_legend": {
+    "observed": "seen directly in the curated logs (field and event named in evidence)",
+    "inferred": "concluded from observed events; the rule is named in evidence",
+    "synthetic": "made up to fill a gap the public dataset does not cover (SOC-08); never used as ground truth"
+  },
+  "domain": {"name": "dmevals.local", "netbios": "DMEVALS", "sid": "S-1-5-21-1719095684-3458891352-3955206944"},
+  "identities": [
+    {"sid": "S-1-5-21-1830255721-3727074217-2423397540-1107", "domain": "DMEVALS", "sam": "pbeesly", "kind": "user", "display_name": "Pam Beesly", "aliases": ["pbeesly@DMEVALS.LOCAL", "DMEVALS\\pbeesly"], "provenance": "observed", "evidence": "Security 4624/4648 TargetUserSid; note the SID's domain part differs from the domain SID (kept as-is, used by SOC-13 identity tests)"},
+    {"sid": "S-1-5-21-1719095684-3458891352-3955206944-1108", "domain": "DMEVALS", "sam": "dschrute", "kind": "user", "display_name": "Dwight Schrute", "aliases": ["dschrute@DMEVALS.LOCAL"], "provenance": "observed", "evidence": "Security 4624 on UTICA and NEWYORK"},
+    {"sid": "S-1-5-21-1719095684-3458891352-3955206944-1109", "domain": "DMEVALS", "sam": "mscott", "kind": "user", "display_name": "Michael Scott", "aliases": ["mscott@DMEVALS.LOCAL"], "provenance": "observed", "evidence": "Security 4624/4672 on NEWYORK"},
+    {"sid": "S-1-5-21-1719095684-3458891352-3955206944-500", "domain": "DMEVALS", "sam": "kmalone", "kind": "user", "display_name": "Kevin Malone (built-in Administrator, RID 500)", "aliases": ["kmalone@DMEVALS.LOCAL"], "provenance": "observed", "evidence": "RID 500 in TargetUserSid"},
+    {"sid": null, "domain": "DMEVALS", "sam": "toby", "kind": "user", "display_name": "toby (created during APT29 day 2)", "aliases": [], "provenance": "observed", "evidence": "Security 4720 on SCRANTON by kmalone", "created_at": "2020-05-02"},
+    {"sid": "S-1-5-21-1719095684-3458891352-3955206944-1112", "domain": "DMEVALS", "sam": "SCRANTON$", "kind": "computer", "aliases": [], "provenance": "observed"},
+    {"sid": "S-1-5-21-1719095684-3458891352-3955206944-1113", "domain": "DMEVALS", "sam": "NASHUA$", "kind": "computer", "aliases": [], "provenance": "observed"},
+    {"sid": "S-1-5-21-1719095684-3458891352-3955206944-1114", "domain": "DMEVALS", "sam": "UTICA$", "kind": "computer", "aliases": [], "provenance": "observed"},
+    {"sid": "S-1-5-21-1719095684-3458891352-3955206944-1111", "domain": "DMEVALS", "sam": "WEC$", "kind": "computer", "aliases": [], "provenance": "observed"}
+  ],
+  "groups": [
+    {"name": "Domain Admins", "sid": "S-1-5-21-1719095684-3458891352-3955206944-512", "privileged": true, "admin_to": "all_domain_assets",
+     "members": [
+       {"member": "DMEVALS\\kmalone", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "inferred", "evidence": "RID 500 + special privileges (4672) on NEWYORK"},
+       {"member": "DMEVALS\\mscott", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "inferred", "evidence": "special privileges (4672) on domain controller NEWYORK"}
+     ]},
+    {"name": "Workstation Admins", "sid": null, "privileged": true, "admin_to": ["NASHUA", "SCRANTON", "UTICA"],
+     "members": [
+       {"member": "DMEVALS\\Help Desk", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "synthetic"}
+     ]},
+    {"name": "Help Desk", "sid": null, "privileged": false,
+     "members": [
+       {"member": "DMEVALS\\dschrute", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "synthetic", "evidence": "nested group used to exercise nested-membership path logic (BE-22)"}
+     ]},
+    {"name": "Domain Users", "sid": "S-1-5-21-1719095684-3458891352-3955206944-513", "privileged": false,
+     "members": [
+       {"member": "DMEVALS\\pbeesly", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "inferred"},
+       {"member": "DMEVALS\\dschrute", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "inferred"},
+       {"member": "DMEVALS\\mscott", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "inferred"},
+       {"member": "DMEVALS\\toby", "valid_from": "2020-05-02T00:00:00Z", "valid_to": null, "provenance": "observed", "evidence": "4728 after 4720"}
+     ]}
+  ],
+  "local_admins": [
+    {"principal": "DMEVALS\\pbeesly", "asset": "NASHUA", "provenance": "inferred", "evidence": "4672 special privileges for pbeesly on NASHUA and ADMIN$ access (5140)"},
+    {"principal": "DMEVALS\\pbeesly", "asset": "SCRANTON", "provenance": "synthetic", "evidence": "primary user of the workstation"},
+    {"principal": "DMEVALS\\dschrute", "asset": "UTICA", "provenance": "inferred", "evidence": "4672 for dschrute on UTICA"}
+  ],
+  "assets": [
+    {"asset_key": "dmevals:NEWYORK", "hostname": "NEWYORK", "fqdn": "NEWYORK.dmevals.local", "role": "domain_controller", "os": "Windows Server 2019", "zone": "servers", "criticality": "critical", "owner": "IT", "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "dmevals:WEC", "hostname": "WEC", "fqdn": "wec.dmevals.local", "role": "log_collector", "os": "Windows Server 2019", "zone": "servers", "criticality": "high", "owner": "SOC", "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "dmevals:SCRANTON", "hostname": "SCRANTON", "fqdn": "SCRANTON.dmevals.local", "role": "workstation", "os": "Windows 10", "zone": "workstations", "criticality": "medium", "owner": "DMEVALS\\pbeesly", "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "dmevals:NASHUA", "hostname": "NASHUA", "fqdn": "NASHUA.dmevals.local", "role": "workstation", "os": "Windows 10", "zone": "workstations", "criticality": "medium", "owner": null, "provenance": "observed", "criticality_provenance": "synthetic"},
+    {"asset_key": "dmevals:UTICA", "hostname": "UTICA", "fqdn": "UTICA.dmevals.local", "role": "workstation", "os": "Windows 10", "zone": "workstations", "criticality": "medium", "owner": "DMEVALS\\dschrute", "provenance": "observed", "criticality_provenance": "synthetic"}
+  ],
+  "ip_assignments": [
+    {"ip": "10.0.0.4", "asset": "dmevals:NEWYORK", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "observed", "evidence": "Sysmon 3 SourceIp on NEWYORK"},
+    {"ip": "10.0.1.4", "asset": "dmevals:SCRANTON", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "observed"},
+    {"ip": "10.0.1.5", "asset": "dmevals:UTICA", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "observed"},
+    {"ip": "10.0.1.6", "asset": "dmevals:NASHUA", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "observed"},
+    {"ip": "10.0.1.10", "asset": "dmevals:WEC", "valid_from": "2020-04-01T00:00:00Z", "valid_to": null, "provenance": "observed"}
+  ],
+  "network_reachability": [
+    {"from_zone": "workstations", "to_zone": "servers", "ports": [53, 88, 135, 389, 445, 5985], "provenance": "synthetic"},
+    {"from_zone": "workstations", "to_zone": "workstations", "ports": [135, 445, 3389, 5985], "provenance": "synthetic", "evidence": "PsExec SCRANTON->NASHUA succeeded, so SMB between workstations was open"},
+    {"from_zone": "servers", "to_zone": "workstations", "ports": "any", "provenance": "synthetic"}
+  ],
+  "vulnerabilities": [
+    {"asset": "dmevals:NEWYORK", "cve": "CVE-2020-1472", "title": "Netlogon elevation of privilege (Zerologon)", "cvss": 10.0, "remote": true, "observed_at": "2020-05-01T00:00:00Z", "provenance": "synthetic"},
+    {"asset": "dmevals:NASHUA", "cve": "CVE-2020-0796", "title": "SMBv3 compression remote code execution (SMBGhost)", "cvss": 10.0, "remote": true, "observed_at": "2020-05-01T00:00:00Z", "provenance": "synthetic"},
+    {"asset": "dmevals:SCRANTON", "cve": "CVE-2020-0601", "title": "CryptoAPI spoofing", "cvss": 8.1, "remote": false, "observed_at": "2020-05-01T00:00:00Z", "provenance": "synthetic"}
+  ]
+}

@@ -1,6 +1,6 @@
 export * from './normalize/index.js';
 export * from './attack/map.js';
-export { OFFICE, SCRIPT_HOSTS, type TechniqueMapping } from './attack/mappings.js';
+export { mappingCsv, OFFICE, SCRIPT_HOSTS, type TechniqueMapping } from './attack/mappings.js';
 export * from './dedup.js';
 export * from './enrich/resolve.js';
 export * from './enrich/reference.js';

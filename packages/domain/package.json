@@ -18,7 +18,8 @@
     "test": "vitest run",
     "eval:mapping": "tsx scripts/eval-mapping.ts",
     "eval:grouping": "tsx scripts/eval-grouping.ts",
-    "scenarios:update": "tsx scripts/scenario-fixtures.ts"
+    "scenarios:update": "tsx scripts/scenario-fixtures.ts",
+    "mitre:csv": "tsx scripts/mitre-csv.ts"
   },
   "dependencies": {
     "@tracea/contracts": "workspace:*"

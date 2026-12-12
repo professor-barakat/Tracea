@@ -960,3 +960,35 @@ export const MAPPINGS: TechniqueMapping[] = [
     match: (e) => e.action === 'password_reset',
   },
 ];
+
+/**
+ * The mapping table as CSV (SOC-10), one row per mapping, for analysts and the report appendix. The committed copy is
+ * docs/soc/mitre-mapping.csv; a test fails when it differs from this table, so a change to a mapping is always
+ * released with a new MAPPING_VERSION and a regenerated file (pnpm --filter @tracea/domain mitre:csv).
+ */
+export function mappingCsv(table: TechniqueMapping[] = MAPPINGS, version = MAPPING_VERSION): string {
+  const q = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const rows = table.map((m) => [
+    version,
+    m.id,
+    m.technique,
+    m.technique.split('.')[0]!,
+    m.name,
+    m.tactics.join(';'),
+    m.confidence.toFixed(2),
+    m.confidence >= 0.8 ? 'high' : m.confidence >= 0.6 ? 'medium' : 'low',
+    m.severity,
+  ]);
+  const head = [
+    'mapping_version',
+    'mapping_id',
+    'technique_id',
+    'parent_technique_id',
+    'technique_name',
+    'tactics',
+    'confidence',
+    'confidence_band',
+    'event_severity',
+  ];
+  return [head, ...rows].map((r) => r.map(q).join(',')).join('\n') + '\n';
+}

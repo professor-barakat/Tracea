@@ -1,0 +1,86 @@
+mapping_version,mapping_id,technique_id,parent_technique_id,technique_name,tactics,confidence,confidence_band,event_severity
+2026.12.2,proc.rtlo_in_name,T1036.002,T1036,Right-to-Left Override,defense-evasion,0.95,high,75
+2026.12.2,proc.user_exec_lure,T1204.002,T1204,Malicious File,execution,0.60,medium,50
+2026.12.2,proc.office_spawns_shell,T1204.002,T1204,Malicious File,execution,0.85,high,70
+2026.12.2,proc.powershell,T1059.001,T1059,PowerShell,execution,0.50,low,20
+2026.12.2,proc.powershell_encoded,T1059.001,T1059,PowerShell,execution,0.85,high,60
+2026.12.2,proc.cmd_from_unusual,T1059.003,T1059,Windows Command Shell,execution,0.50,low,30
+2026.12.2,ps.script_suspicious,T1059.001,T1059,PowerShell,execution,0.80,high,55
+2026.12.2,proc.vbs,T1059.005,T1059,Visual Basic,execution,0.60,medium,40
+2026.12.2,proc.python,T1059.006,T1059,Python,execution,0.40,low,30
+2026.12.2,wmi.process_create,T1047,T1047,Windows Management Instrumentation,execution,0.75,medium,55
+2026.12.2,proc.wmic,T1047,T1047,Windows Management Instrumentation,execution,0.60,medium,40
+2026.12.2,wmi.permanent_subscription,T1546.003,T1546,WMI Event Subscription,persistence;privilege-escalation,0.90,high,75
+2026.12.2,task.create_cli,T1053.005,T1053,Scheduled Task,execution;persistence;privilege-escalation,0.70,medium,50
+2026.12.2,lolbin.mshta,T1218.005,T1218,Mshta,defense-evasion,0.80,high,60
+2026.12.2,lolbin.regsvr32_remote,T1218.010,T1218,Regsvr32,defense-evasion,0.80,high,60
+2026.12.2,lolbin.rundll32_comsvcs,T1003.001,T1003,LSASS Memory,credential-access,0.95,high,90
+2026.12.2,lolbin.installutil,T1218.004,T1218,InstallUtil,defense-evasion,0.70,medium,55
+2026.12.2,lolbin.msbuild,T1127.001,T1127,MSBuild,defense-evasion,0.60,medium,50
+2026.12.2,lolbin.hh,T1218.001,T1218,Compiled HTML File,defense-evasion,0.70,medium,50
+2026.12.2,lolbin.control,T1218.002,T1218,Control Panel,defense-evasion,0.40,low,30
+2026.12.2,lolbin.cmstp,T1218.003,T1218,CMSTP,defense-evasion,0.80,high,60
+2026.12.2,lolbin.bitsadmin,T1197,T1197,BITS Jobs,defense-evasion;persistence,0.75,medium,55
+2026.12.2,lolbin.wmic_xsl,T1220,T1220,XSL Script Processing,defense-evasion,0.85,high,65
+2026.12.2,uac.registry_hijack,T1548.002,T1548,Bypass User Account Control,privilege-escalation;defense-evasion,0.90,high,75
+2026.12.2,uac.autoelevate_child,T1548.002,T1548,Bypass User Account Control,privilege-escalation;defense-evasion,0.80,high,70
+2026.12.2,evasion.sdelete,T1070.004,T1070,File Deletion,defense-evasion,0.85,high,55
+2026.12.2,evasion.log_cleared,T1070.001,T1070,Clear Windows Event Logs,defense-evasion,0.95,high,85
+2026.12.2,evasion.audit_policy,T1562.002,T1562,Disable Windows Event Logging,defense-evasion,0.75,medium,70
+2026.12.2,evasion.eventlog_registry,T1562.002,T1562,Disable Windows Event Logging,defense-evasion,0.80,high,70
+2026.12.2,evasion.firewall,T1562.004,T1562,Disable or Modify System Firewall,defense-evasion,0.70,medium,55
+2026.12.2,evasion.remote_thread,T1055,T1055,Process Injection,defense-evasion;privilege-escalation,0.60,medium,60
+2026.12.2,evasion.mavinject,T1055.001,T1055,DLL Injection,defense-evasion;privilege-escalation,0.85,high,70
+2026.12.2,evasion.token_impersonation,T1134.001,T1134,Token Impersonation/Theft,privilege-escalation;defense-evasion,0.50,low,50
+2026.12.2,persist.run_key,T1547.001,T1547,Registry Run Keys / Startup Folder,persistence;privilege-escalation,0.85,high,60
+2026.12.2,persist.startup_folder,T1547.001,T1547,Registry Run Keys / Startup Folder,persistence;privilege-escalation,0.85,high,60
+2026.12.2,persist.logon_script,T1037.001,T1037,Logon Script (Windows),persistence;privilege-escalation,0.90,high,65
+2026.12.2,persist.service_install,T1543.003,T1543,Windows Service,persistence;privilege-escalation,0.60,medium,50
+2026.12.2,persist.service_modify,T1543.003,T1543,Windows Service,persistence;privilege-escalation,0.70,medium,55
+2026.12.2,persist.dll_hijack,T1574.001,T1574,DLL Search Order Hijacking,persistence;privilege-escalation;defense-evasion,0.50,low,55
+2026.12.2,persist.webshell,T1505.003,T1505,Web Shell,persistence,0.80,high,80
+2026.12.2,cred.lsass_access_script,T1003.001,T1003,LSASS Memory,credential-access,0.90,high,90
+2026.12.2,cred.lsass_access,T1003.001,T1003,LSASS Memory,credential-access,0.70,medium,80
+2026.12.2,cred.lsass_dump_file,T1003.001,T1003,LSASS Memory,credential-access,0.85,high,85
+2026.12.2,cred.mimikatz,T1003.001,T1003,LSASS Memory,credential-access,0.90,high,90
+2026.12.2,cred.sam_dump,T1003.002,T1003,Security Account Manager,credential-access,0.90,high,85
+2026.12.2,cred.ntds,T1003.003,T1003,NTDS,credential-access,0.90,high,95
+2026.12.2,cred.lsa_secrets,T1003.004,T1003,LSA Secrets,credential-access,0.85,high,85
+2026.12.2,cred.dcsync,T1003.006,T1003,DCSync,credential-access,0.85,high,95
+2026.12.2,cred.kerberoast,T1558.003,T1558,Kerberoasting,credential-access,0.60,medium,65
+2026.12.2,cred.asktgt,T1550.003,T1550,Pass the Ticket,defense-evasion;lateral-movement,0.70,medium,70
+2026.12.2,cred.pth,T1550.002,T1550,Pass the Hash,defense-evasion;lateral-movement,0.60,medium,70
+2026.12.2,cred.password_spray,T1110.003,T1110,Password Spraying,credential-access,0.30,low,30
+2026.12.2,cred.prompt,T1056.002,T1056,GUI Input Capture,collection;credential-access,0.70,medium,55
+2026.12.2,disc.net_group,T1069.002,T1069,Domain Groups,discovery,0.70,medium,30
+2026.12.2,disc.net_localgroup,T1069.001,T1069,Local Groups,discovery,0.60,medium,25
+2026.12.2,disc.net_user,T1087.002,T1087,Domain Account,discovery,0.60,medium,25
+2026.12.2,disc.local_user,T1087.001,T1087,Local Account,discovery,0.50,low,20
+2026.12.2,disc.sessions,T1049,T1049,System Network Connections Discovery,discovery,0.60,medium,25
+2026.12.2,disc.shares,T1135,T1135,Network Share Discovery,discovery,0.50,low,25
+2026.12.2,disc.registry_query,T1012,T1012,Query Registry,discovery,0.30,low,15
+2026.12.2,disc.software,T1518,T1518,Software Discovery,discovery,0.40,low,15
+2026.12.2,disc.whoami,T1033,T1033,System Owner/User Discovery,discovery,0.50,low,20
+2026.12.2,disc.acl_change,T1222.001,T1222,Windows File and Directory Permissions Modification,defense-evasion,0.60,medium,55
+2026.12.2,lat.admin_share,T1021.002,T1021,SMB/Windows Admin Shares,lateral-movement,0.75,medium,60
+2026.12.2,lat.psexec_service,T1569.002,T1569,Service Execution,execution,0.85,high,70
+2026.12.2,lat.psexec_client,T1021.002,T1021,SMB/Windows Admin Shares,lateral-movement,0.80,high,65
+2026.12.2,lat.dcom,T1021.003,T1021,Distributed Component Object Model,lateral-movement,0.60,medium,60
+2026.12.2,lat.dcom_office_automation,T1021.003,T1021,Distributed Component Object Model,lateral-movement,0.60,medium,55
+2026.12.2,lat.remote_service_shell,T1021.002,T1021,SMB/Windows Admin Shares,lateral-movement,0.75,medium,70
+2026.12.2,lolbin.wuauclt,T1218,T1218,System Binary Proxy Execution,defense-evasion,0.85,high,60
+2026.12.2,lolbin.register_cimprovider,T1218,T1218,System Binary Proxy Execution,defense-evasion,0.85,high,60
+2026.12.2,lat.winrm,T1021.006,T1021,Windows Remote Management,lateral-movement,0.75,medium,60
+2026.12.2,lat.rdp_logon,T1021.001,T1021,Remote Desktop Protocol,lateral-movement,0.50,low,40
+2026.12.2,lat.explicit_creds,T1078,T1078,Valid Accounts,defense-evasion;persistence;privilege-escalation;initial-access,0.50,low,45
+2026.12.2,lat.remote_task,T1053.005,T1053,Scheduled Task,execution;persistence;privilege-escalation,0.75,medium,60
+2026.12.2,lat.exploit_netlogon,T1210,T1210,Exploitation of Remote Services,lateral-movement,0.70,medium,95
+2026.12.2,coll.archive,T1560.001,T1560,Archive via Utility,collection,0.70,medium,50
+2026.12.2,coll.audio,T1123,T1123,Audio Capture,collection,0.60,medium,50
+2026.12.2,c2.webdav,T1071.001,T1071,Web Protocols,command-and-control,0.50,low,45
+2026.12.2,c2.ingress_tool,T1105,T1105,Ingress Tool Transfer,command-and-control,0.60,medium,45
+2026.12.2,c2.http_listener,T1059.001,T1059,PowerShell,execution,0.60,medium,50
+2026.12.2,acct.created,T1136.002,T1136,Domain Account,persistence,0.70,medium,65
+2026.12.2,acct.net_user_add,T1136,T1136,Create Account,persistence,0.80,high,65
+2026.12.2,acct.priv_group_add,T1098,T1098,Account Manipulation,persistence;privilege-escalation,0.80,high,80
+2026.12.2,acct.password_reset,T1098,T1098,Account Manipulation,persistence;privilege-escalation,0.50,low,45

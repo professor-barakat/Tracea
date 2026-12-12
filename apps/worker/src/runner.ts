@@ -3,12 +3,15 @@ import { byTenant, claim, complete, fail, type Destination, type OutboxRow } fro
 import { correlateTenant } from './stages/correlate.js';
 import { projectBatch, type Projector } from './stages/graph.js';
 import { normalizeBatch } from './stages/normalize.js';
+import { aiClientFromEnv, analyzeIncident, type AiClient } from './stages/ai.js';
 import { respondToIncident } from './stages/response.js';
 import { scoreIncident } from './stages/risk.js';
 
 export interface RunnerOptions {
   projector?: Projector | null;
   batch?: Partial<Record<Destination, number>>;
+  /** AI service client; defaults to AI_SERVICE_URL. Null disables the stage. */
+  ai?: AiClient | null;
 }
 
 const BATCH: Record<Destination, number> = {
@@ -22,7 +25,8 @@ const BATCH: Record<Destination, number> = {
 
 /** One pass over a destination: claim, process per tenant, complete or fail. Returns rows handled. */
 export async function tick(d: WorkerDeps, dest: Destination, opts: RunnerOptions = {}): Promise<number> {
-  const rows = await claim(d.system, dest, opts.batch?.[dest] ?? BATCH[dest]);
+  // A model on a CPU can take minutes; give AI rows a longer lease so they are not picked up twice.
+  const rows = await claim(d.system, dest, opts.batch?.[dest] ?? BATCH[dest], dest === 'ai' ? 600 : 120);
   if (!rows.length) return 0;
   for (const [tenant, list] of byTenant(rows)) {
     try {
@@ -69,9 +73,18 @@ async function handle(d: WorkerDeps, dest: Destination, tenant: string, rows: Ou
         if (r.created) d.log.info({ tenant, incident: id, ...r }, 'response planned');
       }
       return;
-    case 'ai':
-      // The AI stage is added with apps/ai-service; until then these rows are acknowledged.
+    case 'ai': {
+      const client = opts.ai === undefined ? aiClientFromEnv(d.env) : opts.ai;
+      if (!client) return; // no AI service configured: nothing to do
+      const force = new Set(
+        rows.filter((r) => (r.payload as { force?: boolean } | null)?.force).map((r) => r.aggregate_id),
+      );
+      for (const id of new Set(rows.map((r) => r.aggregate_id))) {
+        const r = await analyzeIncident(d, tenant, id, client, { force: force.has(id) });
+        d.log.info({ tenant, incident: id, ...r }, r.skipped ? 'ai skipped' : 'ai analysed');
+      }
       return;
+    }
   }
 }
 

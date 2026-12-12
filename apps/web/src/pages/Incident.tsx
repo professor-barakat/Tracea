@@ -9,6 +9,7 @@ import { Card, ClassBadge, Empty, ErrorLine, RiskMeter, SeverityBadge, StatusBad
 import { TimelineTab } from './incident/Timeline';
 import { AnalysisTab } from './incident/Analysis';
 import { ResponseTab } from './incident/Response';
+import { AiTab } from './incident/Ai';
 
 // Mirrors packages/domain/src/incident/state-machine.ts; the API enforces it, this only hides impossible buttons.
 const NEXT: Record<IncidentStatus, IncidentStatus[]> = {
@@ -58,6 +59,7 @@ export function IncidentPage() {
         <NavLink to="timeline">Timeline</NavLink>
         <NavLink to="graph">Attack graph</NavLink>
         <NavLink to="analysis">Paths & blast radius</NavLink>
+        <NavLink to="ai">AI analysis</NavLink>
         <NavLink to="response">Response {pending > 0 && <span className="count">{pending}</span>}</NavLink>
       </nav>
       <Routes>
@@ -72,6 +74,7 @@ export function IncidentPage() {
           }
         />
         <Route path="analysis" element={<AnalysisTab id={inc.id} />} />
+        <Route path="ai" element={<AiTab id={inc.id} />} />
         <Route
           path="response"
           element={<ResponseTab inc={inc} actions={actions.data?.items ?? null} reload={actions.reload} />}

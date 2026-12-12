@@ -72,3 +72,25 @@ the outbox log (in memory), and Neo4j can be rebuilt by requeueing graph rows.
 - The browser keeps the access token in memory and the refresh token in the tab's session storage: closing the tab
   signs out.
 - Live UI check against real data: `TRACEA_UI_E2E_URL=http://localhost:3000 TRACEA_UI_E2E_PASSWORD=… pnpm --filter @tracea/web test`.
+
+## 11. AI analysis
+
+The AI service runs with the `app` (or `ai-service`) profile and uses the rule-based provider unless told otherwise.
+
+```bash
+# Local model (no GPU needed for a 3B model, but expect tens of seconds per incident)
+docker compose --profile app --profile ai up -d
+docker compose exec ollama ollama pull qwen2.5:3b-instruct
+AI_PROVIDER=ollama docker compose --profile app up -d ai-service
+
+# What the worker does with AI recommendations
+AI_ACTIONS=auto     # same approval policy as playbooks (default)
+AI_ACTIONS=propose  # every AI action waits for an analyst
+AI_ACTIONS=off      # analysis only
+```
+
+- The incident page has an **AI analysis** tab: summary, cited steps, recommendations with the status of the action
+  each one became, and anything the grounding check removed. Analysts can press **Run again**.
+- Audit entries: `ai.analysis`, `ai.analysis.requested`, and `response.action.*` with actor type `ai`.
+- If the service is down, AI rows fail and retry like any outbox row, then go to dead letters (§4); the rest of the
+  pipeline is not affected.

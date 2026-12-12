@@ -86,6 +86,11 @@ export async function respondToIncident(
           },
         });
       }
+      // Hand the incident to the AI stage after the playbooks have run, so the AI sees what is already done.
+      if (d.env.AI_SERVICE_URL)
+        await tx.outboxEvent.create({
+          data: { tenantId, destination: 'ai', aggregateType: 'incident', aggregateId: incidentId, payload: {} },
+        });
       return { created, executed, awaiting };
     },
     { timeout: 60_000 },

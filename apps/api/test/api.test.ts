@@ -182,6 +182,12 @@ run('TRACEA API', () => {
     const plain = await call('GET', `/v1/incidents/${incidentId}/analysis`, 'viewer');
     const whatIf = await call('GET', `/v1/incidents/${incidentId}/analysis?what_if=true`, 'viewer');
     expect((whatIf.body.paths as unknown[]).length).toBeGreaterThanOrEqual((plain.body.paths as unknown[]).length);
+    // AI: nothing stored yet, and asking for an analysis without an AI service says so.
+    const ai = await call('GET', `/v1/incidents/${incidentId}/ai`, 'viewer');
+    expect(ai.status).toBe(200);
+    expect(ai.body.analysis).toBeNull();
+    expect((await call('POST', `/v1/incidents/${incidentId}/ai/analyze`, 'viewer')).status).toBe(403);
+    expect((await call('POST', `/v1/incidents/${incidentId}/ai/analyze`, 'analyst')).status).toBe(409);
   });
 
   it('enforces the incident workflow, roles and optimistic locking', async () => {

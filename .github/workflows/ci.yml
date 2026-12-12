@@ -21,15 +21,9 @@ jobs:
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U tracea" --health-interval 5s --health-timeout 5s --health-retries 20
-      redis:
-        image: redis:7.4-alpine
-        ports: ['6379:6379']
-        options: >-
-          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
     env:
       DATABASE_URL: postgresql://tracea:tracea@localhost:5432/tracea?schema=public
       APP_DATABASE_URL: postgresql://tracea_app:tracea_app@localhost:5432/tracea?schema=public
-      REDIS_URL: redis://localhost:6379
       JWT_SECRET: ci-only-not-a-secret-ci-only-not-a-secret
     steps:
       - uses: actions/checkout@v4
@@ -60,3 +54,5 @@ jobs:
       - run: pip install jsonschema pytest
       - run: python -m pytest -q packages/contracts/python
       - run: python datasets/scripts/check_test_freeze.py
+      - name: AI service tests
+        run: pip install ./apps/ai-service pytest && python -m pytest -q apps/ai-service/tests

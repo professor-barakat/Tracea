@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ActionRow } from '../src/components/ActionRow';
 import { IncidentsPage } from '../src/pages/Incidents';
+import { AiTab } from '../src/pages/incident/Ai';
 import { SessionContext } from '../src/session';
 import type { ResponseAction, Role } from '../src/types';
 
@@ -118,5 +119,60 @@ describe('action row', () => {
     );
     expect(screen.getByText('Roll back')).toBeTruthy();
     expect(screen.queryByText('Approve and run')).toBeNull();
+  });
+});
+
+describe('AI analysis tab', () => {
+  it('shows the cited story, the recommendations with their action status, and what grounding removed', async () => {
+    const calls = mockFetch({
+      '/v1/incidents/i1/ai/analyze': { queued: true },
+      '/v1/incidents/i1/ai': {
+        configured: true,
+        analysis: {
+          provider: 'rules',
+          model: 'rules-v1',
+          prompt_version: 'analyze-v1',
+          created_at: new Date().toISOString(),
+          latency_ms: 4,
+          grounded: false,
+          grounding: {
+            grounded: false,
+            checked: 3,
+            dropped: [{ item: 'narrative[1]', why: 'cites nothing' }],
+            notes: [],
+          },
+          summary: { text: 'pbeesly opened cod.\u202escr', citations: ['e1'] },
+          narrative: [{ text: 'LSASS memory was read', citations: ['e2aaaaaaaa'] }],
+          recommendations: [
+            {
+              action_type: 'reset_password',
+              target_id: 'u1',
+              target_label: 'DMEVALS\\pbeesly',
+              reason: 'credentials were dumped',
+              citations: ['e2'],
+              urgency: 'now',
+            },
+          ],
+        },
+        actions: [{ id: 'a9', action_type: 'reset_password', target_id: 'u1', status: 'succeeded' }],
+      },
+    });
+    render(withSession('analyst', <AiTab id="i1" />));
+    await screen.findByText('LSASS memory was read');
+    expect(screen.getByText('[e2aaaaaa]')).toBeTruthy();
+    expect(screen.getByText('RLO')).toBeTruthy(); // the hidden override is shown, not obeyed
+    expect(screen.getByText('succeeded')).toBeTruthy();
+    expect(screen.getByText(/cites nothing/)).toBeTruthy();
+    fireEvent.click(screen.getByText('Run again'));
+    await waitFor(() =>
+      expect(calls.some((c) => c.url.endsWith('/ai/analyze') && c.init?.method === 'POST')).toBe(true),
+    );
+  });
+
+  it('hides the run button from viewers', async () => {
+    mockFetch({ '/v1/incidents/i1/ai': { configured: true, analysis: null } });
+    render(withSession('viewer', <AiTab id="i1" />));
+    await screen.findByText('No analysis yet.');
+    expect(screen.queryByText('Analyse now')).toBeNull();
   });
 });

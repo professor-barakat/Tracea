@@ -15,7 +15,9 @@ x-app-env: &app-env
   NEO4J_USER: neo4j
   NEO4J_PASSWORD: ${NEO4J_PASSWORD}
   JWT_SECRET: ${JWT_SECRET}
-  AI_SERVICE_URL: http://ai-service:8000
+  AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai-service:8000}
+  AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}
+  AI_ACTIONS: ${AI_ACTIONS:-auto}
   LOG_LEVEL: ${LOG_LEVEL:-info}
   RESPONSE_MODE_LOW: ${RESPONSE_MODE_LOW:-auto}
   RESPONSE_MODE_MEDIUM: ${RESPONSE_MODE_MEDIUM:-auto}
@@ -120,17 +122,17 @@ services:
       retries: 10
 
   ai-service:
-    profiles: [ai-service]
+    profiles: [ai-service, app]
     build: { context: apps/ai-service }
     environment:
+      # rules (default, no GPU) | ollama | openai_compatible | anthropic — see ADR-0005
       AI_PROVIDER: ${AI_PROVIDER:-rules}
-      OLLAMA_URL: http://ollama:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b-instruct}
-      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_REDACT: ${AI_REDACT:-}
+      AI_TIMEOUT_S: ${AI_TIMEOUT_S:-60}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}
     healthcheck:
       test: ['CMD', 'python', '-c', "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s

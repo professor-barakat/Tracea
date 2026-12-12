@@ -14,6 +14,7 @@ export * from './incident/grouping.js';
 export * from './util/ids.js';
 export * from './util/time.js';
 export { fixMojibake, clean } from './util/text.js';
+export { summarizeEvent } from './util/summary.js';
 export * from './graph/ids.js';
 export * from './graph/graph.js';
 export * from './graph/derive.js';

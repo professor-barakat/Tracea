@@ -651,3 +651,23 @@ ul.plain li {
   width: 100%;
   margin-top: 8px;
 }
+.warn {
+  color: var(--high, #f59e0b);
+}
+.urgency {
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border, #333);
+}
+.urgency.now {
+  color: var(--critical);
+  border-color: var(--critical);
+}
+.urgency.soon {
+  color: var(--high, #f59e0b);
+}
+.narrative li {
+  margin-bottom: 6px;
+}

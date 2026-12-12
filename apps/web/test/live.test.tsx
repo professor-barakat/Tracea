@@ -64,6 +64,14 @@ describe.skipIf(!BASE || !PASSWORD)('pages against a live API', () => {
     expect(document.querySelector('tr.doc pre')!.textContent).not.toContain('‮');
     cleanup();
   });
+  it('shows the AI analysis with cited steps and its recommendations', async () => {
+    render(at(`/incidents/${id}/ai`, <IncidentPage />, '/incidents/:id/*'));
+    await screen.findByText('Summary', {}, { timeout: 10000 });
+    expect(document.querySelectorAll('ol.narrative li').length).toBeGreaterThan(0);
+    expect(screen.getByText(/Recommended actions/)).toBeTruthy();
+    expect(document.body.textContent).not.toContain('\u202e');
+    cleanup();
+  });
   it('shows paths and blast radius, with and without what-if', async () => {
     render(at(`/incidents/${id}/analysis`, <IncidentPage />, '/incidents/:id/*'));
     await screen.findByText('Blast radius', {}, { timeout: 10000 });

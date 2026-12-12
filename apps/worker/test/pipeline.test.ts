@@ -10,6 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { silentLogger, type WorkerDeps } from '../src/deps.js';
 import { GraphCache } from '@tracea/db';
 import { drain } from '../src/runner.js';
+import { analyzeIncident, type AiClient, type AnalyzeRequest } from '../src/stages/ai.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const run = process.env.DATABASE_URL && process.env.APP_DATABASE_URL ? describe : describe.skip;
@@ -116,6 +117,90 @@ run('worker pipeline on APT29 day 1', () => {
         .filter((a) => a.targetLabel.toUpperCase().includes('NEWYORK'))
         .every((a) => a.status === 'awaiting_approval'),
     ).toBe(true);
+  });
+
+  it('turns grounded AI recommendations into actions through the same policy', async () => {
+    const main = await withTenant(app, tenantId, (tx) =>
+      tx.incident.findFirstOrThrow({
+        where: { tenantId, mergedInto: null, severity: 'critical' },
+        orderBy: { number: 'asc' },
+      }),
+    );
+    let seen: AnalyzeRequest | null = null;
+    // A stand-in for the AI service that answers like a model would, including one recommendation it made up.
+    const fake: AiClient = {
+      async analyze(req) {
+        seen = req;
+        const proc = req.catalog.find((c) => c.action_type === 'kill_process')!.candidates[0]!;
+        const acct = req.catalog.find((c) => c.action_type === 'revoke_sessions')!.candidates[0]!;
+        const host = req.catalog.find((c) => c.action_type === 'isolate_host')!.candidates[0]!;
+        const ev = req.events[0]!.ref;
+        return {
+          provider: 'test',
+          model: 'fake',
+          prompt_version: 'analyze-v1',
+          latency_ms: 1,
+          inputs_hash: 'x',
+          summary: { text: 'summary', citations: [ev] },
+          narrative: [{ text: 'step', citations: [ev] }],
+          recommendations: [
+            {
+              action_type: 'kill_process',
+              target_id: proc.id,
+              target_label: proc.label,
+              reason: 'stop it',
+              citations: proc.evidence,
+              urgency: 'now',
+            },
+            {
+              action_type: 'revoke_sessions',
+              target_id: acct.id,
+              target_label: acct.label,
+              reason: 'tokens',
+              citations: acct.evidence,
+              urgency: 'now',
+            },
+            {
+              action_type: 'isolate_host',
+              target_id: host.id,
+              target_label: host.label,
+              reason: 'again',
+              citations: [ev],
+              urgency: 'now',
+            },
+            {
+              action_type: 'isolate_host',
+              target_id: 'asset:made-up',
+              target_label: 'X',
+              reason: 'made up',
+              citations: [ev],
+              urgency: 'now',
+            },
+          ],
+          grounding: { grounded: true, checked: 6, dropped: [], notes: [] },
+        };
+      },
+    };
+    const before = await withTenant(app, tenantId, (tx) => tx.responseAction.count({ where: { incidentId: main.id } }));
+    const r = await analyzeIncident({ ...d, env: { AI_ACTIONS: 'auto' } }, tenantId, main.id, fake);
+    expect(seen!.events.length).toBeGreaterThan(0);
+    expect(seen!.events.length).toBeLessThanOrEqual(150);
+    // The incident's own playbook already covers host isolation, so only the new ones are created; the made-up
+    // target is ignored.
+    const ai = await withTenant(app, tenantId, (tx) =>
+      tx.responseAction.findMany({ where: { incidentId: main.id, proposedBy: 'ai' } }),
+    );
+    const after = await withTenant(app, tenantId, (tx) => tx.responseAction.count({ where: { incidentId: main.id } }));
+    expect(after - before).toBe(r.created);
+    expect(ai.every((a) => a.targetId !== 'asset:made-up')).toBe(true);
+    expect(ai.length).toBe(r.created);
+    const outputs = await withTenant(app, tenantId, (tx) => tx.aiOutput.findMany({ where: { incidentId: main.id } }));
+    expect(outputs.map((o) => o.kind).sort()).toEqual(['narrative', 'recommendations', 'summary']);
+    // Same inputs → no second call.
+    const again = await analyzeIncident({ ...d, env: {} }, tenantId, main.id, fake);
+    expect(again.skipped).toMatch(/unchanged/);
+    const broken = await withTenant(app, tenantId, (tx) => verifyAuditChain(tx, tenantId));
+    expect(broken).toBeNull();
   });
 
   it('keeps a valid audit chain', async () => {

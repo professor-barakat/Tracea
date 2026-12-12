@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { NormalizedEvent } from '@tracea/contracts';
 import { audit, enqueueOutbox, incidentDraft, withTenant, type Prisma } from '@tracea/db';
-import { assertTransition, TransitionError, type IncidentStatus } from '@tracea/domain';
+import { assertTransition, summarizeEvent, TransitionError, type IncidentStatus } from '@tracea/domain';
 import type { Deps } from '../context.js';
 import { badRequest, conflict, HttpError, notFound } from '../errors.js';
 import { requireUser, user } from '../plugins.js';
@@ -16,17 +16,7 @@ const idParam = {
   properties: { id: { type: 'string', pattern: UUID.source } },
 } as const;
 
-/** One-line, display-safe summary of a normalized event for the timeline. */
-function summarize(e: NormalizedEvent): string {
-  const who = e.actor.identity
-    ? `${e.actor.identity.domain ? e.actor.identity.domain + '\\' : ''}${e.actor.identity.name ?? ''}`
-    : '';
-  const proc = e.process?.command_line ?? e.process?.image ?? '';
-  const net = e.dst?.ip ? `${e.src?.ip ?? '?'} → ${e.dst.ip}${e.dst.port ? ':' + e.dst.port : ''}` : '';
-  const target = e.target_identity?.name ? ` target ${e.target_identity.name}` : '';
-  const file = e.file?.path ?? e.registry?.key ?? e.dns?.query ?? e.service?.name ?? '';
-  return [e.action, who && `by ${who}`, proc, net, file, target].filter(Boolean).join(' · ').slice(0, 400);
-}
+const summarize = summarizeEvent;
 
 export function incidentRoutes(f: FastifyInstance, d: Deps) {
   f.get(
@@ -498,6 +488,69 @@ export function incidentRoutes(f: FastifyInstance, d: Deps) {
       const draft = await withTenant(d.app, p.tenantId, (tx) => incidentDraft(tx, p.tenantId, id));
       if (!draft) throw notFound('incident');
       return d.graph.analysis(p.tenantId, draft, what_if);
+    },
+  );
+
+  // ---------- AI analysis (AI-05) ----------
+  f.get('/v1/incidents/:id/ai', { preHandler: requireUser('viewer'), schema: { params: idParam } }, async (req) => {
+    const p = user(req);
+    const { id } = req.params as { id: string };
+    return withTenant(d.app, p.tenantId, async (tx) => {
+      if (!(await tx.incident.findUnique({ where: { id }, select: { id: true } }))) throw notFound('incident');
+      const rows = await tx.aiOutput.findMany({ where: { incidentId: id }, orderBy: { createdAt: 'desc' }, take: 30 });
+      const latest = rows.find((r) => r.kind === 'recommendations');
+      const configured = Boolean(d.config.env.AI_SERVICE_URL);
+      if (!latest) return { configured, analysis: null };
+      // All three kinds are written in one transaction, so the newest of each belongs to the same run.
+      const pick = (k: string) => rows.find((r) => r.kind === k)?.output ?? null;
+      const actions = await tx.responseAction.findMany({
+        where: { incidentId: id, proposedBy: 'ai' },
+        select: { id: true, actionType: true, targetId: true, status: true },
+      });
+      return {
+        configured,
+        analysis: {
+          provider: latest.provider,
+          model: latest.model,
+          prompt_version: latest.promptVersion,
+          created_at: latest.createdAt,
+          latency_ms: latest.latencyMs,
+          grounded: latest.grounded,
+          grounding: latest.groundingReport,
+          summary: pick('summary'),
+          narrative: pick('narrative') ?? [],
+          recommendations: latest.output,
+        },
+        actions: actions.map((a) => ({ id: a.id, action_type: a.actionType, target_id: a.targetId, status: a.status })),
+      };
+    });
+  });
+
+  f.post(
+    '/v1/incidents/:id/ai/analyze',
+    { preHandler: requireUser('analyst'), schema: { params: idParam } },
+    async (req, reply) => {
+      const p = user(req);
+      const { id } = req.params as { id: string };
+      if (!d.config.env.AI_SERVICE_URL) throw conflict('the AI service is not configured (AI_SERVICE_URL)');
+      return withTenant(d.app, p.tenantId, async (tx) => {
+        if (!(await tx.incident.findUnique({ where: { id }, select: { id: true } }))) throw notFound('incident');
+        await enqueueOutbox(tx, p.tenantId, 'ai', 'incident', id, {
+          incident_id: id,
+          force: true,
+          requested_by: p.userId,
+        });
+        await audit(tx, p.tenantId, {
+          actorType: 'user',
+          actorId: p.userId,
+          action: 'ai.analysis.requested',
+          targetType: 'incident',
+          targetId: id,
+          ip: req.ip,
+          requestId: req.id,
+        });
+        return reply.status(202).send({ queued: true });
+      });
     },
   );
 }

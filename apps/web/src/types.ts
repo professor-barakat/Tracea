@@ -200,3 +200,32 @@ export interface AuditEntry {
   details: Record<string, unknown>;
   hash: string;
 }
+
+export interface AiCited {
+  text: string;
+  citations: string[];
+}
+export interface AiRecommendation {
+  action_type: string;
+  target_id: string;
+  target_label: string;
+  reason: string;
+  citations: string[];
+  urgency: 'now' | 'soon' | 'consider';
+}
+export interface AiView {
+  configured: boolean;
+  analysis: null | {
+    provider: string;
+    model: string;
+    prompt_version: string;
+    created_at: string;
+    latency_ms: number;
+    grounded: boolean;
+    grounding: { grounded: boolean; checked: number; dropped: { item: string; why: string }[]; notes: string[] };
+    summary: AiCited | null;
+    narrative: AiCited[];
+    recommendations: AiRecommendation[];
+  };
+  actions?: { id: string; action_type: string; target_id: string; status: string }[];
+}

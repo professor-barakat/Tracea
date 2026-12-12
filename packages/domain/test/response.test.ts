@@ -165,3 +165,39 @@ describe('APT29 automatic response (demo policy, simulated)', () => {
     ).toBe(true);
   });
 });
+
+describe('re-planning when the incident risk rises', () => {
+  it('lets the policy approve and run an action that waited only for the risk threshold', async () => {
+    const proposal = (risk: number): ProposedAction => {
+      const d = decideMode(DEFAULT_POLICY, 'isolate_host', ws, risk);
+      return {
+        incidentId: 'inc',
+        playbookId: 'PB_TEST',
+        actionType: 'isolate_host',
+        target: ws,
+        params: {},
+        riskLevel: d.risk,
+        mode: d.mode,
+        reason: 'test',
+        modeReason: d.why,
+        proposedBy: 'system',
+        idempotencyKey: 'k1',
+        evidenceEventIds: [],
+      };
+    };
+    const ex = new SimulatedExecutor();
+    const existing = new Map();
+    const [first] = await respond(T, [proposal(40)], DEFAULT_POLICY, ex, NOW, existing);
+    expect(first!.status).toBe('awaiting_approval');
+    const [again] = await respond(T, [proposal(70)], DEFAULT_POLICY, ex, NOW, existing);
+    expect(again!.id).toBe(first!.id);
+    expect(again!.status).toBe('succeeded');
+    expect(again!.history.map((h) => h.to)).toEqual([
+      'proposed',
+      'awaiting_approval',
+      'approved',
+      'executing',
+      'succeeded',
+    ]);
+  });
+});

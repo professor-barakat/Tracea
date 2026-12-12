@@ -1,0 +1,30 @@
+{
+  "name": "@tracea/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p .",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "test:integration": "vitest run --root . test"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^5.2.6",
+    "@tracea/contracts": "workspace:*",
+    "@tracea/db": "workspace:*",
+    "@tracea/domain": "workspace:*",
+    "argon2": "^0.44.0",
+    "fastify": "^5.12.9",
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@tracea/worker": "workspace:*",
+    "@tracea/scripts": "workspace:*"
+  }
+}

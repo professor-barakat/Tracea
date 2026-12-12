@@ -1,0 +1,97 @@
+import type { WorkerDeps } from './deps.js';
+import { byTenant, claim, complete, fail, type Destination, type OutboxRow } from './outbox.js';
+import { correlateTenant } from './stages/correlate.js';
+import { projectBatch, type Projector } from './stages/graph.js';
+import { normalizeBatch } from './stages/normalize.js';
+import { respondToIncident } from './stages/response.js';
+import { scoreIncident } from './stages/risk.js';
+
+export interface RunnerOptions {
+  projector?: Projector | null;
+  batch?: Partial<Record<Destination, number>>;
+}
+
+const BATCH: Record<Destination, number> = {
+  normalize: 500,
+  correlate: 50,
+  graph: 2000,
+  risk: 50,
+  response: 50,
+  ai: 10,
+};
+
+/** One pass over a destination: claim, process per tenant, complete or fail. Returns rows handled. */
+export async function tick(d: WorkerDeps, dest: Destination, opts: RunnerOptions = {}): Promise<number> {
+  const rows = await claim(d.system, dest, opts.batch?.[dest] ?? BATCH[dest]);
+  if (!rows.length) return 0;
+  for (const [tenant, list] of byTenant(rows)) {
+    try {
+      await handle(d, dest, tenant, list, opts);
+      await complete(
+        d.system,
+        list.map((r) => r.id),
+      );
+    } catch (err) {
+      d.log.error({ dest, tenant, rows: list.length, err: (err as Error).message }, 'stage failed');
+      await fail(d.system, dest, list, err);
+    }
+  }
+  return rows.length;
+}
+
+async function handle(d: WorkerDeps, dest: Destination, tenant: string, rows: OutboxRow[], opts: RunnerOptions) {
+  switch (dest) {
+    case 'normalize': {
+      const r = await normalizeBatch(d, tenant, rows);
+      d.log.info({ tenant, ...r }, 'normalized');
+      return;
+    }
+    case 'correlate': {
+      // Triggers coalesce: one run drains everything uncorrelated for the tenant.
+      const r = await correlateTenant(d, tenant);
+      if (r.busy) throw new Error('correlation busy for tenant (another worker holds it)');
+      if (r.events)
+        d.log.info({ tenant, events: r.events, matches: r.matches, incidents: r.incidents.length }, 'correlated');
+      return;
+    }
+    case 'graph':
+      await projectBatch(d, opts.projector ?? null, tenant, rows);
+      return;
+    case 'risk':
+      for (const id of new Set(rows.map((r) => r.aggregate_id))) {
+        const r = await scoreIncident(d, tenant, id);
+        if (r) d.log.info({ tenant, incident: id, ...r }, 'risk scored');
+      }
+      return;
+    case 'response':
+      for (const id of new Set(rows.map((r) => r.aggregate_id))) {
+        const r = await respondToIncident(d, tenant, id);
+        if (r.created) d.log.info({ tenant, incident: id, ...r }, 'response planned');
+      }
+      return;
+    case 'ai':
+      // The AI stage is added with apps/ai-service; until then these rows are acknowledged.
+      return;
+  }
+}
+
+const ORDER: Destination[] = ['normalize', 'correlate', 'graph', 'risk', 'response', 'ai'];
+
+/** Run every stage until no destination has work. Used by tests, the replay tool and `worker --once`. */
+export async function drain(
+  d: WorkerDeps,
+  opts: RunnerOptions = {},
+  maxRounds = 10_000,
+): Promise<Record<Destination, number>> {
+  const done: Record<Destination, number> = { normalize: 0, correlate: 0, graph: 0, risk: 0, response: 0, ai: 0 };
+  for (let i = 0; i < maxRounds; i++) {
+    let any = 0;
+    for (const dest of ORDER) {
+      const n = await tick(d, dest, opts);
+      done[dest] += n;
+      any += n;
+    }
+    if (!any) break;
+  }
+  return done;
+}

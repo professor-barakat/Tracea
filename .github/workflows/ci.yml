@@ -44,10 +44,11 @@ jobs:
       - run: pnpm db:generate
       - run: pnpm db:migrate
       - run: pnpm lint
+      # packages import each other through dist, so build before typecheck and tests
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm test:integration
-      - run: pnpm build
 
   python:
     runs-on: ubuntu-latest

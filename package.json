@@ -15,12 +15,10 @@
     "test": "pnpm -r --if-present test && vitest run --root . test/unit --passWithNoTests",
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
-    "db:seed": "tsx prisma/seed.ts",
+    "db:seed": "pnpm --filter @tracea/scripts seed",
     "db:generate": "prisma generate",
-    "test:integration": "vitest run --root . test/integration"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "test:integration": "vitest run --root . test/integration && pnpm --filter @tracea/worker test:integration && pnpm --filter @tracea/api test:integration",
+    "replay": "pnpm --filter @tracea/scripts replay --"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

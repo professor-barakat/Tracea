@@ -236,3 +236,37 @@ export class CorrelationEngine {
     }
   }
 }
+
+const PROCESSED_MAX = 100_000;
+
+/** Plain JSON snapshot of the engine state (worker persists it; see apps/worker). */
+export function serializeState(s: EngineState): string {
+  const processed = [...s.processed];
+  return JSON.stringify({
+    v: 1,
+    partials: [...s.partials.entries()],
+    thresholds: [...s.thresholds.entries()],
+    lineage: [...s.lineage.entries()],
+    emitted: [...s.emitted],
+    processed: processed.slice(Math.max(0, processed.length - PROCESSED_MAX)),
+  });
+}
+
+export function deserializeState(json: string): EngineState {
+  const o = JSON.parse(json) as {
+    v: number;
+    partials: [string, PartialState[]][];
+    thresholds: [string, NormalizedEvent[]][];
+    lineage: [string, string][];
+    emitted: string[];
+    processed: string[];
+  };
+  if (o.v !== 1) return newState();
+  return {
+    partials: new Map(o.partials),
+    thresholds: new Map(o.thresholds),
+    lineage: new Map(o.lineage),
+    emitted: new Set(o.emitted),
+    processed: new Set(o.processed),
+  };
+}

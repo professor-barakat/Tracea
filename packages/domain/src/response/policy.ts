@@ -88,3 +88,20 @@ export function decideMode(
 
 export const tierOf = (risk: SeverityLabel): 'high' | 'critical' | 'other' =>
   risk === 'critical' ? 'critical' : risk === 'high' ? 'high' : 'other';
+
+/** Tenant settings (`tenants.settings.response`) override the environment, which overrides the defaults. */
+export function policyFor(tenantSettings: unknown, env: Record<string, string | undefined>): ResponsePolicy {
+  const p = policyFromEnv(env);
+  const s = (
+    tenantSettings && typeof tenantSettings === 'object' ? (tenantSettings as Record<string, unknown>).response : null
+  ) as Partial<ResponsePolicy> | null;
+  if (!s) return p;
+  return {
+    ...p,
+    ...s,
+    modeByRisk: { ...p.modeByRisk, ...(s.modeByRisk ?? {}) },
+    overrides: { ...p.overrides, ...(s.overrides ?? {}) },
+    approverRoles: { ...p.approverRoles, ...(s.approverRoles ?? {}) },
+    approvalsRequired: { ...p.approvalsRequired, ...(s.approvalsRequired ?? {}) },
+  };
+}

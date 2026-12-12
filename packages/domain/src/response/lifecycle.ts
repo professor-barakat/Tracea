@@ -122,6 +122,14 @@ export async function respond(
   for (const p of proposals) {
     const prior = existing.get(p.idempotencyKey);
     if (prior) {
+      // Re-planning after the incident risk rose: an action that waited only because the incident was below the
+      // auto threshold is now allowed by policy, so the policy approves and runs it (recorded in its history).
+      if (prior.status === 'awaiting_approval' && prior.approvals.length === 0 && p.mode === 'auto') {
+        prior.mode = 'auto';
+        prior.modeReason = p.modeReason;
+        move(prior, 'approved', 'policy', `policy now allows it: ${p.modeReason}`, now);
+        await run(prior, ex, now, 'policy');
+      }
       out.push(prior);
       continue;
     }

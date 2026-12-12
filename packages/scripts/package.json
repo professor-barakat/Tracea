@@ -1,0 +1,21 @@
+{
+  "name": "@tracea/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "seed": "tsx src/seed.ts",
+    "replay": "tsx src/replay.ts"
+  },
+  "dependencies": {
+    "@tracea/contracts": "workspace:*",
+    "@tracea/db": "workspace:*",
+    "@tracea/domain": "workspace:*",
+    "argon2": "^0.44.0"
+  },
+  "exports": {
+    "./seed": "./src/seed.ts",
+    "./replay": "./src/replay.ts"
+  }
+}

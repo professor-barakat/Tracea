@@ -15,7 +15,7 @@ export interface TechniqueMapping {
   match: (e: NormalizedEvent) => boolean;
 }
 
-export const MAPPING_VERSION = '2026.12.1';
+export const MAPPING_VERSION = '2026.12.2';
 
 const img = (e: NormalizedEvent) => (e.process?.name ?? '').toLowerCase();
 const parent = (e: NormalizedEvent) => (e.process?.parent?.name ?? '').toLowerCase();
@@ -466,6 +466,20 @@ export const MAPPINGS: TechniqueMapping[] = [
   },
 
   // ---- Credential access
+  {
+    // SOC-17 (v2026.12.2): a script host or a program in a user-writable folder reading LSASS is credential theft
+    // in every train recording where it shows up (Empire, Mimikatz in PowerShell); legitimate readers are services.
+    id: 'cred.lsass_access_script',
+    technique: 'T1003.001',
+    name: 'LSASS Memory',
+    tactics: ['credential-access'],
+    confidence: 0.9,
+    severity: 90,
+    match: (e) =>
+      e.action === 'lsass_access' &&
+      (SCRIPT_HOSTS.includes((e.process?.name ?? '').toLowerCase()) ||
+        /\\(users|programdata|temp|windows\\temp)\\/i.test(e.process?.image ?? '')),
+  },
   {
     id: 'cred.lsass_access',
     technique: 'T1003.001',

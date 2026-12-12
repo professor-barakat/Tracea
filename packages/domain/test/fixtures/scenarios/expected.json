@@ -1,0 +1,149 @@
+[
+  {
+    "key": "APT29-DAY1",
+    "description": "APT29 emulation day 1: lure, PowerShell, UAC bypass, collection, lateral movement",
+    "label": {
+      "category": "multi_stage",
+      "techniques": [
+        "T1021.002",
+        "T1036.002",
+        "T1059.001",
+        "T1059.003",
+        "T1070.004",
+        "T1071.001",
+        "T1078",
+        "T1204.002",
+        "T1547.001",
+        "T1548.002",
+        "T1560.001",
+        "T1569.002"
+      ]
+    },
+    "events": 18749,
+    "incidents": [
+      {
+        "title": "Malicious file opened by DMEVALS\\pbeesly on SCRANTON",
+        "severity": "critical",
+        "rules": [
+          "R1_LURE_TO_INTERPRETER",
+          "R2_EXEC_THEN_EVASION",
+          "R3_LATERAL_ADMIN_SHARE_SERVICE",
+          "R6_MULTI_TACTIC_HOST",
+          "R7_HIGH_SEVERITY_SINGLE",
+          "R9_REMOTE_EXECUTION"
+        ],
+        "techniques": [
+          "T1003.001",
+          "T1003.006",
+          "T1021",
+          "T1021.002",
+          "T1036.002",
+          "T1047",
+          "T1053.005",
+          "T1059",
+          "T1059.001",
+          "T1059.003",
+          "T1059.006",
+          "T1070.004",
+          "T1078",
+          "T1204.002",
+          "T1543.003",
+          "T1548.002",
+          "T1562.002",
+          "T1569.002"
+        ],
+        "tactics": [
+          "credential-access",
+          "defense-evasion",
+          "execution",
+          "initial-access",
+          "lateral-movement",
+          "persistence",
+          "privilege-escalation"
+        ],
+        "hosts": ["NASHUA", "NEWYORK", "SCRANTON"],
+        "identities": ["DMEVALS\\pbeesly"]
+      }
+    ]
+  },
+  {
+    "key": "SDWIN-190301174830",
+    "description": "Empire DCSync from a workstation (credential access)",
+    "label": {
+      "category": "credential_access",
+      "techniques": ["T1003.006"]
+    },
+    "events": 74,
+    "incidents": [
+      {
+        "title": "DCSync on MORDORDC",
+        "severity": "critical",
+        "rules": ["R7_HIGH_SEVERITY_SINGLE"],
+        "techniques": ["T1003.006"],
+        "tactics": ["credential-access"],
+        "hosts": ["MORDORDC"],
+        "identities": ["THESHIRE\\pgustavo"]
+      }
+    ]
+  },
+  {
+    "key": "SDWIN-190625103712",
+    "description": "Empire Mimikatz reading LSASS from PowerShell (credential access)",
+    "label": {
+      "category": "credential_access",
+      "techniques": ["T1003.002"]
+    },
+    "events": 1520,
+    "incidents": [
+      {
+        "title": "LSASS Memory on WORKSTATION5",
+        "severity": "critical",
+        "rules": ["R7_HIGH_SEVERITY_SINGLE"],
+        "techniques": ["T1003.001"],
+        "tactics": ["credential-access"],
+        "hosts": ["WORKSTATION5"],
+        "identities": []
+      }
+    ]
+  },
+  {
+    "key": "SDWIN-200806022635",
+    "description": "Covenant SharpSC creates a remote service (lateral movement)",
+    "label": {
+      "category": "lateral_movement",
+      "techniques": ["T1021.002"]
+    },
+    "events": 289,
+    "incidents": [
+      {
+        "title": "Remote execution on WORKSTATION6 by THESHIRE\\pgustavo from 172.18.39.5",
+        "severity": "high",
+        "rules": ["R9_REMOTE_EXECUTION"],
+        "techniques": ["T1021", "T1047", "T1543.003"],
+        "tactics": ["persistence", "privilege-escalation"],
+        "hosts": ["WORKSTATION6"],
+        "identities": ["THESHIRE\\pgustavo"]
+      }
+    ]
+  },
+  {
+    "key": "SDWIN-200917174542",
+    "description": "DCOM Excel4 macro execution on a remote host (lateral movement)",
+    "label": {
+      "category": "lateral_movement",
+      "techniques": ["T1021.003"]
+    },
+    "events": 913,
+    "incidents": [
+      {
+        "title": "Remote execution on WORKSTATION6 by THESHIRE\\pgustavo from 172.18.39.5",
+        "severity": "high",
+        "rules": ["R9_REMOTE_EXECUTION"],
+        "techniques": ["T1021", "T1021.003", "T1047"],
+        "tactics": ["lateral-movement"],
+        "hosts": ["WORKSTATION6"],
+        "identities": ["THESHIRE\\pgustavo"]
+      }
+    ]
+  }
+]

@@ -16,7 +16,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "eval:mapping": "tsx scripts/eval-mapping.ts"
+    "eval:mapping": "tsx scripts/eval-mapping.ts",
+    "eval:grouping": "tsx scripts/eval-grouping.ts",
+    "scenarios:update": "tsx scripts/scenario-fixtures.ts"
   },
   "dependencies": {
     "@tracea/contracts": "workspace:*"

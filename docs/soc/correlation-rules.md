@@ -14,14 +14,20 @@ line per step, so an analyst (and later the AI) can cite exactly why it fired.
 | R6 multi-tactic host | 3+ distinct ATT&CK tactics with confidence ≥ 0.6 on one host | host | 60 min | medium |
 | R7 high-severity single | One detection with severity ≥ 85 and confidence ≥ 0.85 (NTDS dump, DCSync, log clearing…) | host | — | high |
 | R8 password spray | Failed logons for 5+ accounts from one source | source | 10 min | medium |
+| R9 remote execution | A named user logs on over the network from another machine (type 3, not loopback, not a computer or builtin account), then WMI, a remote service, a scheduled task, DCOM or PsExec runs on that host for the same user | host + user | 5 min | high |
 
 Rules are versioned (`ruleVersion`); a change to a rule's logic bumps its version and is listed in the
 changelog below. Tuning uses the training and validation splits only; the test split is reported, never tuned on.
 
-## Results on the validation scenario (APT29, `dmevals`)
+## Results on APT29 (`dmevals`)
 
-- Day 1: R1 ×2, R2 ×23, R3 ×4, R6 ×3, R7 ×1 → one critical incident.
+Day 1 is in the train split, day 2 in the frozen test split (reported only).
+
+- Day 1: R1 ×2, R2 ×23, R3 ×4, R6 ×3, R7 ×3, R9 ×8 → one critical incident.
 - Day 2: R2 ×33, R3 ×3, R5 ×1, R6 ×3, R7 ×8 → two critical incidents.
+
+Recall, precision and fragmentation over all labeled recordings are in
+[grouping-evaluation.md](grouping-evaluation.md).
 
 ## De-duplication
 
@@ -33,3 +39,8 @@ the same process.
 ## Changelog
 
 - v1 (12 Dec 2026): first eight rules.
+- R9 v1 (12 Dec 2026): new rule for remote execution after a network logon (SOC-17 tuning). On train and
+  validation it adds 6 correctly detected lateral movement recordings and no incident off the label.
+- Mapping 2026.12.2 (12 Dec 2026): `cred.lsass_access_script` maps LSASS reads by a script host (PowerShell,
+  WSH, mshta…) or by a binary under a user, ProgramData or Temp folder to T1003.001 with confidence 0.9, so R7
+  raises it alone. Task Manager, antivirus and other system binaries keep the old, lower-confidence mapping.

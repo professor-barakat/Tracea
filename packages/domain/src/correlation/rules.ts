@@ -250,4 +250,49 @@ const R8: CorrelationRule = {
   confidence: (ev) => Math.min(0.95, 0.5 + 0.05 * ev.length),
 };
 
-export const RULES_V1: CorrelationRule[] = [R1, R2, R3, R4, R5, R6, R7, R8];
+/** Remote execution techniques that run a command on this host on behalf of someone elsewhere. */
+const REMOTE_EXEC = ['T1047', 'T1021.003', 'T1053.005', 'T1543.003', 'T1569.002', 'T1546.003'];
+const LOCAL_IPS = /^(127\.|::1$|fe80:|0\.0\.0\.0$|-$)/i;
+
+/**
+ * R9 — a user logs on over the network from another machine, and within 5 minutes WMI, DCOM, a scheduled task or
+ * a service runs something on this host under the same user (SOC-17 tuning, v1). Machine accounts are left out,
+ * because computers log on to each other all the time.
+ */
+const R9: CorrelationRule = {
+  kind: 'sequence',
+  id: 'R9_REMOTE_EXECUTION',
+  version: 1,
+  name: 'Remote execution after a network logon',
+  description:
+    'A user account logs on over the network (logon type 3) from another IP, and within 5 minutes WMI, DCOM, a scheduled task, a new service or a WMI subscription starts something on the same host under that user.',
+  severity: 'high',
+  windowSec: 300,
+  techniques: ['T1021', 'T1047'],
+  steps: [
+    {
+      name: 'network logon from another machine',
+      key: hostActorKey,
+      when: (e) =>
+        e.action === 'logon_success' &&
+        e.auth?.logon_type === 3 &&
+        !!e.src?.ip &&
+        !LOCAL_IPS.test(e.src.ip) &&
+        e.src.ip !== e.host.ip &&
+        !!e.actor.identity?.name &&
+        !e.actor.identity.name.endsWith('$') &&
+        e.actor.identity.kind !== 'builtin',
+      describe: (e) => `${who(e)} logged on to ${where(e)} over the network from ${e.src?.ip}`,
+    },
+    {
+      name: 'remote execution on the host',
+      key: hostActorKey,
+      when: (e) => has(e, ...REMOTE_EXEC) && e.technique_refs.some((r) => r.confidence >= 0.6),
+      describe: (e) => `${e.technique_refs[0]?.name ?? e.action}: ${e.process?.name ?? e.action} on ${where(e)}`,
+    },
+  ],
+  title: (ev) => `Remote execution on ${where(ev[0]!)} by ${who(ev[0]!)} from ${ev[0]!.src?.ip ?? 'another host'}`,
+  confidence: (ev) => (ev.some((e) => has(e, 'T1546.003', 'T1569.002')) ? 0.85 : 0.75),
+};
+
+export const RULES_V1: CorrelationRule[] = [R1, R2, R3, R4, R5, R6, R7, R8, R9];

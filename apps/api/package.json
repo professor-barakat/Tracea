@@ -10,7 +10,8 @@
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
     "test:integration": "vitest run --root . test",
-    "perf": "tsx scripts/perf.ts"
+    "perf": "tsx scripts/perf.ts",
+    "record:mock": "tsx scripts/record-mock.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",

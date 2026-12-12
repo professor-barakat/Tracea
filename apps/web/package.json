@@ -8,7 +8,8 @@
     "build": "tsc --noEmit -p . && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dev:mock": "VITE_MOCK=1 vite"
   },
   "dependencies": {
     "cytoscape": "^3.35.1",

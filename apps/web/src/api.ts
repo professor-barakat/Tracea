@@ -10,6 +10,12 @@ let access: string | null = null;
 let refreshing: Promise<boolean> | null = null;
 let onSignedOut: () => void = () => {};
 
+/** In mock mode (VITE_MOCK=1, FE-02) every call is answered from a recording; see src/mock/server.ts. */
+const send: typeof fetch =
+  import.meta.env.VITE_MOCK === '1'
+    ? async (input, init) => (await import('./mock/server')).mockFetch(input, init)
+    : (input, init) => fetch(input, init);
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -28,7 +34,7 @@ async function raw(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
   if (init.body && !headers.has('content-type')) headers.set('content-type', 'application/json');
   if (access) headers.set('authorization', `Bearer ${access}`);
-  return fetch(path, { ...init, headers });
+  return send(path, { ...init, headers });
 }
 
 async function refresh(): Promise<boolean> {
@@ -36,7 +42,7 @@ async function refresh(): Promise<boolean> {
   if (!token) return false;
   refreshing ??= (async () => {
     try {
-      const r = await fetch('/v1/auth/refresh', {
+      const r = await send('/v1/auth/refresh', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ refresh_token: token }),
@@ -100,7 +106,7 @@ export const put = <T>(path: string, body: unknown) => api<T>(path, { method: 'P
 export const patch = <T>(path: string, body: unknown) => api<T>(path, { method: 'PATCH', body: JSON.stringify(body) });
 
 export async function login(tenant: string, email: string, password: string): Promise<SessionUser> {
-  const r = await fetch('/v1/auth/login', {
+  const r = await send('/v1/auth/login', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ tenant, email, password }),

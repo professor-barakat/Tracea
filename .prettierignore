@@ -3,3 +3,4 @@ pnpm-lock.yaml
 **/dist/
 prisma/migrations/
 *.md
+apps/web/src/mock/recorded.json

@@ -64,3 +64,19 @@ the outbox with `destination = graph`. The projector:
 Attack paths and blast radius only traverse edges whose class is in the requested set (default
 `OBSERVED, INFERRED`; "what-if" adds `POTENTIAL`). Each returned path lists its weakest evidence class, so the UI and
 AI can say "this hop is potential, not observed". Max depth 6, max 50 paths, per-tenant query timeout 5 s.
+
+## Derivation (BE-25, BE-26)
+
+`packages/domain/src/graph/derive.ts` turns three inputs into projection commands:
+
+- **Reference data:** identities, assets, zones (`IN_ZONE`), IP assignments, group membership, group and local
+  admin rights (`ADMIN_TO`, POTENTIAL or INFERRED by provenance), zone reachability (`CAN_REACH`, POTENTIAL),
+  vulnerabilities.
+- **Events (OBSERVED):** interactive/RDP logon → `LOGGED_ON_TO` + `HAS_SESSION`; network logon and Kerberos/NTLM →
+  `AUTHENTICATED_TO`; 4648 → `AUTHENTICATED_TO` toward the target plus `HAS_SESSION` on the source; Sysmon 3 →
+  `CONNECTED_TO` (asset, or IpAddress as UNKNOWN when no asset holds the IP at that time); process create →
+  `EXECUTED_ON`, `SPAWNED`; 4720 → `CREATED_ACCOUNT`; 4728/4732/4756 → `MEMBER_OF`.
+- **Correlation (INFERRED):** R3 lateral movement → `ADMIN_TO` from the account to the target host.
+
+When the same edge (from, type, to, class) arrives from two derivations, their `derivation` strings are joined, so
+the UI can show both reasons. Cypher equivalents of the path queries are in `neo4j/queries/`.

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "event_id": "6f1d6a2e-1b0c-4e8e-9a10-000000346422",
+  "tenant_id": "0d7b9f0e-6a3a-4c55-9a43-1c1f1f0a0001",
+  "source_id": "0d7b9f0e-6a3a-4c55-9a43-1c1f1f0a0002",
+  "source_type": "edr",
+  "vendor": {
+    "name": "Microsoft",
+    "product": "Sysmon",
+    "event_code": "1",
+    "vendor_event_id": "SCRANTON.dmevals.local:346422"
+  },
+  "event_time": "2020-05-01 22:55:56",
+  "received_at": "2020-05-02T02:55:58.000Z",
+  "normalized_at": "2020-05-02T02:55:58.120Z",
+  "category": "process",
+  "action": "process_start",
+  "outcome": "success",
+  "severity": {
+    "score": 20,
+    "label": "low",
+    "vendor_value": "INFO"
+  },
+  "confidence": 1.0,
+  "actor": {
+    "identity": {
+      "name": "pbeesly",
+      "domain": "DMEVALS",
+      "sid": null,
+      "kind": "user",
+      "identity_id": null,
+      "resolution": "unresolved"
+    },
+    "logon_id": "0x3731f3"
+  },
+  "target_identity": null,
+  "host": {
+    "hostname": "SCRANTON",
+    "fqdn": "SCRANTON.dmevals.local",
+    "ip": null,
+    "agent_id": null,
+    "asset_id": null,
+    "resolution": "unresolved"
+  },
+  "src": null,
+  "dst": null,
+  "process": {
+    "guid": "{47ab858c-e13c-5eac-a903-000000000400}",
+    "pid": 8524,
+    "image": "C:\\ProgramData\\victim\\‮cod.3aka3.scr",
+    "name": "‮cod.3aka3.scr",
+    "command_line": "\"C:\\ProgramData\\victim\\‮cod.3aka3.scr\" /S",
+    "integrity_level": "Medium",
+    "hashes": {
+      "sha1": "4B7FA56A4E85F88B98D11A6E018698AE3FBA5E62",
+      "md5": "9D1C5EF38E6073661C74660B3A71A76E",
+      "sha256": "0DF38A55D940F498478EB03683C94D4584236E100125B526A67650BA54DF4AE4",
+      "imphash": "F00447512A354E59D39D2818AABA4A17"
+    },
+    "user": "DMEVALS\\pbeesly",
+    "parent": {
+      "guid": "{47ab858c-dac4-5eac-f202-000000000400}",
+      "pid": 4440,
+      "image": "C:\\Windows\\explorer.exe",
+      "name": "explorer.exe",
+      "command_line": "C:\\windows\\Explorer.EXE"
+    }
+  },
+  "technique_refs": [
+    {
+      "technique_id": "T1036.002",
+      "name": "Right-to-Left Override",
+      "tactics": ["defense-evasion"],
+      "confidence": 0.9,
+      "source": "mapping_table",
+      "mapping_id": "sysmon1.rtlo_in_image"
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "Malicious File",
+      "tactics": ["execution"],
+      "confidence": 0.6,
+      "source": "mapping_table",
+      "mapping_id": "sysmon1.user_exec_from_explorer"
+    }
+  ],
+  "duplicate_of": null,
+  "provenance": {
+    "raw_event_id": "8a2c1d3e-0000-4000-8000-000000346422",
+    "normalizer": "sysmon",
+    "normalizer_version": "1.0.0",
+    "mapping_version": "2026.12.1",
+    "time_field": "UtcTime",
+    "original_event_time": null,
+    "ingestion_batch_id": null
+  },
+  "unmapped": {
+    "CurrentDirectory": "C:\\ProgramData\\victim\\",
+    "TerminalSessionId": "2"
+  },
+  "redactions": []
+}

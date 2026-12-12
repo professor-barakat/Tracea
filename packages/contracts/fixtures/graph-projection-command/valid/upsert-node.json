@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "command_id": "c0000000-0000-4000-8000-000000000002",
+  "tenant_id": "0d7b9f0e-6a3a-4c55-9a43-1c1f1f0a0001",
+  "projection_version": 1,
+  "issued_at": "2020-05-02T03:11:20Z",
+  "kind": "upsert_node",
+  "node": {
+    "label": "Asset",
+    "id": "b0000000-0000-4000-8000-000000000001",
+    "properties": {
+      "hostname": "NASHUA",
+      "criticality": "medium"
+    }
+  }
+}

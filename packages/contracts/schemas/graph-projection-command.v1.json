@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tracea.local/schemas/graph-projection-command.v1.json",
+  "title": "GraphProjectionCommand",
+  "description": "Message from Postgres (via outbox, destination=neo4j) to the graph projector. Postgres is the source of truth; Neo4j is a rebuildable projection. Every command is idempotent: MERGE on id, never on hostname/IP/username.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "command_id",
+    "tenant_id",
+    "kind",
+    "projection_version",
+    "issued_at"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "command_id": { "$ref": "#/$defs/uuid" },
+    "tenant_id": { "$ref": "#/$defs/uuid" },
+    "projection_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic per (tenant, entity). The projector ignores a command older than what the graph holds."
+    },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "kind": {
+      "enum": [
+        "upsert_node",
+        "upsert_edge",
+        "retire_edge",
+        "delete_node",
+        "rebuild_tenant"
+      ]
+    },
+    "node": { "$ref": "#/$defs/node" },
+    "edge": { "$ref": "#/$defs/edge" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "kind": { "enum": ["upsert_node", "delete_node"] } }
+      },
+      "then": { "required": ["node"] }
+    },
+    {
+      "if": {
+        "properties": { "kind": { "enum": ["upsert_edge", "retire_edge"] } }
+      },
+      "then": { "required": ["edge"] }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "label": {
+      "enum": [
+        "Identity",
+        "Asset",
+        "Group",
+        "Process",
+        "Incident",
+        "Technique",
+        "Vulnerability",
+        "IpAddress",
+        "NetworkZone"
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "id"],
+      "properties": {
+        "label": { "$ref": "#/$defs/label" },
+        "id": { "$ref": "#/$defs/uuid" },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "number", "boolean", "null", "array"]
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "from",
+        "to",
+        "evidence_class",
+        "first_seen",
+        "last_seen",
+        "evidence_refs"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "LOGGED_ON_TO",
+            "AUTHENTICATED_TO",
+            "ADMIN_TO",
+            "MEMBER_OF",
+            "HAS_SESSION",
+            "CONNECTED_TO",
+            "EXECUTED_ON",
+            "SPAWNED",
+            "CAN_REACH",
+            "HAS_VULNERABILITY",
+            "ASSIGNED_IP",
+            "IN_ZONE",
+            "INVOLVES",
+            "USES_TECHNIQUE",
+            "CREATED_ACCOUNT"
+          ]
+        },
+        "from": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "id"],
+          "properties": {
+            "label": { "$ref": "#/$defs/label" },
+            "id": { "$ref": "#/$defs/uuid" }
+          }
+        },
+        "to": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "id"],
+          "properties": {
+            "label": { "$ref": "#/$defs/label" },
+            "id": { "$ref": "#/$defs/uuid" }
+          }
+        },
+        "evidence_class": {
+          "enum": ["OBSERVED", "INFERRED", "POTENTIAL", "UNKNOWN"]
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "first_seen": { "type": "string", "format": "date-time" },
+        "last_seen": { "type": "string", "format": "date-time" },
+        "valid_until": { "type": ["string", "null"], "format": "date-time" },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "normalized_event ids, reference-data ids or derivation rule ids"
+        },
+        "derivation": {
+          "type": ["string", "null"],
+          "description": "Rule that inferred the edge, for INFERRED/POTENTIAL"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "command_id": "c0000000-0000-4000-8000-000000000001",
+  "tenant_id": "0d7b9f0e-6a3a-4c55-9a43-1c1f1f0a0001",
+  "projection_version": 3,
+  "issued_at": "2020-05-02T03:11:20Z",
+  "kind": "upsert_edge",
+  "edge": {
+    "type": "AUTHENTICATED_TO",
+    "from": {
+      "label": "Identity",
+      "id": "a0000000-0000-4000-8000-000000000001"
+    },
+    "to": {
+      "label": "Asset",
+      "id": "NASHUA"
+    },
+    "evidence_class": "OBSERVED",
+    "confidence": 1.0,
+    "first_seen": "2020-05-02T03:11:18Z",
+    "last_seen": "2020-05-02T03:11:18Z",
+    "valid_until": null,
+    "evidence_refs": ["6f1d6a2e-1b0c-4e8e-9a10-000000000002"],
+    "derivation": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "event": {
+    "payload": {
+      "EventID": 4624,
+      "Hostname": "NEWYORK.dmevals.local"
+    }
+  }
+}

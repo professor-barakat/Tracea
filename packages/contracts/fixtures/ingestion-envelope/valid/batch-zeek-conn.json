@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "zeek-2020-05-02T03:00",
+  "events": [
+    {
+      "vendor_event_id": "CzqDoz1x8EqbzBpvJ1:conn",
+      "payload": {
+        "_path": "conn",
+        "ts": 1588388460.1,
+        "uid": "CzqDoz1x8EqbzBpvJ1",
+        "id.orig_h": "10.0.1.4",
+        "id.orig_p": 50111,
+        "id.resp_h": "10.0.1.6",
+        "id.resp_p": 445,
+        "proto": "tcp",
+        "service": "smb",
+        "conn_state": "SF"
+      }
+    },
+    {
+      "payload": {
+        "_path": "dns",
+        "ts": 1588388461.0,
+        "uid": "C2",
+        "query": "nashua.dmevals.local",
+        "answers": ["10.0.1.6"]
+      }
+    }
+  ]
+}

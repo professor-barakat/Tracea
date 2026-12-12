@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "event_id": "6f1d6a2e-1b0c-4e8e-9a10-000000000003",
+  "tenant_id": "0d7b9f0e-6a3a-4c55-9a43-1c1f1f0a0001",
+  "source_id": "0d7b9f0e-6a3a-4c55-9a43-1c1f1f0a0002",
+  "source_type": "edr",
+  "vendor": {
+    "name": "Microsoft",
+    "product": "Sysmon",
+    "event_code": "1",
+    "vendor_event_id": "SCRANTON.dmevals.local:346422"
+  },
+  "event_time": "2020-05-02T02:55:56.157Z",
+  "received_at": "2020-05-02T02:55:58.000Z",
+  "normalized_at": "2020-05-02T02:55:58.120Z",
+  "category": "other",
+  "action": "unparsed",
+  "outcome": "unknown",
+  "severity": {
+    "score": 20,
+    "label": "low",
+    "vendor_value": "INFO"
+  },
+  "confidence": 1.0,
+  "actor": {
+    "identity": null
+  },
+  "target_identity": null,
+  "host": {
+    "hostname": null,
+    "resolution": "unknown"
+  },
+  "src": null,
+  "dst": null,
+  "process": null,
+  "technique_refs": [],
+  "duplicate_of": null,
+  "provenance": {
+    "raw_event_id": "8a2c1d3e-0000-4000-8000-000000346422",
+    "normalizer": "sysmon",
+    "normalizer_version": "1.0.0",
+    "mapping_version": "2026.12.1",
+    "time_field": "UtcTime",
+    "original_event_time": null,
+    "ingestion_batch_id": null
+  },
+  "unmapped": {
+    "CurrentDirectory": "C:\\ProgramData\\victim\\",
+    "TerminalSessionId": "2"
+  },
+  "redactions": []
+}

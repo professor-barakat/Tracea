@@ -107,13 +107,15 @@ run('TRACEA API security', () => {
     });
     tokens.otherTenant = String(JSON.parse(b.text).access_token);
     const src = JSON.parse((await call('GET', '/v1/sources', 'admin')).text) as { items: { id: string }[] };
-    apiKey = String(JSON.parse((await call('POST', `/v1/sources/${src.items[0]!.id}/keys`, 'admin')).text).key);
+    const made = await call('POST', `/v1/sources/${src.items[0]!.id}/keys`, 'admin');
+    expect(made.status, made.text).toBe(201);
+    apiKey = String(JSON.parse(made.text).key);
     const ing = await call('POST', '/v1/ingest', `raw:${apiKey}`, {
       schema_version: '1.0',
       batch_id: 'sec-1',
       events: events.map((p) => ({ payload: p })),
     });
-    expect(ing.status).toBe(202);
+    expect(ing.status, ing.text).toBe(202);
     await drain({
       app,
       system,
@@ -213,6 +215,8 @@ run('TRACEA API security', () => {
       ['POST', () => `/v1/sources/${randomUUID()}/keys`, 'admin'],
       ['DELETE', () => `/v1/keys/${randomUUID()}`, 'admin'],
       ['PUT', () => '/v1/settings/response', 'admin', { mode: 'manual' }],
+      ['POST', () => '/v1/directory/import', 'admin', {}],
+      ['POST', () => '/v1/vulnerabilities/import', 'admin', { vulnerabilities: [] }],
       ['PATCH', () => `/v1/incidents/${id()}`, 'analyst', { assignee: null, version: 1 }],
       ['POST', () => `/v1/incidents/${id()}/notes`, 'analyst', { body: 'note' }],
       ['POST', () => `/v1/incidents/${id()}/transitions`, 'analyst', { to: 'triaged' }],

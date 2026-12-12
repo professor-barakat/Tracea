@@ -13,16 +13,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import argon2 from 'argon2';
-import { createClients, type Prisma, type PrismaClient } from '@tracea/db';
-import {
-  assetId,
-  deriveFromReference,
-  identityId,
-  idFor,
-  nodeIds,
-  PLAYBOOKS_V1,
-  type GraphReferenceFile,
-} from '@tracea/domain';
+import { createClients, importDirectory, type DirectoryInput, type PrismaClient } from '@tracea/db';
+import { idFor, PLAYBOOKS_V1, type GraphReferenceFile } from '@tracea/domain';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const TENANTS = [
@@ -44,7 +36,6 @@ export const TENANTS = [
 const ROLES = ['admin', 'soc_manager', 'analyst', 'viewer'] as const;
 
 const hash = (s: string) => argon2.hash(s, { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 });
-const CRIT = new Set(['info', 'low', 'medium', 'high', 'critical']);
 
 export interface TenantDef {
   slug: string;
@@ -139,129 +130,18 @@ export async function seedTenant(
       log(`API key for ${t.slug}/${t.source} (shown once): ${key}`);
     }
 
-    // Reference data with the same deterministic ids the resolver and the graph use.
-    for (const i of ref.identities) {
-      const id = identityId(t.id, i.sid ?? `${i.domain ?? ''}\\${i.sam}`);
-      const data = {
-        tenantId: t.id,
-        kind: i.kind,
-        sid: i.sid,
-        domain: i.domain,
-        name: i.sam,
-        displayName: i.display_name ?? null,
-        source: i.provenance === 'synthetic' ? 'analyst' : 'ad_import',
-      };
-      await db.identity.upsert({ where: { id }, create: { id, ...data }, update: data });
-      for (const alias of new Set(
-        [...(i.aliases ?? []), i.domain ? `${i.domain}\\${i.sam}` : i.sam, i.sam].map((a) => a.toLowerCase()),
-      ))
-        await db.identityAlias.upsert({
-          where: { tenantId_alias_identityId: { tenantId: t.id, alias, identityId: id } },
-          create: { tenantId: t.id, identityId: id, alias, source: 'reference' },
-          update: {},
-        });
-    }
-    for (const a of ref.assets) {
-      const id = assetId(t.id, a.asset_key);
-      const data = {
-        tenantId: t.id,
-        hostname: a.hostname,
-        fqdn: a.fqdn,
-        os: a.os ?? null,
-        role: a.role ?? null,
-        criticality: (CRIT.has(a.criticality ?? '') ? a.criticality : 'medium') as 'medium',
-        zone: a.zone ?? null,
-        owner: a.owner ?? null,
-        source: 'reference',
-      };
-      await db.asset.upsert({ where: { id }, create: { id, ...data }, update: data });
-    }
-    for (const r of ref.ip_assignments) {
-      const id = idFor('ip-assignment', t.id, r.asset, r.ip, r.valid_from);
-      const data = {
-        tenantId: t.id,
-        assetId: assetId(t.id, r.asset),
-        ip: r.ip,
-        validFrom: new Date(r.valid_from),
-        validUntil: r.valid_to ? new Date(r.valid_to) : null,
-        source: 'reference',
-      };
-      await db.ipAssignment.upsert({ where: { id }, create: { id, ...data }, update: data });
-    }
-    for (const n of ref.network_reachability ?? []) {
-      const ports = n.ports === 'any' ? [] : n.ports;
-      await db.networkReachability.upsert({
-        where: { tenantId_fromZone_toZone: { tenantId: t.id, fromZone: n.from_zone, toZone: n.to_zone } },
-        create: { tenantId: t.id, fromZone: n.from_zone, toZone: n.to_zone, ports, source: n.provenance },
-        update: { ports },
-      });
-    }
-    for (const v of ref.vulnerabilities ?? []) {
-      const vuln = await db.vulnerability.upsert({
-        where: { cve: v.cve },
-        create: { cve: v.cve, title: v.title, cvss: v.cvss },
-        update: {},
-      });
-      const aid = assetId(t.id, v.asset);
-      await db.assetVulnerability.upsert({
-        where: { tenantId_assetId_vulnerabilityId: { tenantId: t.id, assetId: aid, vulnerabilityId: vuln.id } },
-        create: {
-          tenantId: t.id,
-          assetId: aid,
-          vulnerabilityId: vuln.id,
-          detectedAt: new Date(v.observed_at),
-          source: v.provenance,
-        },
-        update: {},
-      });
-    }
-    for (const g of ref.groups ?? []) {
-      const gid = nodeIds.group(t.id, g.name);
-      await db.group.upsert({
-        where: { id: gid },
-        create: { id: gid, tenantId: t.id, sid: g.sid, name: g.name, privileged: g.privileged ?? false },
-        update: {},
-      });
-      for (const m of g.members) {
-        const mid = idFor('membership', t.id, g.name, m.member, m.valid_from);
-        const ident = ref.identities.find(
-          (i) => `${i.domain ?? ''}\\${i.sam}`.toLowerCase() === m.member.toLowerCase(),
-        );
-        if (!ident) continue;
-        const data = {
-          tenantId: t.id,
-          groupId: gid,
-          identityId: identityId(t.id, ident.sid ?? `${ident.domain ?? ''}\\${ident.sam}`),
-          evidence: (m.provenance === 'observed'
-            ? 'OBSERVED'
-            : m.provenance === 'inferred'
-              ? 'INFERRED'
-              : 'POTENTIAL') as 'OBSERVED',
-          source: 'reference',
-          validFrom: new Date(m.valid_from),
-          validUntil: m.valid_to ? new Date(m.valid_to) : null,
-        };
-        await db.groupMembership.upsert({ where: { id: mid }, create: { id: mid, ...data }, update: data });
-      }
-    }
-
-    // Reference part of the graph, through the same outbox the worker reads.
+    // Reference data with the same deterministic ids the resolver and the graph use, written by the same code as the
+    // directory import API. The reference part of the graph goes through the outbox the worker reads, once.
     const already = await db.outboxEvent.count({
       where: { tenantId: t.id, destination: 'graph', aggregateType: 'reference' },
     });
-    if (!already) {
-      const cmds = deriveFromReference(t.id, ref, new Date().toISOString());
-      await db.outboxEvent.createMany({
-        data: cmds.map((c) => ({
-          tenantId: t.id,
-          destination: 'graph' as const,
-          aggregateType: 'reference',
-          aggregateId: t.slug,
-          payload: c as unknown as Prisma.InputJsonValue,
-        })),
-      });
-      log(`${t.slug}: ${ref.identities.length} identities, ${ref.assets.length} assets, ${cmds.length} graph commands`);
-    }
+    const r = await importDirectory(db, db, t.id, ref as DirectoryInput, {
+      source: 'reference',
+      issuedAt: new Date().toISOString(),
+      graph: !already,
+    });
+    if (r.skipped.length) log(`${t.slug}: skipped ${r.skipped.join('; ')}`);
+    if (!already) log(`${t.slug}: ${r.identities} identities, ${r.assets} assets, ${r.graph_commands} graph commands`);
   }
 
   return printed;

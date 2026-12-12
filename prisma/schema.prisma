@@ -445,6 +445,7 @@ model Vulnerability {
   cve         String  @unique
   title       String
   cvss        Float
+  remote      Boolean @default(false) // exploitable over the network
   exploited   Boolean @default(false) // known exploited (KEV)
   description String?
 

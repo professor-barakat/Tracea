@@ -9,7 +9,8 @@ export type Tx = Prisma.TransactionClient;
  * - `app` uses the `tracea_app` role, which has NO BYPASSRLS: every query runs inside `withTenant`, which sets
  *   `app.tenant_id` for the transaction, and Postgres row-level security hides other tenants' rows.
  * - `system` uses the owner role and is only for the few lookups that happen before a tenant is known
- *   (tenant by slug at login, API key by prefix, refresh token by hash) and for migrations/seed. Code review rule:
+ *   (tenant by slug at login, API key by prefix, refresh token by hash), for migrations/seed, and to add a new CVE
+ *   to the shared vulnerability catalog, which belongs to no tenant. Code review rule:
  *   no tenant data is read through `system` after the tenant is known.
  */
 export function createClients(env: Record<string, string | undefined> = process.env) {
@@ -138,3 +139,4 @@ export * from './repo/actions.js';
 export * from './repo/reference.js';
 export * from './repo/graph.js';
 export * from './repo/incidents.js';
+export * from './repo/directory.js';

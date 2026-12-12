@@ -129,3 +129,22 @@ trail with the result of the chain check.
 - Reports are stored in `incident_reports` (tenant-isolated) and are never changed after they are written.
 - Audit entries: `incident.report.requested` and `incident.report.created`.
 - The worker writes reports from the `report` outbox; failures retry and then go to dead letters (§4).
+
+## 15. Directory and vulnerability import
+
+The resolver and the attack graph know accounts, hosts, groups and vulnerabilities from the tenant's reference data.
+An admin keeps it current by sending an export in the same JSON shape as `datasets/reference/<tenant>.json`. Every
+row is an upsert on a stable id, so sending the same export again changes nothing.
+
+- `POST /v1/directory/import` (admin): `identities`, `assets`, `ip_assignments`, `groups` (members are
+  `DOMAIN\name` for an account or a group name for a nested group), `local_admins`, `network_reachability`, and
+  optionally `vulnerabilities`. A host is named by its `asset_key` or its hostname.
+- `POST /v1/vulnerabilities/import` (admin): `{"vulnerabilities": [{asset, cve, title, cvss, remote, observed_at,
+  remediated_at}]}` from a scanner. A finding with `remediated_at` is kept in the history but leaves the graph.
+- `GET /v1/assets/:id/vulnerabilities` (viewer): one host's findings, newest first.
+- The answer counts what was written and lists what was skipped (an unknown host or member is never guessed).
+- Members of a privileged group, directly or through nested groups, are marked privileged in the database and the
+  graph, which raises risk scores and puts their accounts under the crown-jewel approval rule.
+- The CVE catalog is shared by all tenants: an import may add a new CVE but never changes an existing one.
+- Audit entries: `directory.import` and `vulnerabilities.import`, with the counts.
+- The graph changes arrive through the outbox like any other graph update (§4 for failures).

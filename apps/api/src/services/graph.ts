@@ -4,6 +4,7 @@ import {
   CLASS_RANK,
   incidentNodeIds,
   isCrownJewel,
+  predictNextSteps,
   type Graph,
   type IncidentDraft,
 } from '@tracea/domain';
@@ -121,5 +122,10 @@ export class GraphService {
       paths_truncated: a.pathsTruncated,
       blast: { ...a.blast, names: Object.fromEntries((a.blast.reached ?? []).map((r) => [r.id, name(r.id)])) },
     };
+  }
+
+  async predict(tenantId: string, draft: IncidentDraft, potential: boolean) {
+    const g = await this.get(tenantId);
+    return predictNextSteps(g, draft, { potential });
   }
 }

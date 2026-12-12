@@ -714,3 +714,46 @@ ul.plain li {
 .narrative li {
   margin-bottom: 6px;
 }
+
+/* Next-step prediction */
+.predict-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.predict-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+ul.predict-list {
+  list-style: none;
+  padding-left: 0;
+}
+.predict-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.likelihood {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.likelihood .track {
+  display: inline-block;
+  width: 80px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.likelihood .bar {
+  display: block;
+  height: 100%;
+  background: var(--critical);
+}
+.action-line {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}

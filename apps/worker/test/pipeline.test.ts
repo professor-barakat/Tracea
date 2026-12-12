@@ -117,6 +117,12 @@ run('worker pipeline on APT29 day 1', () => {
         .filter((a) => a.targetLabel.toUpperCase().includes('NEWYORK'))
         .every((a) => a.status === 'awaiting_approval'),
     ).toBe(true);
+    // Next-step prediction adds pre-emptive actions through the same policy, never twice for the same target.
+    const all = await withTenant(app, tenantId, (tx) => tx.responseAction.findMany({ where: { tenantId } }));
+    const pre = all.filter((a) => a.playbookId === 'PB_PREEMPT_NEXT_STEP@1');
+    expect(pre.length).toBeGreaterThan(0);
+    expect(pre.every((a) => a.reason.startsWith('Pre-empt the next step'))).toBe(true);
+    expect(new Set(all.map((a) => a.idempotencyKey)).size).toBe(all.length);
   });
 
   it('turns grounded AI recommendations into actions through the same policy', async () => {

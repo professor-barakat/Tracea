@@ -530,6 +530,57 @@ export function incidentRoutes(f: FastifyInstance, d: Deps) {
   );
 
   f.get(
+    '/v1/incidents/:id/prediction',
+    {
+      preHandler: requireUser('viewer'),
+      schema: {
+        params: idParam,
+        querystring: {
+          type: 'object',
+          properties: { potential: { type: 'boolean', default: true } },
+        },
+      },
+    },
+    async (req) => {
+      const p = user(req);
+      const { id } = req.params as { id: string };
+      const q = req.query as { potential: boolean };
+      const { draft, actions } = await withTenant(d.app, p.tenantId, async (tx) => ({
+        draft: await incidentDraft(tx, p.tenantId, id),
+        actions: await tx.responseAction.findMany({
+          where: { tenantId: p.tenantId, incidentId: id, playbookId: { startsWith: 'PB_PREEMPT_NEXT_STEP' } },
+          orderBy: { createdAt: 'asc' },
+          select: {
+            id: true,
+            actionType: true,
+            targetLabel: true,
+            status: true,
+            mode: true,
+            riskLevel: true,
+            reason: true,
+            createdAt: true,
+          },
+        }),
+      }));
+      if (!draft) throw notFound('incident');
+      const prediction = await d.graph.predict(p.tenantId, draft, q.potential);
+      return {
+        ...prediction,
+        actions: actions.map((a) => ({
+          id: a.id,
+          action_type: a.actionType,
+          target: a.targetLabel,
+          status: a.status,
+          mode: a.mode,
+          risk_level: a.riskLevel,
+          reason: a.reason,
+          created_at: a.createdAt,
+        })),
+      };
+    },
+  );
+
+  f.get(
     '/v1/incidents/:id/analysis',
     {
       preHandler: requireUser('viewer'),

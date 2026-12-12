@@ -20,6 +20,7 @@ export * from './graph/graph.js';
 export * from './graph/derive.js';
 export * from './graph/paths.js';
 export * from './graph/replay.js';
+export * from './predict/next-step.js';
 export * from './risk/score.js';
 export * from './risk/analyze.js';
 export type {

@@ -187,6 +187,10 @@ run('TRACEA API', () => {
     expect(moments.length).toBeGreaterThan(1);
     expect(moments.map((m) => m.at)).toEqual([...moments.map((m) => m.at)].sort());
     expect(moments.at(-1)!.totals.events).toBe(tl.body.total);
+    const pr = await call('GET', `/v1/incidents/${incidentId}/prediction`, 'viewer');
+    expect(pr.status).toBe(200);
+    expect((pr.body.foothold as unknown[]).length).toBeGreaterThan(0);
+    expect((pr.body.techniques as unknown[]).length).toBeGreaterThan(0);
     const plain = await call('GET', `/v1/incidents/${incidentId}/analysis`, 'viewer');
     const whatIf = await call('GET', `/v1/incidents/${incidentId}/analysis?what_if=true`, 'viewer');
     expect((whatIf.body.paths as unknown[]).length).toBeGreaterThanOrEqual((plain.body.paths as unknown[]).length);

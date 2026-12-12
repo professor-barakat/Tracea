@@ -248,3 +248,31 @@ export interface ReplayView extends Omit<Subgraph, 'truncated'> {
   background_nodes: string[];
   moments: ReplayMoment[];
 }
+
+export interface PredictionView {
+  version: string;
+  foothold: { id: string; name: string; label: string; crown_jewel: boolean }[];
+  targets: {
+    id: string;
+    label: 'Asset' | 'Identity';
+    name: string;
+    likelihood: number;
+    crown_jewel: boolean;
+    names: string[];
+    hops: { via: string; evidence_class: EvidenceClass; confidence: number; derivation: string | null }[];
+    why: string;
+  }[];
+  techniques: { technique_id: string; name: string; tactic: string; likelihood: number; because: string[] }[];
+  next_tactics: string[];
+  preemptive: { action: string; target: { label: string }; reason: string; for_target: string }[];
+  actions: {
+    id: string;
+    action_type: string;
+    target: string;
+    status: string;
+    mode: string;
+    risk_level: string;
+    reason: string;
+    created_at: string;
+  }[];
+}

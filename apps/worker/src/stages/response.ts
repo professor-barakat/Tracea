@@ -4,6 +4,8 @@ import {
   buildResponseContext,
   planResponse,
   policyFor,
+  predictNextSteps,
+  preemptiveProposals,
   respond,
   SimulatedExecutor,
   type ActionRecord,
@@ -44,6 +46,20 @@ export async function respondToIncident(
       const events = new Map(evRows.map((r) => [r.id, r.document as unknown as NormalizedEvent]));
       const ctx = buildResponseContext(g, draft, events, inc.riskScore ?? 0);
       const proposals = planResponse(ctx, policy, 'system');
+      // Next-step prediction: cut the move the attacker is most likely to make next (PREDICT_ACTIONS=auto|propose|off).
+      const predictMode = (d.env.PREDICT_ACTIONS ?? 'auto').toLowerCase();
+      if (predictMode !== 'off') {
+        const planned = new Set(proposals.map((p) => p.idempotencyKey));
+        const prediction = predictNextSteps(g, draft);
+        for (const p of preemptiveProposals(incidentId, prediction, policy, inc.riskScore ?? 0, ctx.evidence)) {
+          if (planned.has(p.idempotencyKey)) continue;
+          if (predictMode === 'propose' && p.mode === 'auto') {
+            p.mode = 'approval_required';
+            p.modeReason = 'PREDICT_ACTIONS=propose: a person approves pre-emptive actions';
+          }
+          proposals.push(p);
+        }
+      }
       const prior = await tx.responseAction.findMany({ where: { tenantId, incidentId }, include: { approvals: true } });
       const existing = new Map<string, ActionRecord>(prior.map((r) => [r.idempotencyKey, toRecord(r)]));
       const before = new Map([...existing].map(([k, a]) => [k, a.status]));

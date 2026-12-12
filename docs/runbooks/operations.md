@@ -64,3 +64,11 @@ the outbox log (in memory), and Neo4j can be rebuilt by requeueing graph rows.
 
 ## 9. Reset a demo
 `pnpm prisma migrate reset --force` (drops everything), then migrate and seed again. Never on a real deployment.
+
+## 10. Web console
+- Dev: `pnpm --filter @tracea/web dev` → http://localhost:5173 (proxies `/v1` to the API on :3000).
+- Docker: part of `--profile app`, served by nginx on http://localhost:8080 with `/v1` proxied to the API.
+- Sign in with a seeded user (`admin|soc.manager|analyst|viewer@<tenant>.local`, password from `SEED_PASSWORD`).
+- The browser keeps the access token in memory and the refresh token in the tab's session storage: closing the tab
+  signs out.
+- Live UI check against real data: `TRACEA_UI_E2E_URL=http://localhost:3000 TRACEA_UI_E2E_PASSWORD=… pnpm --filter @tracea/web test`.

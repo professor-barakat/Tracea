@@ -169,7 +169,9 @@ run('TRACEA API', () => {
     const list = await call('GET', '/v1/incidents?open=true', 'viewer');
     expect(list.status).toBe(200);
     expect(list.body.items!.length).toBeGreaterThanOrEqual(1);
-    const top = list.body.items![0]!;
+    // Several incidents can open; the one under test is the pbeesly intrusion, whatever its number.
+    const items = list.body.items!;
+    const top = items.find((i) => String(i.title).toLowerCase().includes('pbeesly')) ?? items[0]!;
     incidentId = String(top.id);
     expect(top.severity).toBe('critical');
     const det = await call('GET', `/v1/incidents/${incidentId}`, 'viewer');

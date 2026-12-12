@@ -269,12 +269,7 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "raw_event_id",
-        "normalizer",
-        "normalizer_version",
-        "mapping_version"
-      ],
+      "required": ["raw_event_id", "normalizer", "normalizer_version", "mapping_version"],
       "properties": {
         "raw_event_id": { "$ref": "#/$defs/uuid" },
         "normalizer": { "type": "string" },

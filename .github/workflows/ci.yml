@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.4-alpine
+        env:
+          POSTGRES_USER: tracea
+          POSTGRES_PASSWORD: tracea
+          POSTGRES_DB: tracea
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U tracea" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://tracea:tracea@localhost:5432/tracea?schema=public
+      APP_DATABASE_URL: postgresql://tracea_app:tracea_app@localhost:5432/tracea?schema=public
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-only-not-a-secret-ci-only-not-a-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Create runtime role
+        run: PGPASSWORD=tracea psql -h localhost -U tracea -d tracea -c "CREATE ROLE tracea_app LOGIN PASSWORD 'tracea_app' NOBYPASSRLS;"
+      - run: pnpm db:generate
+      - run: pnpm db:migrate
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:integration
+      - run: pnpm build
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema pytest
+      - run: python -m pytest -q packages/contracts/python
+      - run: python datasets/scripts/check_test_freeze.py

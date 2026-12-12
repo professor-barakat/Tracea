@@ -5,14 +5,7 @@
   "description": "Message from Postgres (via outbox, destination=neo4j) to the graph projector. Postgres is the source of truth; Neo4j is a rebuildable projection. Every command is idempotent: MERGE on id, never on hostname/IP/username.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "command_id",
-    "tenant_id",
-    "kind",
-    "projection_version",
-    "issued_at"
-  ],
+  "required": ["schema_version", "command_id", "tenant_id", "kind", "projection_version", "issued_at"],
   "properties": {
     "schema_version": { "const": "1.0" },
     "command_id": { "$ref": "#/$defs/uuid" },
@@ -24,13 +17,7 @@
     },
     "issued_at": { "type": "string", "format": "date-time" },
     "kind": {
-      "enum": [
-        "upsert_node",
-        "upsert_edge",
-        "retire_edge",
-        "delete_node",
-        "rebuild_tenant"
-      ]
+      "enum": ["upsert_node", "upsert_edge", "retire_edge", "delete_node", "rebuild_tenant"]
     },
     "node": { "$ref": "#/$defs/node" },
     "edge": { "$ref": "#/$defs/edge" }
@@ -85,15 +72,7 @@
     "edge": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "type",
-        "from",
-        "to",
-        "evidence_class",
-        "first_seen",
-        "last_seen",
-        "evidence_refs"
-      ],
+      "required": ["type", "from", "to", "evidence_class", "first_seen", "last_seen", "evidence_refs"],
       "properties": {
         "type": {
           "enum": [

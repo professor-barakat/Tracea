@@ -12,11 +12,12 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm -r --if-present test",
+    "test": "pnpm -r --if-present test && vitest run --root . test/unit --passWithNoTests",
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "test:integration": "vitest run --root . test/integration"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -35,5 +36,6 @@
   },
   "dependencies": {
     "@prisma/client": "^6.19.3"
-  }
+  },
+  "type": "module"
 }

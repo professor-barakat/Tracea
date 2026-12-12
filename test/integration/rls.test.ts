@@ -13,7 +13,10 @@ run('row-level security', () => {
   const b = randomUUID();
 
   beforeAll(async () => {
-    for (const [id, slug] of [[a, `rls-a-${a.slice(0, 8)}`], [b, `rls-b-${b.slice(0, 8)}`]] as const) {
+    for (const [id, slug] of [
+      [a, `rls-a-${a.slice(0, 8)}`],
+      [b, `rls-b-${b.slice(0, 8)}`],
+    ] as const) {
       await owner.tenant.create({ data: { id, slug, name: slug } });
       await owner.asset.create({ data: { tenantId: id, hostname: 'SAMEHOST' } });
     }
@@ -25,7 +28,10 @@ run('row-level security', () => {
     await app.$disconnect();
   });
 
-  const asTenant = <T>(tenant: string, fn: (tx: Omit<PrismaClient, '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'>) => Promise<T>) =>
+  const asTenant = <T>(
+    tenant: string,
+    fn: (tx: Omit<PrismaClient, '$connect' | '$disconnect' | '$on' | '$transaction' | '$extends'>) => Promise<T>,
+  ) =>
     app.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT set_config('app.tenant_id', ${tenant}, true)`;
       return fn(tx);
@@ -43,6 +49,8 @@ run('row-level security', () => {
   });
   it('audit_log is append-only', async () => {
     await owner.auditLog.create({ data: { tenantId: a, actorType: 'system', action: 'test', hash: 'h' } });
-    await expect(owner.$executeRaw`UPDATE audit_log SET action = 'x' WHERE tenant_id = ${a}::uuid`).rejects.toThrow(/append-only/);
+    await expect(owner.$executeRaw`UPDATE audit_log SET action = 'x' WHERE tenant_id = ${a}::uuid`).rejects.toThrow(
+      /append-only/,
+    );
   });
 });

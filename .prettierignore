@@ -1,0 +1,5 @@
+datasets/
+pnpm-lock.yaml
+**/dist/
+prisma/migrations/
+*.md

@@ -25,12 +25,38 @@ export type IngestionEnvelope = SingleEnvelope | BatchEnvelope;
 export const isBatch = (e: IngestionEnvelope): e is BatchEnvelope => 'events' in e;
 
 export type SourceType =
-  | 'edr' | 'windows_security' | 'powershell' | 'windows_system' | 'ids' | 'ndr' | 'siem' | 'ad' | 'vulnerability' | 'other';
+  | 'edr'
+  | 'windows_security'
+  | 'powershell'
+  | 'windows_system'
+  | 'ids'
+  | 'ndr'
+  | 'siem'
+  | 'ad'
+  | 'vulnerability'
+  | 'other';
 
 export type EventCategory =
-  | 'process' | 'network' | 'authentication' | 'account_change' | 'group_change' | 'file' | 'registry' | 'dns'
-  | 'script' | 'service' | 'share_access' | 'kerberos' | 'remote_thread' | 'credential_access' | 'wmi'
-  | 'scheduled_task' | 'audit_policy' | 'detection' | 'vulnerability' | 'other';
+  | 'process'
+  | 'network'
+  | 'authentication'
+  | 'account_change'
+  | 'group_change'
+  | 'file'
+  | 'registry'
+  | 'dns'
+  | 'script'
+  | 'service'
+  | 'share_access'
+  | 'kerberos'
+  | 'remote_thread'
+  | 'credential_access'
+  | 'wmi'
+  | 'scheduled_task'
+  | 'audit_policy'
+  | 'detection'
+  | 'vulnerability'
+  | 'other';
 
 export type SeverityLabel = 'info' | 'low' | 'medium' | 'high' | 'critical';
 
@@ -129,7 +155,12 @@ export interface NormalizedEvent {
   } | null;
   group?: { name?: string | null; sid?: string | null; domain?: string | null } | null;
   service?: { name?: string | null; image?: string | null; start_type?: string | null; account?: string | null } | null;
-  script?: { text?: string | null; length?: number | null; truncated?: boolean; script_block_id?: string | null } | null;
+  script?: {
+    text?: string | null;
+    length?: number | null;
+    truncated?: boolean;
+    script_block_id?: string | null;
+  } | null;
   technique_refs: TechniqueRef[];
   duplicate_of?: Uuid | null;
   provenance: {
@@ -146,15 +177,32 @@ export interface NormalizedEvent {
 }
 
 export type NodeLabel =
-  | 'Identity' | 'Asset' | 'Group' | 'Process' | 'Incident' | 'Technique' | 'Vulnerability' | 'IpAddress' | 'NetworkZone';
+  'Identity' | 'Asset' | 'Group' | 'Process' | 'Incident' | 'Technique' | 'Vulnerability' | 'IpAddress' | 'NetworkZone';
 export type EdgeType =
-  | 'LOGGED_ON_TO' | 'AUTHENTICATED_TO' | 'ADMIN_TO' | 'MEMBER_OF' | 'HAS_SESSION' | 'CONNECTED_TO' | 'EXECUTED_ON'
-  | 'SPAWNED' | 'CAN_REACH' | 'HAS_VULNERABILITY' | 'ASSIGNED_IP' | 'IN_ZONE' | 'INVOLVES' | 'USES_TECHNIQUE'
+  | 'LOGGED_ON_TO'
+  | 'AUTHENTICATED_TO'
+  | 'ADMIN_TO'
+  | 'MEMBER_OF'
+  | 'HAS_SESSION'
+  | 'CONNECTED_TO'
+  | 'EXECUTED_ON'
+  | 'SPAWNED'
+  | 'CAN_REACH'
+  | 'HAS_VULNERABILITY'
+  | 'ASSIGNED_IP'
+  | 'IN_ZONE'
+  | 'INVOLVES'
+  | 'USES_TECHNIQUE'
   | 'CREATED_ACCOUNT';
 export type EvidenceClass = 'OBSERVED' | 'INFERRED' | 'POTENTIAL' | 'UNKNOWN';
 
-export interface GraphNodeRef { label: NodeLabel; id: Uuid }
-export interface GraphNode extends GraphNodeRef { properties?: Record<string, string | number | boolean | null | unknown[]> }
+export interface GraphNodeRef {
+  label: NodeLabel;
+  id: Uuid;
+}
+export interface GraphNode extends GraphNodeRef {
+  properties?: Record<string, string | number | boolean | null | unknown[]>;
+}
 export interface GraphEdge {
   type: EdgeType;
   from: GraphNodeRef;

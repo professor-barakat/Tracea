@@ -6,7 +6,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "seed": "tsx src/seed.ts",
-    "replay": "tsx src/replay.ts"
+    "replay": "tsx src/replay.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@tracea/contracts": "workspace:*",

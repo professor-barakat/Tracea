@@ -1,8 +1,10 @@
+import { writeFileSync } from 'node:fs';
 import { createClients } from '@tracea/db';
 import { makeDeps } from './deps.js';
 import { drain, tick } from './runner.js';
 import { neo4jProjector, type Projector } from './stages/graph.js';
 import { sweep } from './stages/sweeper.js';
+import { replayDeadLetters } from './outbox.js';
 import type { Destination } from './outbox.js';
 
 const env = process.env;
@@ -20,7 +22,11 @@ const stop = () => {
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
 
-if (process.argv.includes('--once')) {
+const dlIdx = process.argv.indexOf('--replay-dead-letters');
+if (dlIdx > 0) {
+  const queue = process.argv[dlIdx + 1]?.startsWith('--') ? undefined : process.argv[dlIdx + 1];
+  deps.log.info({ queue: queue ?? 'all', replayed: await replayDeadLetters(system, queue) }, 'dead letters requeued');
+} else if (process.argv.includes('--once')) {
   deps.log.info({ ...(await drain(deps, { projector })) }, 'drained');
 } else {
   const POLL_MS = Number(env.WORKER_POLL_MS ?? 500);
@@ -28,7 +34,18 @@ if (process.argv.includes('--once')) {
   let lastSweep = 0;
   const dests: Destination[] = ['normalize', 'correlate', 'graph', 'risk', 'response', 'ai'];
   deps.log.info({ poll_ms: POLL_MS, graph_backend: projector ? 'neo4j' : 'memory' }, 'worker started');
+  // Heartbeat for the container healthcheck: the file's mtime is the last loop the worker finished.
+  const HEARTBEAT = env.WORKER_HEARTBEAT_FILE ?? '/tmp/tracea-worker.alive';
+  let lastBeat = 0;
   while (!stopping) {
+    if (Date.now() - lastBeat > 5000) {
+      lastBeat = Date.now();
+      try {
+        writeFileSync(HEARTBEAT, String(lastBeat));
+      } catch {
+        /* read-only filesystem: healthcheck just won't pass */
+      }
+    }
     let n = 0;
     for (const dest of dests) n += await tick(deps, dest, { projector });
     if (Date.now() - lastSweep > SWEEP_MS) {

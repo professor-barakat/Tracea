@@ -1,17 +1,29 @@
-# TRACEA local stack (BE-05). `docker compose up -d` starts the data stores; `--profile app` adds the services,
-# `--profile ai` adds a local Ollama. Images are pinned; every service has a healthcheck.
+# TRACEA local stack (BE-05).
+#   docker compose up -d                      Postgres only (enough for tests and `pnpm dev`)
+#   docker compose --profile app up -d        + migrate, api, worker, web
+#   docker compose run --rm seed              demo tenants, users and reference data (prints API keys once)
+#   docker compose --profile graph up -d      + Neo4j, then set GRAPH_BACKEND=neo4j (optional, ADR-0010)
+#   docker compose --profile ai up -d         + local Ollama for the AI service
+# Images are pinned; every long-running service has a healthcheck.
 name: tracea
 
 x-app-env: &app-env
   DATABASE_URL: postgresql://tracea:${POSTGRES_PASSWORD}@postgres:5432/tracea?schema=public
   APP_DATABASE_URL: postgresql://tracea_app:${APP_DB_PASSWORD}@postgres:5432/tracea?schema=public
-  REDIS_URL: redis://redis:6379
-  NEO4J_URL: bolt://neo4j:7687
+  GRAPH_BACKEND: ${GRAPH_BACKEND:-memory}
+  NEO4J_URI: bolt://neo4j:7687
   NEO4J_USER: neo4j
   NEO4J_PASSWORD: ${NEO4J_PASSWORD}
   JWT_SECRET: ${JWT_SECRET}
   AI_SERVICE_URL: http://ai-service:8000
   LOG_LEVEL: ${LOG_LEVEL:-info}
+  RESPONSE_MODE_LOW: ${RESPONSE_MODE_LOW:-auto}
+  RESPONSE_MODE_MEDIUM: ${RESPONSE_MODE_MEDIUM:-auto}
+  RESPONSE_MODE_HIGH: ${RESPONSE_MODE_HIGH:-approval_required}
+  RESPONSE_MODE_CRITICAL: ${RESPONSE_MODE_CRITICAL:-approval_required}
+  RESPONSE_CROWN_JEWELS_NEED_APPROVAL: ${RESPONSE_CROWN_JEWELS_NEED_APPROVAL:-true}
+  RESPONSE_AUTO_MIN_RISK: ${RESPONSE_AUTO_MIN_RISK:-60}
+  RESPONSE_KILL_SWITCH: ${RESPONSE_KILL_SWITCH:-false}
 
 services:
   postgres:
@@ -31,20 +43,8 @@ services:
       timeout: 5s
       retries: 20
 
-  redis:
-    image: redis:7.4-alpine
-    # AOF on and noeviction: BullMQ jobs must never be silently dropped.
-    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
-    volumes:
-      - redisdata:/data
-    ports: ['127.0.0.1:6379:6379']
-    healthcheck:
-      test: ['CMD', 'redis-cli', 'ping']
-      interval: 5s
-      timeout: 5s
-      retries: 20
-
   neo4j:
+    profiles: [graph]
     image: neo4j:5.24.2-community
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
@@ -60,17 +60,41 @@ services:
       timeout: 10s
       retries: 30
 
-  api:
+  migrate:
     profiles: [app]
     build: { context: ., dockerfile: apps/api/Dockerfile }
+    image: tracea-api
     environment: *app-env
-    ports: ['127.0.0.1:3000:3000']
+    command: ['node_modules/.bin/prisma', 'migrate', 'deploy']
     depends_on:
       postgres: { condition: service_healthy }
-      redis: { condition: service_healthy }
-      neo4j: { condition: service_healthy }
+
+  seed:
+    profiles: [tools]
+    image: tracea-api
+    environment:
+      <<: *app-env
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+    command: ['node_modules/.bin/tsx', 'packages/scripts/src/seed.ts']
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    profiles: [app]
+    image: tracea-api
+    environment: *app-env
+    ports: ['127.0.0.1:3000:3000']
+    restart: unless-stopped
+    depends_on:
+      migrate: { condition: service_completed_successfully }
     healthcheck:
-      test: ['CMD', 'wget', '-qO-', 'http://localhost:3000/health/ready']
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
       interval: 10s
       timeout: 5s
       retries: 20
@@ -79,16 +103,24 @@ services:
     profiles: [app]
     build: { context: ., dockerfile: apps/worker/Dockerfile }
     environment: *app-env
+    restart: unless-stopped
     depends_on:
-      api: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
     healthcheck:
-      test: ['CMD', 'wget', '-qO-', 'http://localhost:3001/health']
-      interval: 10s
+      # The worker has no HTTP port; it touches this file on every loop.
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "process.exit(Date.now()-require('fs').statSync('/tmp/tracea-worker.alive').mtimeMs<60000?0:1)",
+        ]
+      interval: 15s
       timeout: 5s
-      retries: 20
+      retries: 10
 
   ai-service:
-    profiles: [app]
+    profiles: [ai-service]
     build: { context: apps/ai-service }
     environment:
       AI_PROVIDER: ${AI_PROVIDER:-rules}
@@ -126,6 +158,5 @@ services:
 
 volumes:
   pgdata:
-  redisdata:
   neo4jdata:
   ollamadata:

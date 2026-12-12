@@ -21,8 +21,8 @@ Decision record: [ADR-0006](../docs/decisions/0006-dataset.md).
 
 ## Replaying into TRACEA
 ```bash
-pnpm --filter @tracea/scripts replay -- --tenant dmevals --source sysmon-dmevals \
-  --file datasets/curated/apt29-day1/windows.jsonl.gz --rebase-to now
+TRACEA_API_KEY=<key printed by the seed> pnpm replay \
+  --file ../../datasets/curated/apt29-day1/windows.jsonl.gz --rebase-to now [--speed 10] [--url http://localhost:3000]
 ```
 The replay tool sends events through the public ingestion API, exactly like a real source.
 
@@ -31,3 +31,8 @@ OTRF Security-Datasets is MIT licensed (Copyright (c) 2021 Open Threat Research 
 
 ## Warning
 The raw data contains lab credentials typed on command lines (for example PsExec `-p`). They are from a public lab, but TRACEA treats them as secrets and redacts them during normalization.
+
+## Known quirk: Zeek clock
+The APT29 Zeek sensor's clock was about two days behind the Windows hosts (Zeek `ts` starts on 2020-04-30, Sysmon
+`UtcTime` on 2020-05-02). Replay each file with `--rebase-to now`, which aligns each file's first record to the same
+moment; network-to-host joins in TRACEA use time windows and the IP assignment history, not exact timestamps.

@@ -1,0 +1,66 @@
+# TRACEA operations runbook
+
+Everything here works the same on a laptop (`pnpm`) and with Docker (`docker compose`). Commands assume the repo root
+and a filled-in `.env` (copy `.env.example`).
+
+## 1. Start the stack
+| Step | Local (no Docker) | Docker |
+|---|---|---|
+| Database | `sudo service postgresql start` and run `scripts/db/init-roles.sh` once | `docker compose up -d` |
+| Migrations | `pnpm db:migrate` | runs automatically (`migrate` service) |
+| Build shared packages | `pnpm -r build` | done in the image |
+| API | `pnpm --filter @tracea/api dev` (port 3000) | `docker compose --profile app up -d` |
+| Worker | `pnpm --filter @tracea/worker dev` | same as above |
+| Demo data | `SEED_PASSWORD=… pnpm db:seed` | `SEED_PASSWORD=… docker compose run --rm seed` |
+
+The seed prints one ingestion API key per tenant **once**. Keep it somewhere safe; only its hash is stored.
+
+Check: `curl localhost:3000/ready` returns `{"status":"ready"}`; the API docs are at `http://localhost:3000/docs`.
+
+## 2. Run the APT29 demo
+```bash
+TRACEA_API_KEY=<dmevals key> pnpm replay --file ../../datasets/curated/apt29-day1/windows.jsonl.gz --rebase-to now
+TRACEA_API_KEY=<dmevals key> pnpm replay --file ../../datasets/curated/apt29-day1/zeek.jsonl.gz --rebase-to now
+```
+`--rebase-to now` moves the first event to the current time so incidents look live. `--speed 20` replays at 20× real
+time instead of all at once (good for a live demo). A second replay of the same file adds nothing: every record keeps
+a stable id. Expect one critical incident on SCRANTON within a minute, with automatic containment actions.
+
+## 3. Health and metrics
+- `GET /health` (process up), `GET /ready` (database reachable), `GET /metrics` (Prometheus text).
+- Watch `tracea_outbox_rows{status="pending"}`, `tracea_outbox_oldest_pending_seconds` and `tracea_dead_letters`. A growing oldest
+  pending age means the worker is stopped or stuck; check its logs (JSON lines, one per batch).
+- The Docker worker touches `/tmp/tracea-worker.alive` every loop; its healthcheck fails if the file is older than 60 s.
+
+## 4. Dead letters
+A pipeline row that fails 5 times (with exponential backoff) is marked `failed` and copied to `dead_letters` with the
+error. Nothing is lost.
+1. Find the cause: `SELECT queue, error, count(*) FROM dead_letters WHERE replayed_at IS NULL GROUP BY 1,2;`
+2. Fix it (bad normalizer, missing reference data, database outage…).
+3. Requeue: `pnpm --filter @tracea/worker exec tsx src/main.ts --replay-dead-letters [normalize|correlate|graph|risk|response]`
+   (Docker: `docker compose run --rm worker node apps/worker/dist/main.js --replay-dead-letters`).
+Every stage is idempotent, so requeueing a row that partly succeeded is safe.
+
+## 5. Rotate an ingestion API key
+1. Admin: `POST /v1/sources/{source_id}/keys` → new key (shown once).
+2. Put the new key in the collector or replay command and check events still arrive (`last_used_at` on
+   `GET /v1/sources`).
+3. `DELETE /v1/keys/{old_key_id}`. The old key is refused at once. Both actions are in the audit log.
+If a key leaked, skip step 2 and revoke first.
+
+## 6. Stop automatic response (kill switch)
+- Whole deployment: set `RESPONSE_KILL_SWITCH=true` and restart the worker and API. Every new action becomes manual;
+  actions already awaiting approval stay as they are.
+- One tenant: admin `PUT /v1/settings/response` with `{"killSwitch": true}` (no restart needed).
+- Undo a contained action: `POST /v1/actions/{id}/rollback` (analyst or above). Simulated actions all have a rollback.
+
+## 7. Audit log
+`GET /v1/audit/verify` recomputes the hash chain. `intact: false` with a `first_broken_id` means a row was changed or
+removed outside the API: stop, keep a database dump, and compare the row with the previous backup.
+
+## 8. Backups
+`pg_dump -Fc "$DATABASE_URL_WITHOUT_QUERY" > tracea-$(date +%F).dump` daily. The graph needs no backup: it is rebuilt from
+the outbox log (in memory), and Neo4j can be rebuilt by requeueing graph rows.
+
+## 9. Reset a demo
+`pnpm prisma migrate reset --force` (drops everything), then migrate and seed again. Never on a real deployment.

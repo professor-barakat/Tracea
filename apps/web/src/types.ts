@@ -229,3 +229,22 @@ export interface AiView {
   };
   actions?: { id: string; action_type: string; target_id: string; status: string }[];
 }
+
+export interface ReplayMoment {
+  index: number;
+  at: string;
+  new_edges: string[];
+  new_nodes: string[];
+  events: { id: string; time: string; summary: string; host: string | null; techniques: string[]; role?: string }[];
+  totals: { nodes: number; edges: number; events: number; hosts: number; techniques: number };
+}
+
+export interface ReplayView extends Omit<Subgraph, 'truncated'> {
+  truncated: boolean;
+  start: string | null;
+  end: string | null;
+  bucket_ms: number;
+  background_edges: string[];
+  background_nodes: string[];
+  moments: ReplayMoment[];
+}

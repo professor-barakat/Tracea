@@ -5,7 +5,7 @@ import { Safe, plain } from '../../text';
 import type { GraphEdge, GraphNode, Subgraph } from '../../types';
 import { ClassBadge, EVIDENCE_HELP, ErrorLine } from '../../components/ui';
 
-const SHAPE: Record<string, string> = {
+export const SHAPE: Record<string, string> = {
   Asset: 'round-rectangle',
   Identity: 'ellipse',
   Group: 'hexagon',
@@ -108,8 +108,6 @@ function Cy({ graph, onSelect }: { graph: Subgraph; onSelect: (s: { node?: Graph
     if (!ref.current) return;
     const nodes = new Map(graph.nodes.map((n) => [n.id, n]));
     const edges = new Map(graph.edges.map((e) => [e.id, e]));
-    const css = getComputedStyle(document.documentElement);
-    const c = (v: string) => css.getPropertyValue(v).trim() || '#888';
     cy.current = cytoscape({
       container: ref.current,
       elements: [
@@ -124,51 +122,7 @@ function Cy({ graph, onSelect }: { graph: Subgraph; onSelect: (s: { node?: Graph
             classes: e.evidence_class,
           })),
       ],
-      style: [
-        {
-          selector: 'node',
-          style: {
-            label: 'data(label)',
-            'text-wrap': 'wrap',
-            'font-size': 9,
-            color: c('--text'),
-            'text-valign': 'bottom',
-            'text-margin-y': 4,
-            'background-color': c('--node'),
-            width: 26,
-            height: 26,
-            shape: ((el: cytoscape.NodeSingular) => SHAPE[el.data('kind') as string] ?? 'ellipse') as never,
-          },
-        },
-        {
-          selector: 'node.inc',
-          style: { 'background-color': c('--accent'), 'border-width': 2, 'border-color': c('--text') },
-        },
-        { selector: 'node.cj', style: { 'border-width': 4, 'border-color': c('--critical') } },
-        {
-          selector: 'edge',
-          style: {
-            width: 1.5,
-            'curve-style': 'bezier',
-            'target-arrow-shape': 'triangle',
-            'arrow-scale': 0.7,
-            label: 'data(label)',
-            'font-size': 7,
-            color: c('--muted'),
-            'line-color': c('--observed'),
-            'target-arrow-color': c('--observed'),
-          },
-        },
-        {
-          selector: 'edge.INFERRED',
-          style: { 'line-style': 'dashed', 'line-color': c('--inferred'), 'target-arrow-color': c('--inferred') },
-        },
-        {
-          selector: 'edge.POTENTIAL',
-          style: { 'line-style': 'dotted', 'line-color': c('--potential'), 'target-arrow-color': c('--potential') },
-        },
-        { selector: ':selected', style: { 'overlay-opacity': 0.25, 'overlay-color': c('--accent') } },
-      ],
+      style: graphStyle(),
       layout: {
         name: 'cose',
         animate: false,
@@ -182,4 +136,59 @@ function Cy({ graph, onSelect }: { graph: Subgraph; onSelect: (s: { node?: Graph
     return () => cy.current?.destroy();
   }, [graph, onSelect]);
   return <div ref={ref} className="cy" data-testid="graph" />;
+}
+
+/** Colour from the theme's CSS variables, so the graph follows light and dark mode. */
+export function themeColor(v: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
+}
+
+/** Cytoscape style shared by the attack graph and the time machine. */
+export function graphStyle(): cytoscape.StylesheetJson {
+  const c = themeColor;
+  return [
+    {
+      selector: 'node',
+      style: {
+        label: 'data(label)',
+        'text-wrap': 'wrap',
+        'font-size': 9,
+        color: c('--text'),
+        'text-valign': 'bottom',
+        'text-margin-y': 4,
+        'background-color': c('--node'),
+        width: 26,
+        height: 26,
+        shape: ((el: cytoscape.NodeSingular) => SHAPE[el.data('kind') as string] ?? 'ellipse') as never,
+      },
+    },
+    {
+      selector: 'node.inc',
+      style: { 'background-color': c('--accent'), 'border-width': 2, 'border-color': c('--text') },
+    },
+    { selector: 'node.cj', style: { 'border-width': 4, 'border-color': c('--critical') } },
+    {
+      selector: 'edge',
+      style: {
+        width: 1.5,
+        'curve-style': 'bezier',
+        'target-arrow-shape': 'triangle',
+        'arrow-scale': 0.7,
+        label: 'data(label)',
+        'font-size': 7,
+        color: c('--muted'),
+        'line-color': c('--observed'),
+        'target-arrow-color': c('--observed'),
+      },
+    },
+    {
+      selector: 'edge.INFERRED',
+      style: { 'line-style': 'dashed', 'line-color': c('--inferred'), 'target-arrow-color': c('--inferred') },
+    },
+    {
+      selector: 'edge.POTENTIAL',
+      style: { 'line-style': 'dotted', 'line-color': c('--potential'), 'target-arrow-color': c('--potential') },
+    },
+    { selector: ':selected', style: { 'overlay-opacity': 0.25, 'overlay-color': c('--accent') } },
+  ] as cytoscape.StylesheetJson;
 }

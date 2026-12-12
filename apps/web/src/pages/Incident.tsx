@@ -23,6 +23,7 @@ const NEXT: Record<IncidentStatus, IncidentStatus[]> = {
 };
 // Cytoscape is the largest dependency; load it only when the graph tab opens.
 const GraphTab = lazy(() => import('./incident/Graph').then((m) => ({ default: m.GraphTab })));
+const TimeMachineTab = lazy(() => import('./incident/TimeMachine').then((m) => ({ default: m.TimeMachineTab })));
 const NEEDS_REASON: IncidentStatus[] = ['false_positive', 'resolved', 'closed'];
 
 export function IncidentPage() {
@@ -58,6 +59,7 @@ export function IncidentPage() {
         </NavLink>
         <NavLink to="timeline">Timeline</NavLink>
         <NavLink to="graph">Attack graph</NavLink>
+        <NavLink to="replay">Time machine</NavLink>
         <NavLink to="analysis">Paths & blast radius</NavLink>
         <NavLink to="ai">AI analysis</NavLink>
         <NavLink to="response">Response {pending > 0 && <span className="count">{pending}</span>}</NavLink>
@@ -70,6 +72,14 @@ export function IncidentPage() {
           element={
             <Suspense fallback={<p className="muted">Loading graph…</p>}>
               <GraphTab id={inc.id} />
+            </Suspense>
+          }
+        />
+        <Route
+          path="replay"
+          element={
+            <Suspense fallback={<p className="muted">Loading time machine…</p>}>
+              <TimeMachineTab id={inc.id} />
             </Suspense>
           }
         />

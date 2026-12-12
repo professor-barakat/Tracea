@@ -181,6 +181,12 @@ run('TRACEA API', () => {
     expect(tl.body.items!.length).toBeGreaterThan(10);
     const g = await call('GET', `/v1/incidents/${incidentId}/graph?depth=2`, 'viewer');
     expect((g.body.nodes as unknown[]).length).toBeGreaterThan(2);
+    // Attack time machine: moments in time order, the last one has counted every event.
+    const rp = await call('GET', `/v1/incidents/${incidentId}/replay`, 'viewer');
+    const moments = rp.body.moments as { at: string; totals: { events: number } }[];
+    expect(moments.length).toBeGreaterThan(1);
+    expect(moments.map((m) => m.at)).toEqual([...moments.map((m) => m.at)].sort());
+    expect(moments.at(-1)!.totals.events).toBe(tl.body.total);
     const plain = await call('GET', `/v1/incidents/${incidentId}/analysis`, 'viewer');
     const whatIf = await call('GET', `/v1/incidents/${incidentId}/analysis?what_if=true`, 'viewer');
     expect((whatIf.body.paths as unknown[]).length).toBeGreaterThanOrEqual((plain.body.paths as unknown[]).length);

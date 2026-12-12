@@ -572,6 +572,49 @@ ul.plain li {
 .dot.inc {
   background: var(--accent);
 }
+.dot.fresh {
+  border: 2px solid var(--critical);
+  background: transparent;
+}
+.dot.bg {
+  opacity: 0.35;
+}
+
+/* Attack time machine */
+.tm-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.tm-controls input[type='range'] {
+  flex: 1;
+  min-width: 160px;
+}
+.tm-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.tm-totals b {
+  color: var(--text);
+}
+.tm-events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tm-events li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tm-events li.trigger {
+  border-left: 3px solid var(--critical);
+  padding-left: 6px;
+}
 
 /* Actions */
 .action {

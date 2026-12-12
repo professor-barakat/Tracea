@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { NormalizedEvent } from '@tracea/contracts';
 import { audit, enqueueOutbox, incidentDraft, withTenant, type Prisma } from '@tracea/db';
-import { assertTransition, summarizeEvent, TransitionError, type IncidentStatus } from '@tracea/domain';
+import { assertTransition, buildReplay, summarizeEvent, TransitionError, type IncidentStatus } from '@tracea/domain';
 import type { Deps } from '../context.js';
 import { badRequest, conflict, HttpError, notFound } from '../errors.js';
 import { requireUser, user } from '../plugins.js';
@@ -469,6 +469,63 @@ export function incidentRoutes(f: FastifyInstance, d: Deps) {
         q.depth,
         q.potential ? ['OBSERVED', 'INFERRED', 'POTENTIAL'] : ['OBSERVED', 'INFERRED'],
       );
+    },
+  );
+
+  f.get(
+    '/v1/incidents/:id/replay',
+    {
+      preHandler: requireUser('viewer'),
+      schema: {
+        params: idParam,
+        querystring: {
+          type: 'object',
+          properties: { potential: { type: 'boolean', default: false } },
+        },
+      },
+    },
+    async (req) => {
+      const p = user(req);
+      const { id } = req.params as { id: string };
+      const q = req.query as { potential: boolean };
+      const { draft, events } = await withTenant(d.app, p.tenantId, async (tx) => {
+        const draft = await incidentDraft(tx, p.tenantId, id);
+        if (!draft) return { draft: null, events: [] };
+        const links = await tx.incidentEvent.findMany({ where: { incidentId: id, tenantId: p.tenantId } });
+        const role = new Map(links.map((l) => [l.eventId, l.role]));
+        const rows = await tx.normalizedEvent.findMany({
+          where: { id: { in: [...role.keys()] } },
+          orderBy: [{ eventTime: 'asc' }, { id: 'asc' }],
+          take: 5000,
+          select: { id: true, eventTime: true, document: true },
+        });
+        return {
+          draft,
+          events: rows.map((r) => {
+            const e = r.document as unknown as NormalizedEvent;
+            return {
+              id: r.id,
+              time: r.eventTime.toISOString(),
+              summary: summarize(e),
+              host: e.host.hostname ?? e.host.ip ?? null,
+              techniques: e.technique_refs.map((t) => t.technique_id),
+              role: role.get(r.id) ?? 'member',
+            };
+          }),
+        };
+      });
+      if (!draft) throw notFound('incident');
+      const g = await d.graph.subgraph(
+        p.tenantId,
+        draft,
+        1,
+        q.potential ? ['OBSERVED', 'INFERRED', 'POTENTIAL'] : ['OBSERVED', 'INFERRED'],
+      );
+      return {
+        nodes: g.nodes,
+        edges: g.edges,
+        ...buildReplay(g.edges, events, { start: draft.firstSeen, end: draft.lastSeen }),
+      };
     },
   );
 

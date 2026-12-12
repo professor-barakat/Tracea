@@ -12,7 +12,7 @@ ADRs are reviewed in the weekly Thursday demo. Owners are teams until PM-02 name
 | [0004](0004-canonical-schema.md) | OPEN-02 | TRACEA canonical schema, OCSF mapping noted | Backend + SOC | W1 (15 Dec) | Proposed |
 | [0005](0005-ai-provider.md) | OPEN-08 | AI provider and deployment | AI | W1 (16 Dec) | Proposed |
 | [0006](0006-dataset.md) | OPEN-11 | Primary datasets | SOC | W1 (14 Dec) | Proposed |
-| [0007](0007-incident-state-machine.md) | OPEN-12 | Incident state machine, reopen and merge | SOC | W2 | Proposed |
+| [0007](0007-incident-state-machine.md) | OPEN-12 | Incident state machine, reopen and merge | SOC | W2 | Proposed (implemented) |
 | [0008](0008-risk-factors.md) | OPEN-05 | Risk factor semantics | SOC | W5 | Proposed |
 | [0009](0009-response-approval.md) | OPEN-10 | Response playbooks and approval policy | SOC | W6 | Proposed |
 | [0010](0010-backend-stack.md) | (implementation) | API framework, queue and ORM choices | Backend | W1 | Proposed |

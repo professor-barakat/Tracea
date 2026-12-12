@@ -1,8 +1,9 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const repoRoot = join(__dirname, '..', '..', '..', '..');
+export const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 export const curated = join(repoRoot, 'datasets', 'curated');
 
 export function readJsonlGz(path: string): Record<string, unknown>[] {

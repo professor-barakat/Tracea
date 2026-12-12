@@ -16,5 +16,8 @@ export default tseslint.config(
     },
   },
   { files: ['apps/web/**/*.{ts,tsx}'], languageOptions: { globals: { ...globals.browser } } },
-  { files: ['scripts/**', '**/test/**', '**/*.test.ts', 'prisma/seed.ts'], rules: { 'no-console': 'off' } },
+  {
+    files: ['scripts/**', '**/scripts/**', '**/test/**', '**/*.test.ts', 'prisma/seed.ts'],
+    rules: { 'no-console': 'off' },
+  },
 );

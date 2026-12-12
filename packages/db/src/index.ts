@@ -125,7 +125,7 @@ export async function verifyAuditChain(tx: Tx, tenantId: string): Promise<string
 export async function enqueueOutbox(
   tx: Tx,
   tenantId: string,
-  destination: 'normalize' | 'enrich' | 'correlate' | 'graph' | 'risk' | 'ai' | 'response',
+  destination: 'normalize' | 'enrich' | 'correlate' | 'graph' | 'risk' | 'ai' | 'response' | 'report',
   aggregateType: string,
   aggregateId: string,
   payload: unknown,

@@ -46,6 +46,7 @@ enum OutboxDestination {
   risk
   ai
   response
+  report
 }
 
 enum OutboxStatus {
@@ -672,6 +673,24 @@ model AiOutput {
 
   @@index([tenantId, incidentId, kind, createdAt])
   @@map("ai_outputs")
+}
+
+// Incident report (PDF) written when an incident is closed, or on request.
+model IncidentReport {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  incidentId String   @map("incident_id") @db.Uuid
+  trigger    String // resolved | closed | false_positive | manual
+  status     String // incident status when the report was written
+  sha256     String
+  sizeBytes  Int      @map("size_bytes")
+  pages      Int
+  content    Bytes
+  createdBy  String?  @map("created_by") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([tenantId, incidentId, createdAt])
+  @@map("incident_reports")
 }
 
 // ---------- Response ----------

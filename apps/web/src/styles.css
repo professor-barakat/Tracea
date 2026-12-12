@@ -757,3 +757,14 @@ ul.predict-list {
   padding: 6px 0;
   border-bottom: 1px solid var(--line);
 }
+
+/* Incident reports */
+.reports {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reports li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}

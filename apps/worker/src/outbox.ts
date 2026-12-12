@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@tracea/db';
 
-export type Destination = 'normalize' | 'correlate' | 'graph' | 'risk' | 'response' | 'ai';
+export type Destination = 'normalize' | 'correlate' | 'graph' | 'risk' | 'response' | 'ai' | 'report';
 
 export interface OutboxRow {
   id: string;

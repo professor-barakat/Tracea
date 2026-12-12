@@ -276,3 +276,16 @@ export interface PredictionView {
     created_at: string;
   }[];
 }
+
+export interface ReportsView {
+  pending: boolean;
+  items: {
+    id: string;
+    trigger: string;
+    status: string;
+    sha256: string;
+    size_bytes: number;
+    pages: number;
+    created_at: string;
+  }[];
+}

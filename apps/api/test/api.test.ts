@@ -278,4 +278,26 @@ run('TRACEA API', () => {
       (await call('POST', '/v1/auth/refresh', undefined, { refresh_token: String(r2.body.refresh_token) })).status,
     ).toBe(401);
   });
+
+  it('queues the PDF report when the incident is resolved, and on request', async () => {
+    const before = await call('GET', `/v1/incidents/${incidentId}/reports`, 'viewer');
+    expect(before.status).toBe(200);
+    expect(before.body.items).toEqual([]);
+    const v = Number((await call('GET', `/v1/incidents/${incidentId}`, 'analyst')).body.version);
+    const res = await call('POST', `/v1/incidents/${incidentId}/transitions`, 'analyst', {
+      to: 'resolved',
+      version: v,
+      reason: 'contained and rotated',
+    });
+    expect(res.status).toBe(200);
+    expect((await call('GET', `/v1/incidents/${incidentId}/reports`, 'viewer')).body.pending).toBe(true);
+    expect((await call('POST', `/v1/incidents/${incidentId}/reports`, 'viewer')).status).toBe(403);
+    expect((await call('POST', `/v1/incidents/${incidentId}/reports`, 'analyst')).status).toBe(202);
+    const missing = await call(
+      'GET',
+      `/v1/incidents/${incidentId}/reports/00000000-0000-4000-8000-000000000000/pdf`,
+      'viewer',
+    );
+    expect(missing.status).toBe(404);
+  });
 });

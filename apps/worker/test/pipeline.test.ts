@@ -11,6 +11,7 @@ import { silentLogger, type WorkerDeps } from '../src/deps.js';
 import { GraphCache } from '@tracea/db';
 import { drain } from '../src/runner.js';
 import { analyzeIncident, type AiClient, type AnalyzeRequest } from '../src/stages/ai.js';
+import { writeIncidentReport } from '../src/stages/report.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const run = process.env.DATABASE_URL && process.env.APP_DATABASE_URL ? describe : describe.skip;
@@ -207,6 +208,36 @@ run('worker pipeline on APT29 day 1', () => {
     expect(again.skipped).toMatch(/unchanged/);
     const broken = await withTenant(app, tenantId, (tx) => verifyAuditChain(tx, tenantId));
     expect(broken).toBeNull();
+  });
+
+  it('writes the incident report as a PDF through the report stage', async () => {
+    const incs = await withTenant(app, tenantId, (tx) =>
+      tx.incident.findMany({ where: { tenantId, mergedInto: null } }),
+    );
+    const main = incs.sort((a, b) => (b.riskScore ?? 0) - (a.riskScore ?? 0))[0]!;
+    await withTenant(app, tenantId, (tx) =>
+      tx.outboxEvent.create({
+        data: {
+          tenantId,
+          destination: 'report',
+          aggregateType: 'incident',
+          aggregateId: main.id,
+          payload: { trigger: 'resolved' },
+        },
+      }),
+    );
+    const done = await drain(d, { ai: null });
+    expect(done.report).toBe(1);
+    const r = await withTenant(app, tenantId, (tx) =>
+      tx.incidentReport.findFirstOrThrow({ where: { tenantId, incidentId: main.id } }),
+    );
+    expect(Buffer.from(r.content).subarray(0, 5).toString()).toBe('%PDF-');
+    expect(r.pages).toBeGreaterThan(1);
+    expect(r.trigger).toBe('resolved');
+    // A report written by hand is a second row, never an overwrite.
+    await writeIncidentReport(d, tenantId, main.id, 'manual');
+    const n = await withTenant(app, tenantId, (tx) => tx.incidentReport.count({ where: { incidentId: main.id } }));
+    expect(n).toBe(2);
   });
 
   it('keeps a valid audit chain', async () => {

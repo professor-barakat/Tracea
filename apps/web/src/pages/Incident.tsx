@@ -11,6 +11,7 @@ import { AnalysisTab } from './incident/Analysis';
 import { ResponseTab } from './incident/Response';
 import { AiTab } from './incident/Ai';
 import { NextStepTab } from './incident/NextStep';
+import { ReportsCard } from '../components/Reports';
 
 // Mirrors packages/domain/src/incident/state-machine.ts; the API enforces it, this only hides impossible buttons.
 const NEXT: Record<IncidentStatus, IncidentStatus[]> = {
@@ -206,6 +207,7 @@ function Overview({ inc, onChanged }: { inc: IncidentDetail; onChanged: () => vo
           ))}
         </Card>
         <Notes inc={inc} onChanged={onChanged} />
+        <ReportsCard incidentId={inc.id} number={inc.number} />
       </div>
       <div>
         <Card title={`Why risk ${inc.risk?.score ?? '—'}`}>

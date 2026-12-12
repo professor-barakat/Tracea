@@ -5,6 +5,7 @@ import { projectBatch, type Projector } from './stages/graph.js';
 import { normalizeBatch } from './stages/normalize.js';
 import { aiClientFromEnv, analyzeIncident, type AiClient } from './stages/ai.js';
 import { respondToIncident } from './stages/response.js';
+import { writeIncidentReport } from './stages/report.js';
 import { scoreIncident } from './stages/risk.js';
 
 export interface RunnerOptions {
@@ -21,6 +22,7 @@ const BATCH: Record<Destination, number> = {
   risk: 50,
   response: 50,
   ai: 10,
+  report: 10,
 };
 
 /** One pass over a destination: claim, process per tenant, complete or fail. Returns rows handled. */
@@ -85,10 +87,17 @@ async function handle(d: WorkerDeps, dest: Destination, tenant: string, rows: Ou
       }
       return;
     }
+    case 'report':
+      for (const row of rows) {
+        const p = (row.payload ?? {}) as { trigger?: string; requested_by?: string };
+        const r = await writeIncidentReport(d, tenant, row.aggregate_id, p.trigger ?? 'manual', p.requested_by ?? null);
+        d.log.info({ tenant, incident: row.aggregate_id, ...r }, 'report written');
+      }
+      return;
   }
 }
 
-const ORDER: Destination[] = ['normalize', 'correlate', 'graph', 'risk', 'response', 'ai'];
+const ORDER: Destination[] = ['normalize', 'correlate', 'graph', 'risk', 'response', 'ai', 'report'];
 
 /** Run every stage until no destination has work. Used by tests, the replay tool and `worker --once`. */
 export async function drain(
@@ -96,7 +105,15 @@ export async function drain(
   opts: RunnerOptions = {},
   maxRounds = 10_000,
 ): Promise<Record<Destination, number>> {
-  const done: Record<Destination, number> = { normalize: 0, correlate: 0, graph: 0, risk: 0, response: 0, ai: 0 };
+  const done: Record<Destination, number> = {
+    normalize: 0,
+    correlate: 0,
+    graph: 0,
+    risk: 0,
+    response: 0,
+    ai: 0,
+    report: 0,
+  };
   for (let i = 0; i < maxRounds; i++) {
     let any = 0;
     for (const dest of ORDER) {

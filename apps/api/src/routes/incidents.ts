@@ -17,6 +17,7 @@ const idParam = {
 } as const;
 
 const summarize = summarizeEvent;
+const REPORT_ON = ['resolved', 'closed', 'false_positive'];
 
 export function incidentRoutes(f: FastifyInstance, d: Deps) {
   f.get(
@@ -355,6 +356,9 @@ export function incidentRoutes(f: FastifyInstance, d: Deps) {
           kind: 'upsert_node',
           node: { label: 'Incident', id, properties: { tenant_id: p.tenantId, status: b.to } },
         });
+        // Closing an incident writes its PDF report (worker, report stage).
+        if (REPORT_ON.includes(b.to))
+          await enqueueOutbox(tx, p.tenantId, 'report', 'incident', id, { trigger: b.to, requested_by: p.userId });
         return { id, status: b.to, version: b.version + 1 };
       });
     },
@@ -577,6 +581,109 @@ export function incidentRoutes(f: FastifyInstance, d: Deps) {
           created_at: a.createdAt,
         })),
       };
+    },
+  );
+
+  f.get(
+    '/v1/incidents/:id/reports',
+    { preHandler: requireUser('viewer'), schema: { params: idParam } },
+    async (req) => {
+      const p = user(req);
+      const { id } = req.params as { id: string };
+      return withTenant(d.app, p.tenantId, async (tx) => {
+        const rows = await tx.incidentReport.findMany({
+          where: { tenantId: p.tenantId, incidentId: id },
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            trigger: true,
+            status: true,
+            sha256: true,
+            sizeBytes: true,
+            pages: true,
+            createdAt: true,
+          },
+        });
+        const pending = await tx.outboxEvent.count({
+          where: { tenantId: p.tenantId, destination: 'report', aggregateId: id, status: 'pending' },
+        });
+        return {
+          pending: pending > 0,
+          items: rows.map((r) => ({
+            id: r.id,
+            trigger: r.trigger,
+            status: r.status,
+            sha256: r.sha256,
+            size_bytes: r.sizeBytes,
+            pages: r.pages,
+            created_at: r.createdAt,
+          })),
+        };
+      });
+    },
+  );
+
+  f.get(
+    '/v1/incidents/:id/reports/:reportId/pdf',
+    {
+      preHandler: requireUser('viewer'),
+      schema: {
+        params: {
+          type: 'object',
+          required: ['id', 'reportId'],
+          properties: {
+            id: { type: 'string', pattern: UUID.source },
+            reportId: { type: 'string', pattern: UUID.source },
+          },
+        },
+      },
+    },
+    async (req, reply) => {
+      const p = user(req);
+      const { id, reportId } = req.params as { id: string; reportId: string };
+      const r = await withTenant(d.app, p.tenantId, (tx) =>
+        tx.incidentReport.findFirst({
+          where: { id: reportId, incidentId: id, tenantId: p.tenantId },
+          select: { content: true, sha256: true, createdAt: true },
+        }),
+      );
+      if (!r) throw notFound('report');
+      const inc = await withTenant(d.app, p.tenantId, (tx) =>
+        tx.incident.findUnique({ where: { id }, select: { number: true } }),
+      );
+      return reply
+        .header('content-type', 'application/pdf')
+        .header(
+          'content-disposition',
+          `attachment; filename="tracea-incident-${inc?.number ?? 'x'}-${r.createdAt.toISOString().slice(0, 10)}.pdf"`,
+        )
+        .header('x-content-sha256', r.sha256)
+        .header('cache-control', 'private, no-store')
+        .send(Buffer.from(r.content));
+    },
+  );
+
+  f.post(
+    '/v1/incidents/:id/reports',
+    { preHandler: requireUser('analyst'), schema: { params: idParam } },
+    async (req, reply) => {
+      const p = user(req);
+      const { id } = req.params as { id: string };
+      await withTenant(d.app, p.tenantId, async (tx) => {
+        if (!(await tx.incident.findUnique({ where: { id }, select: { id: true } }))) throw notFound('incident');
+        await enqueueOutbox(tx, p.tenantId, 'report', 'incident', id, { trigger: 'manual', requested_by: p.userId });
+        await audit(tx, p.tenantId, {
+          actorType: 'user',
+          actorId: p.userId,
+          action: 'incident.report.requested',
+          targetType: 'incident',
+          targetId: id,
+          details: { incident_id: id },
+          ip: req.ip,
+          requestId: req.id,
+        });
+      });
+      return reply.status(202).send({ queued: true });
     },
   );
 

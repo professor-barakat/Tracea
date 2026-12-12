@@ -79,6 +79,22 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (await r.json()) as T;
 }
 
+/** Download a file the API serves behind sign-in (the browser cannot add the bearer token to a plain link). */
+export async function download(path: string, fallbackName: string): Promise<void> {
+  let r = await raw(path);
+  if (r.status === 401 && (await refresh())) r = await raw(path);
+  if (!r.ok) throw new ApiError(r.status, 'download_failed', `${r.status} ${r.statusText}`);
+  const name = /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? fallbackName;
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
 export const post = <T>(path: string, body: unknown) => api<T>(path, { method: 'POST', body: JSON.stringify(body) });
 export const put = <T>(path: string, body: unknown) => api<T>(path, { method: 'PUT', body: JSON.stringify(body) });
 export const patch = <T>(path: string, body: unknown) => api<T>(path, { method: 'PATCH', body: JSON.stringify(body) });

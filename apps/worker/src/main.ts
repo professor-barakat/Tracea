@@ -32,7 +32,7 @@ if (dlIdx > 0) {
   const POLL_MS = Number(env.WORKER_POLL_MS ?? 500);
   const SWEEP_MS = Number(env.WORKER_SWEEP_MS ?? 60_000);
   let lastSweep = 0;
-  const dests: Destination[] = ['normalize', 'correlate', 'graph', 'risk', 'response', 'ai'];
+  const dests: Destination[] = ['normalize', 'correlate', 'graph', 'risk', 'response', 'ai', 'report'];
   deps.log.info({ poll_ms: POLL_MS, graph_backend: projector ? 'neo4j' : 'memory' }, 'worker started');
   // Heartbeat for the container healthcheck: the file's mtime is the last loop the worker finished.
   const HEARTBEAT = env.WORKER_HEARTBEAT_FILE ?? '/tmp/tracea-worker.alive';

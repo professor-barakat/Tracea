@@ -94,3 +94,38 @@ AI_ACTIONS=off      # analysis only
 - Audit entries: `ai.analysis`, `ai.analysis.requested`, and `response.action.*` with actor type `ai`.
 - If the service is down, AI rows fail and retry like any outbox row, then go to dead letters (§4); the rest of the
   pipeline is not affected.
+
+## 12. Attack time machine
+
+The incident page has a **Time machine** tab that replays the attack graph moment by moment, from the first event
+to the last. Grey parts existed before the incident, green ones are new at the current moment, and the events of
+that moment show on the right. Play, pause, step, or drag the slider; the speed select changes the pace.
+
+- API: `GET /v1/incidents/:id/replay?potential=false` (viewer). Long incidents are grouped into at most 150 moments.
+
+## 13. Attacker next step
+
+The **Next step** tab shows where the attacker can go from what they already hold (with a likelihood), the
+techniques that usually follow what was seen, and the actions taken ahead of the attacker.
+
+```bash
+PREDICT_ACTIONS=auto     # pre-emptive actions follow the normal approval policy (default)
+PREDICT_ACTIONS=propose  # every pre-emptive action waits for an analyst
+PREDICT_ACTIONS=off      # prediction only, no actions
+```
+
+- API: `GET /v1/incidents/:id/prediction` (viewer). Pre-emptive actions use the playbook id `PB_PREEMPT_NEXT_STEP@1`.
+- If the attacker already reaches the crown jewel, there is nothing further to predict; the tab says to contain it.
+
+## 14. PDF incident report
+
+A PDF report is written automatically when an incident moves to **resolved**, **closed** or **false positive**, and
+on request with **Write report now** on the incident overview (analyst and up). It holds the summary, risk factors,
+the AI narrative, the attack graph, the likely next step, the timeline, the response actions, notes and the audit
+trail with the result of the chain check.
+
+- API: `GET /v1/incidents/:id/reports`, `GET /v1/incidents/:id/reports/:reportId/pdf` (viewer),
+  `POST /v1/incidents/:id/reports` (analyst). The download carries the file's SHA-256 in `x-content-sha256`.
+- Reports are stored in `incident_reports` (tenant-isolated) and are never changed after they are written.
+- Audit entries: `incident.report.requested` and `incident.report.created`.
+- The worker writes reports from the `report` outbox; failures retry and then go to dead letters (§4).

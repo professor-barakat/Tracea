@@ -176,3 +176,42 @@ describe('AI analysis tab', () => {
     expect(screen.queryByText('Analyse now')).toBeNull();
   });
 });
+
+describe('empty incident list', () => {
+  const overview = (over: Record<string, unknown>) => ({
+    events: { total: 0, waiting: 0, normalized: 0, failed: 0, last_received_at: null },
+    pipeline_pending: 0,
+    incidents: { total: 0, open: 0 },
+    ...over,
+  });
+
+  it('explains how to load data when nothing has arrived', async () => {
+    mockFetch({ '/v1/incidents': { items: [] }, '/v1/overview': overview({}) });
+    render(withSession('admin', <IncidentsPage />));
+    expect(await screen.findByText('No events have reached TRACEA yet')).toBeTruthy();
+    expect(screen.getByText('Settings')).toBeTruthy();
+  });
+
+  it('says the worker is not running when events wait for long', async () => {
+    const old = new Date(Date.now() - 30 * 60_000).toISOString();
+    mockFetch({
+      '/v1/incidents': { items: [] },
+      '/v1/overview': overview({
+        events: { total: 500, waiting: 500, normalized: 0, failed: 0, last_received_at: old },
+        pipeline_pending: 1,
+      }),
+    });
+    render(withSession('viewer', <IncidentsPage />));
+    expect(await screen.findByText('Events are waiting, but nothing is processing them')).toBeTruthy();
+  });
+
+  it('offers to clear the filters when they hide incidents', async () => {
+    const calls = mockFetch({
+      '/v1/incidents': { items: [] },
+      '/v1/overview': overview({ incidents: { total: 3, open: 0 } }),
+    });
+    render(withSession('viewer', <IncidentsPage />));
+    fireEvent.click(await screen.findByText('Show all incidents'));
+    await waitFor(() => expect(calls.some((c) => c.url === '/v1/incidents?limit=100')).toBe(true));
+  });
+});

@@ -18,7 +18,8 @@
     "db:seed": "pnpm --filter @tracea/scripts seed",
     "db:generate": "prisma generate",
     "test:integration": "vitest run --root . test/integration && pnpm --filter @tracea/worker test:integration && pnpm --filter @tracea/api test:integration",
-    "replay": "pnpm --filter @tracea/scripts replay --"
+    "replay": "pnpm --filter @tracea/scripts replay --",
+    "demo": "pnpm --filter @tracea/scripts demo"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

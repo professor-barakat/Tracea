@@ -768,3 +768,15 @@ ul.predict-list {
   padding: 6px 0;
   border-bottom: 1px solid var(--line);
 }
+
+.empty-guide {
+  max-width: 720px;
+  padding: 16px 0;
+}
+.empty-guide h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.empty-guide li {
+  margin: 6px 0;
+}

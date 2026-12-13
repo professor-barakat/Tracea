@@ -18,7 +18,9 @@ The API checks every permission again, so a hidden button is a convenience, not 
 ## Signing in
 
 Open the console, enter your organisation (for example `dmevals`), your email and your password. Closing the tab
-signs you out; reloading the page keeps you signed in. If your session ends, the console returns you to this page.
+signs you out; reloading the page keeps you signed in. On a fresh install the demo users are
+`admin`, `soc.manager`, `analyst` and `viewer` `@dmevals.local`, with the password set as `SEED_PASSWORD` in `.env`
+(or the one printed by `docker compose logs demo`). If your session ends, the console returns you to this page.
 
 ## The incident queue
 

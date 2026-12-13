@@ -11,20 +11,25 @@ and a filled-in `.env` (copy `.env.example`).
 | Build shared packages | `pnpm -r build` | done in the image |
 | API | `pnpm --filter @tracea/api dev` (port 3000) | `docker compose --profile app up -d` |
 | Worker | `pnpm --filter @tracea/worker dev` | same as above |
-| Demo data | `SEED_PASSWORD=… pnpm db:seed` | `SEED_PASSWORD=… docker compose run --rm seed` |
+| Demo data | `pnpm demo` (users and the APT29 day 1 attack, once) | automatic on first start (`demo` service); `DEMO_DATA=off` skips it |
+| Users only | `pnpm db:seed` | `docker compose run --rm seed` |
 
-The seed prints one ingestion API key per tenant **once**. Keep it somewhere safe; only its hash is stored.
+Every tool reads `.env` itself, so these commands are the same in bash, PowerShell and cmd. The user password is
+`SEED_PASSWORD`, or a generated one printed once (`docker compose logs demo`). `pnpm db:seed` prints one ingestion
+API key per tenant **once**; keep it somewhere safe, only its hash is stored. `pnpm demo` uses its own short-lived key
+and revokes it, and does nothing for a tenant that already has events.
 
 Check: `curl localhost:3000/ready` returns `{"status":"ready"}`; the API docs are at `http://localhost:3000/docs`.
 
 ## 2. Run the APT29 demo
 ```bash
-TRACEA_API_KEY=<dmevals key> pnpm replay --file ../../datasets/curated/apt29-day1/windows.jsonl.gz --rebase-to now
-TRACEA_API_KEY=<dmevals key> pnpm replay --file ../../datasets/curated/apt29-day1/zeek.jsonl.gz --rebase-to now
+pnpm demo     # host logs of day 1, done automatically by Docker on first start
+# more data, with a key from `pnpm db:seed` or Settings > New key (PowerShell: $env:TRACEA_API_KEY="...")
+TRACEA_API_KEY=<dmevals key> pnpm replay --file datasets/curated/apt29-day1/zeek.jsonl.gz --rebase-to now
 ```
 `--rebase-to now` moves the first event to the current time so incidents look live. `--speed 20` replays at 20× real
 time instead of all at once (good for a live demo). A second replay of the same file adds nothing: every record keeps
-a stable id. Expect one critical incident on SCRANTON within a minute, with automatic containment actions.
+a stable id. Paths are relative to the folder you run the command in. Expect one critical incident on SCRANTON within a minute, with automatic containment actions.
 
 ## 3. Health and metrics
 - `GET /health` (process up), `GET /ready` (database reachable), `GET /metrics` (Prometheus text).

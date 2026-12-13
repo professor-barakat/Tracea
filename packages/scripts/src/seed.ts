@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import argon2 from 'argon2';
 import { createClients, importDirectory, type DirectoryInput, type PrismaClient } from '@tracea/db';
+import { loadRootEnv } from './env.js';
 import { idFor, PLAYBOOKS_V1, type GraphReferenceFile } from '@tracea/domain';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -49,7 +50,8 @@ export interface TenantDef {
 
 export async function seed(db: PrismaClient, opts: { password?: string; log?: (s: string) => void } = {}) {
   const log = opts.log ?? ((s: string) => process.stdout.write(s + '\n'));
-  const password = opts.password ?? randomBytes(12).toString('base64url');
+  // An empty SEED_PASSWORD (as Docker Compose passes when it is unset) counts as unset.
+  const password = opts.password || randomBytes(12).toString('base64url');
   const printed: string[] = [];
   for (const t of TENANTS) printed.push(...(await seedTenant(db, t, password, log)));
   for (const p of PLAYBOOKS_V1) {
@@ -148,6 +150,7 @@ export async function seedTenant(
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  loadRootEnv();
   const { system } = createClients();
   await seed(system, { password: process.env.SEED_PASSWORD });
   await system.$disconnect();

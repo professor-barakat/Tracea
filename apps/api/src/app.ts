@@ -10,6 +10,7 @@ import { adminRoutes } from './routes/admin.js';
 import { authRoutes } from './routes/auth.js';
 import { directoryRoutes } from './routes/directory.js';
 import { incidentEditRoutes } from './routes/incident-edit.js';
+import { overviewRoutes } from './routes/overview.js';
 import { healthRoutes } from './routes/health.js';
 import { incidentRoutes } from './routes/incidents.js';
 import { ingestRoutes } from './routes/ingest.js';
@@ -57,5 +58,6 @@ export async function buildApp(d: Deps, opts: { logger?: boolean } = {}): Promis
   adminRoutes(f, d);
   directoryRoutes(f, d);
   incidentEditRoutes(f, d);
+  overviewRoutes(f, d);
   return f;
 }

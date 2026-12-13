@@ -22,7 +22,7 @@ Decision record: [ADR-0006](../docs/decisions/0006-dataset.md).
 ## Replaying into TRACEA
 ```bash
 TRACEA_API_KEY=<key printed by the seed> pnpm replay \
-  --file ../../datasets/curated/apt29-day1/windows.jsonl.gz --rebase-to now [--speed 10] [--url http://localhost:3000]
+  --file datasets/curated/apt29-day1/windows.jsonl.gz --rebase-to now [--speed 10] [--url http://localhost:3000]
 ```
 The replay tool sends events through the public ingestion API, exactly like a real source.
 

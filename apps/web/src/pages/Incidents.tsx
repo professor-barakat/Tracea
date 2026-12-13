@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { useData } from '../hooks';
 import { Safe, ago } from '../text';
 import type { IncidentSummary } from '../types';
-import { Empty, ErrorLine, RiskMeter, SeverityBadge, StatusBadge } from '../components/ui';
+import { NoIncidents } from '../components/NoIncidents';
+import { ErrorLine, RiskMeter, SeverityBadge, StatusBadge } from '../components/ui';
 
 const STATUSES = ['new', 'triaged', 'investigating', 'contained', 'resolved', 'false_positive', 'closed'];
 const SEVERITIES = ['critical', 'high', 'medium', 'low', 'info'];
@@ -49,7 +50,16 @@ export function IncidentsPage() {
         </div>
       </header>
       <ErrorLine error={error} />
-      {data && !data.items.length && <Empty>No incidents match. New detections show up here within seconds.</Empty>}
+      {data && !data.items.length && (
+        <NoIncidents
+          filtered={status !== '' || !!severity || !!q.trim()}
+          onShowAll={() => {
+            setStatus('');
+            setSeverity('');
+            setQ('');
+          }}
+        />
+      )}
       {data && data.items.length > 0 && (
         <table className="grid">
           <thead>

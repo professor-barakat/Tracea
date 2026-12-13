@@ -11,6 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
 
 const SPACE_TIME = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})(\.\d+)?$/;
 
@@ -65,18 +66,24 @@ function arg(name: string, def?: string): string | undefined {
   return i > 0 ? process.argv[i + 1] : def;
 }
 
-async function main() {
-  const file = arg('file');
-  const key = process.env.TRACEA_API_KEY;
-  if (!file || !key) {
-    process.stderr.write(
-      'usage: TRACEA_API_KEY=... replay --file <jsonl.gz> [--url] [--rebase-to now|ISO] [--speed N] [--batch N]\n',
-    );
-    process.exit(2);
-  }
-  const url = (arg('url', process.env.TRACEA_API_URL ?? 'http://localhost:3000') ?? '').replace(/\/$/, '');
-  const batchSize = Math.min(1000, Number(arg('batch', '500')));
-  const speed = Number(arg('speed', '0'));
+export interface ReplayOptions {
+  file: string;
+  key: string;
+  url: string;
+  rebaseTo?: string;
+  speed?: number;
+  batch?: number;
+  /** Progress line, written over itself; defaults to stdout. */
+  progress?: (line: string) => void;
+}
+
+/** Send one curated file through POST /v1/ingest. Returns the counts the API reported. */
+export async function replay(o: ReplayOptions): Promise<{ sent: number; accepted: number; duplicates: number }> {
+  const { file, key } = o;
+  const url = o.url.replace(/\/$/, '');
+  const batchSize = Math.min(1000, o.batch ?? 500);
+  const speed = o.speed ?? 0;
+  const progress = o.progress ?? ((l: string) => process.stdout.write(`\r${l}`));
   const text = file.endsWith('.gz') ? gunzipSync(readFileSync(file)).toString('utf8') : readFileSync(file, 'utf8');
   let records = text
     .split('\n')
@@ -86,11 +93,10 @@ async function main() {
       return { id: vendorId(p), p };
     });
   records.sort((a, b) => (recordTime(a.p) ?? 0) - (recordTime(b.p) ?? 0));
-  const rebase = arg('rebase-to');
-  if (rebase) {
+  if (o.rebaseTo) {
     const first = records.map((r) => recordTime(r.p)).find((t) => t !== null) ?? Date.now();
-    const target = rebase === 'now' ? Date.now() : Date.parse(rebase);
-    if (Number.isNaN(target)) throw new Error(`--rebase-to: not a time: ${rebase}`);
+    const target = o.rebaseTo === 'now' ? Date.now() : Date.parse(o.rebaseTo);
+    if (Number.isNaN(target)) throw new Error(`--rebase-to: not a time: ${o.rebaseTo}`);
     records = records.map((r) => ({ id: r.id, p: shiftRecord(r.p, target - first) }));
   }
   const started = Date.now();
@@ -112,16 +118,39 @@ async function main() {
         events: batch.map((r) => ({ vendor_event_id: r.id, payload: r.p })),
       }),
     });
-    if (res.status !== 202) {
-      process.stderr.write(`batch ${i}: HTTP ${res.status} ${await res.text()}\n`);
-      process.exit(1);
-    }
+    if (res.status !== 202) throw new Error(`batch ${i}: HTTP ${res.status} ${await res.text()}`);
     const body = (await res.json()) as { accepted: number; duplicates: number };
     accepted += body.accepted;
     dups += body.duplicates;
-    process.stdout.write(
-      `\r${Math.min(i + batchSize, records.length)}/${records.length} sent, ${accepted} accepted, ${dups} duplicates`,
+    progress(
+      `${Math.min(i + batchSize, records.length)}/${records.length} sent, ${accepted} accepted, ${dups} duplicates`,
     );
+  }
+  return { sent: records.length, accepted, duplicates: dups };
+}
+
+async function main() {
+  const file = arg('file');
+  const key = process.env.TRACEA_API_KEY;
+  if (!file || !key) {
+    process.stderr.write(
+      'usage: TRACEA_API_KEY=... replay --file <jsonl.gz> [--url] [--rebase-to now|ISO] [--speed N] [--batch N]\n',
+    );
+    process.exit(2);
+  }
+  try {
+    await replay({
+      // pnpm runs this from packages/scripts; a relative path means the folder the command was typed in.
+      file: resolve(process.env.INIT_CWD ?? process.cwd(), file),
+      key,
+      url: arg('url', process.env.TRACEA_API_URL ?? 'http://localhost:3000') ?? '',
+      rebaseTo: arg('rebase-to'),
+      speed: Number(arg('speed', '0')),
+      batch: Number(arg('batch', '500')),
+    });
+  } catch (e) {
+    process.stderr.write(`\n${(e as Error).message}\n`);
+    process.exit(1);
   }
   process.stdout.write('\n');
 }

@@ -1,6 +1,6 @@
 # TRACEA local stack (BE-05).
 #   docker compose up -d                      Postgres only (enough for tests and `pnpm dev`)
-#   docker compose --profile app up -d        + migrate, api, worker, web
+#   docker compose --profile app up -d        + migrate, api, worker, web, and the APT29 demo data once
 #   docker compose run --rm seed              demo tenants, users and reference data (prints API keys once)
 #   docker compose --profile graph up -d      + Neo4j, then set GRAPH_BACKEND=neo4j (optional, ADR-0010)
 #   docker compose --profile ai up -d         + local Ollama for the AI service
@@ -121,6 +121,20 @@ services:
       interval: 15s
       timeout: 5s
       retries: 10
+
+  demo:
+    # Loads the APT29 day 1 attack once, so the console is not empty on first start. DEMO_DATA=off skips it.
+    profiles: [app]
+    image: tracea-api
+    environment:
+      <<: *app-env
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+      DEMO_DATA: ${DEMO_DATA:-on}
+      TRACEA_API_URL: http://api:3000
+    command: ['node_modules/.bin/tsx', 'packages/scripts/src/demo-load.ts']
+    restart: 'no'
+    depends_on:
+      api: { condition: service_healthy }
 
   ai-service:
     profiles: [ai-service, app]

@@ -24,25 +24,38 @@ run on their own, and risky ones wait for an analyst's approval.
 
 Requirements: Node 22, pnpm 10, PostgreSQL 16 (or Docker), Python 3.11 for the AI service.
 
+### Quickest: everything in Docker
+
 ```bash
-cp .env.example .env            # then set the secrets in .env
+cp .env.example .env            # Windows: copy .env.example .env   then set the CHANGE_ME values
+docker compose --profile app up -d
+```
+
+Open http://localhost:8080 and sign in to organisation `dmevals` as `admin@dmevals.local`. The first start creates
+the demo users and loads the APT29 day 1 attack by itself; the incident appears within a minute or two. The password
+is `SEED_PASSWORD` from `.env`, or, if you left it empty, the one printed by `docker compose logs demo`. Set
+`DEMO_DATA=off` in `.env` for an empty system.
+
+### Without Docker for the apps
+
+The same commands work in bash, PowerShell and cmd; every tool reads `.env` itself.
+
+```bash
+cp .env.example .env            # Windows: copy .env.example .env   then set the values
 pnpm install
 docker compose up -d            # or start a local PostgreSQL and run scripts/db/init-roles.sh once
 pnpm db:migrate
 pnpm -r build
-SEED_PASSWORD=<choose one> pnpm db:seed   # prints one ingestion key per tenant, once
 pnpm --filter @tracea/api dev   # API on port 3000
 pnpm --filter @tracea/worker dev
 pnpm --filter @tracea/web dev   # console on port 5173
+pnpm demo                       # once, in another terminal: demo users and the APT29 day 1 attack
 ```
 
-Run the whole stack in containers instead with `docker compose --profile app up -d` (console on port 8080).
+`pnpm db:seed` creates the users only and prints one ingestion key per tenant. To replay another file with such a key,
+use `pnpm replay --file datasets/curated/apt29-day2/windows.jsonl.gz --rebase-to now` with `TRACEA_API_KEY` set.
 
-Replay the APT29 demo with the key the seed printed:
-
-```bash
-TRACEA_API_KEY=<key> pnpm replay --file "$PWD/datasets/curated/apt29-day1/windows.jsonl.gz" --rebase-to now
-```
+To try the console with no server at all, see mock mode in the [user guide](docs/ui/user-guide.md#trying-it-without-a-server).
 
 ## Checks
 

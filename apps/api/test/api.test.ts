@@ -169,14 +169,19 @@ run('TRACEA API', () => {
     const list = await call('GET', '/v1/incidents?open=true', 'viewer');
     expect(list.status).toBe(200);
     expect(list.body.items!.length).toBeGreaterThanOrEqual(1);
-    // Several incidents can open; the one under test is the pbeesly intrusion, whatever its number.
-    const items = list.body.items!;
-    const top = items.find((i) => String(i.title).toLowerCase().includes('pbeesly')) ?? items[0]!;
-    incidentId = String(top.id);
-    expect(top.severity).toBe('critical');
-    const det = await call('GET', `/v1/incidents/${incidentId}`, 'viewer');
-    expect((det.body.risk as { factors: unknown[] }).factors.length).toBeGreaterThan(3);
-    expect((det.body.entities as { name: string }[]).some((e) => e.name.toLowerCase().includes('pbeesly'))).toBe(true);
+    // Several incidents can open, in an order that depends on what else ran; the one under test is the pbeesly
+    // intrusion, found by its entities rather than by its title or its place in the list.
+    const hasPbeesly = (d: Record<string, unknown>) =>
+      (d.entities as { name: string }[]).some((e) => e.name.toLowerCase().includes('pbeesly'));
+    let det: Awaited<ReturnType<typeof call>> | undefined;
+    for (const i of list.body.items!) {
+      const d = await call('GET', `/v1/incidents/${String(i.id)}`, 'viewer');
+      if (hasPbeesly(d.body) && (!det || i.severity === 'critical')) det = d;
+    }
+    expect(det, 'no open incident involves pbeesly').toBeDefined();
+    incidentId = String(det!.body.id);
+    expect(det!.body.severity).toBe('critical');
+    expect((det!.body.risk as { factors: unknown[] }).factors.length).toBeGreaterThan(3);
     const tl = await call('GET', `/v1/incidents/${incidentId}/timeline`, 'viewer');
     expect(tl.body.items!.length).toBeGreaterThan(10);
     const g = await call('GET', `/v1/incidents/${incidentId}/graph?depth=2`, 'viewer');
